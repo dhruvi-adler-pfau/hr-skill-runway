@@ -1,0 +1,352 @@
+[
+  {
+    "id": "BEE-001",
+    "birthYear": 1962,
+    "department": "Kabel- & Rohrleitungsbau",
+    "role": "Bauleiter Tiefbau",
+    "importance": "High"
+  },
+  {
+    "id": "BEE-002",
+    "birthYear": 1964,
+    "department": "Kabel- & Rohrleitungsbau",
+    "role": "Kolonnenführer Rohrleitungsbau",
+    "importance": "High"
+  },
+  {
+    "id": "BEE-003",
+    "birthYear": 1967,
+    "department": "Kabel- & Rohrleitungsbau",
+    "role": "Rohrleitungsbauer Facharbeiter",
+    "importance": "High"
+  },
+  {
+    "id": "BEE-004",
+    "birthYear": 1971,
+    "department": "Kabel- & Rohrleitungsbau",
+    "role": "Maschinist Bagger",
+    "importance": "Medium"
+  },
+  {
+    "id": "BEE-005",
+    "birthYear": 1979,
+    "department": "Kabel- & Rohrleitungsbau",
+    "role": "Tiefbaufacharbeiter",
+    "importance": "Medium"
+  },
+  {
+    "id": "BEE-006",
+    "birthYear": 1986,
+    "department": "Kabel- & Rohrleitungsbau",
+    "role": "Tiefbaufacharbeiter",
+    "importance": "Medium"
+  },
+  {
+    "id": "BEE-007",
+    "birthYear": 1993,
+    "department": "Kabel- & Rohrleitungsbau",
+    "role": "Rohrleitungsbauer",
+    "importance": "Medium"
+  },
+  {
+    "id": "BEE-008",
+    "birthYear": 2002,
+    "department": "Kabel- & Rohrleitungsbau",
+    "role": "Auszubildende/r Tiefbau",
+    "importance": "Medium"
+  },
+  {
+    "id": "BEE-009",
+    "birthYear": 1965,
+    "department": "Elektro",
+    "role": "Elektromeister",
+    "importance": "High"
+  },
+  {
+    "id": "BEE-010",
+    "birthYear": 1968,
+    "department": "Elektro",
+    "role": "Projektleiter Elektrotechnik",
+    "importance": "High"
+  },
+  {
+    "id": "BEE-011",
+    "birthYear": 1976,
+    "department": "Elektro",
+    "role": "Elektroniker Energie- und Gebäudetechnik",
+    "importance": "High"
+  },
+  {
+    "id": "BEE-012",
+    "birthYear": 1982,
+    "department": "Elektro",
+    "role": "Obermonteur Elektro",
+    "importance": "High"
+  },
+  {
+    "id": "BEE-013",
+    "birthYear": 1989,
+    "department": "Elektro",
+    "role": "Elektroniker",
+    "importance": "Medium"
+  },
+  {
+    "id": "BEE-014",
+    "birthYear": 1995,
+    "department": "Elektro",
+    "role": "Elektroniker",
+    "importance": "Medium"
+  },
+  {
+    "id": "BEE-015",
+    "birthYear": 2004,
+    "department": "Elektro",
+    "role": "Auszubildende/r Elektroniker",
+    "importance": "Medium"
+  },
+  {
+    "id": "BEE-016",
+    "birthYear": 1963,
+    "department": "Horizontalbohrtechnik",
+    "role": "Bohrgeräteführer HDD",
+    "importance": "High"
+  },
+  {
+    "id": "BEE-017",
+    "birthYear": 1969,
+    "department": "Horizontalbohrtechnik",
+    "role": "Spülungstechniker/in",
+    "importance": "High"
+  },
+  {
+    "id": "BEE-018",
+    "birthYear": 1974,
+    "department": "Horizontalbohrtechnik",
+    "role": "HDD-Projektkoordinator/in",
+    "importance": "High"
+  },
+  {
+    "id": "BEE-019",
+    "birthYear": 1984,
+    "department": "Horizontalbohrtechnik",
+    "role": "Bohrhelfer/in",
+    "importance": "Medium"
+  },
+  {
+    "id": "BEE-020",
+    "birthYear": 1992,
+    "department": "Horizontalbohrtechnik",
+    "role": "Maschinist/in Bohranlage",
+    "importance": "Medium"
+  },
+  {
+    "id": "BEE-021",
+    "birthYear": 1966,
+    "department": "Sanitär Heizung Klima",
+    "role": "SHK-Meister/in",
+    "importance": "High"
+  },
+  {
+    "id": "BEE-022",
+    "birthYear": 1973,
+    "department": "Sanitär Heizung Klima",
+    "role": "Kundendiensttechniker/in SHK",
+    "importance": "High"
+  },
+  {
+    "id": "BEE-023",
+    "birthYear": 1981,
+    "department": "Sanitär Heizung Klima",
+    "role": "Anlagenmechaniker/in SHK",
+    "importance": "Medium"
+  },
+  {
+    "id": "BEE-024",
+    "birthYear": 1990,
+    "department": "Sanitär Heizung Klima",
+    "role": "Anlagenmechaniker/in SHK",
+    "importance": "Medium"
+  },
+  {
+    "id": "BEE-025",
+    "birthYear": 2005,
+    "department": "Sanitär Heizung Klima",
+    "role": "Auszubildende/r SHK",
+    "importance": "Medium"
+  },
+  {
+    "id": "BEE-026",
+    "birthYear": 1970,
+    "department": "Erneuerbare Energien",
+    "role": "Projektleiter/in PV & Speicher",
+    "importance": "High"
+  },
+  {
+    "id": "BEE-027",
+    "birthYear": 1985,
+    "department": "Erneuerbare Energien",
+    "role": "Servicetechniker/in PV",
+    "importance": "High"
+  },
+  {
+    "id": "BEE-028",
+    "birthYear": 1991,
+    "department": "Erneuerbare Energien",
+    "role": "Monteur/in PV",
+    "importance": "Medium"
+  },
+  {
+    "id": "BEE-029",
+    "birthYear": 1998,
+    "department": "Erneuerbare Energien",
+    "role": "Planer/in Erneuerbare Energien",
+    "importance": "Medium"
+  },
+  {
+    "id": "BEE-030",
+    "birthYear": 1964,
+    "department": "Glasfaserverlegung",
+    "role": "Spleißtechniker/in Glasfaser",
+    "importance": "High"
+  },
+  {
+    "id": "BEE-031",
+    "birthYear": 1978,
+    "department": "Glasfaserverlegung",
+    "role": "Bauleiter/in Glasfaser",
+    "importance": "High"
+  },
+  {
+    "id": "BEE-032",
+    "birthYear": 1987,
+    "department": "Glasfaserverlegung",
+    "role": "Monteur/in Glasfaser",
+    "importance": "Medium"
+  },
+  {
+    "id": "BEE-033",
+    "birthYear": 1996,
+    "department": "Glasfaserverlegung",
+    "role": "Monteur/in Glasfaser",
+    "importance": "Medium"
+  },
+  {
+    "id": "BEE-034",
+    "birthYear": 1961,
+    "department": "Bohrspülungsverwertung",
+    "role": "Anlagenführer/in Verwertung",
+    "importance": "High"
+  },
+  {
+    "id": "BEE-035",
+    "birthYear": 1975,
+    "department": "Bohrspülungsverwertung",
+    "role": "Umwelt-/Entsorgungskoordinator/in",
+    "importance": "High"
+  },
+  {
+    "id": "BEE-036",
+    "birthYear": 1988,
+    "department": "Bohrspülungsverwertung",
+    "role": "Fachkraft Anlagenbetrieb",
+    "importance": "Medium"
+  },
+  {
+    "id": "BEE-037",
+    "birthYear": 1962,
+    "department": "Einkauf & Logistik",
+    "role": "Leiter/in Einkauf",
+    "importance": "High"
+  },
+  {
+    "id": "BEE-038",
+    "birthYear": 1972,
+    "department": "Einkauf & Logistik",
+    "role": "Disponent/in Bauprojekte",
+    "importance": "High"
+  },
+  {
+    "id": "BEE-039",
+    "birthYear": 1983,
+    "department": "Einkauf & Logistik",
+    "role": "Lagerlogistiker/in",
+    "importance": "Medium"
+  },
+  {
+    "id": "BEE-040",
+    "birthYear": 1994,
+    "department": "Einkauf & Logistik",
+    "role": "Fuhrparkkoordinator/in",
+    "importance": "Medium"
+  },
+  {
+    "id": "BEE-041",
+    "birthYear": 1960,
+    "department": "Finanzen & Controlling",
+    "role": "Bilanzbuchhalter/in",
+    "importance": "High"
+  },
+  {
+    "id": "BEE-042",
+    "birthYear": 1977,
+    "department": "Finanzen & Controlling",
+    "role": "Controller/in Projekte",
+    "importance": "High"
+  },
+  {
+    "id": "BEE-043",
+    "birthYear": 1989,
+    "department": "Finanzen & Controlling",
+    "role": "Debitoren/Kreditoren",
+    "importance": "Medium"
+  },
+  {
+    "id": "BEE-044",
+    "birthYear": 1968,
+    "department": "HR & Administration",
+    "role": "Personalreferent/in",
+    "importance": "High"
+  },
+  {
+    "id": "BEE-045",
+    "birthYear": 1982,
+    "department": "HR & Administration",
+    "role": "Assistenz Geschäftsführung",
+    "importance": "Medium"
+  },
+  {
+    "id": "BEE-046",
+    "birthYear": 1991,
+    "department": "IT & Digitalisierung",
+    "role": "IT-Systemadministrator/in",
+    "importance": "High"
+  },
+  {
+    "id": "BEE-047",
+    "birthYear": 1986,
+    "department": "IT & Digitalisierung",
+    "role": "ERP/Prozessmanager/in",
+    "importance": "High"
+  },
+  {
+    "id": "BEE-048",
+    "birthYear": 1971,
+    "department": "Fachgeschäfte",
+    "role": "Filialleitung Fachgeschäft",
+    "importance": "High"
+  },
+  {
+    "id": "BEE-049",
+    "birthYear": 1990,
+    "department": "Fachgeschäfte",
+    "role": "Verkäufer/in Elektrohausgeräte",
+    "importance": "Medium"
+  },
+  {
+    "id": "BEE-050",
+    "birthYear": 1965,
+    "department": "Geschäftsführung",
+    "role": "Geschäftsführer/in Betrieb",
+    "importance": "High"
+  }
+]

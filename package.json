@@ -1,0 +1,42 @@
+{
+  "name": "wings49-hr-skill-runway",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Wings49 HR Skill Runway – workforce age-structure and skills-demand calculator (DE/EN).",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "preview": "vite preview --port 4173",
+    "serve": "node scripts/serve-dist.mjs 4173",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "release": "npm run build && node scripts/check-release.mjs",
+    "check:release": "node scripts/check-release.mjs",
+    "data": "node scripts/build-data.mjs",
+    "prebuild": "node scripts/build-data.mjs",
+    "pretest": "node scripts/build-data.mjs"
+  },
+  "dependencies": {
+    "@fontsource/roboto": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

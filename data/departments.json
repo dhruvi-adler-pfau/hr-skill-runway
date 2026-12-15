@@ -1,0 +1,66 @@
+[
+  {
+    "de": "Bau",
+    "en": "Construction"
+  },
+  {
+    "de": "Elektro",
+    "en": "Electrical"
+  },
+  {
+    "de": "Sanitär, Heizung, Klima",
+    "en": "Plumbing, heating and cooling"
+  },
+  {
+    "de": "Metall und Maschinen",
+    "en": "Metal and machines"
+  },
+  {
+    "de": "Fuhrpark und Logistik",
+    "en": "Fleet and logistics"
+  },
+  {
+    "de": "Einkauf",
+    "en": "Purchasing"
+  },
+  {
+    "de": "Finanzen und Controlling",
+    "en": "Finance and controlling"
+  },
+  {
+    "de": "Personal und Verwaltung",
+    "en": "HR and administration"
+  },
+  {
+    "de": "IT",
+    "en": "IT"
+  },
+  {
+    "de": "Vertrieb und Verkauf",
+    "en": "Sales and shops"
+  },
+  {
+    "de": "Erneuerbare Energien",
+    "en": "Renewable energy"
+  },
+  {
+    "de": "Glasfaser und Netze",
+    "en": "Fibre and network"
+  },
+  {
+    "de": "Umwelt und Recycling",
+    "en": "Environment and recycling"
+  },
+  {
+    "de": "Geschäftsführung",
+    "en": "Management"
+  },
+  {
+    "de": "Pflege",
+    "en": "Care"
+  },
+  {
+    "de": "Küche und Service",
+    "en": "Kitchen and service"
+  }
+]

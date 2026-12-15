@@ -1,0 +1,394 @@
+[
+  {
+    "de": "Bau und Tiefbau",
+    "en": "Construction and civil",
+    "roles": [
+      {
+        "de": "Bauleiter/in",
+        "en": "Site manager"
+      },
+      {
+        "de": "Kolonnenführer/in",
+        "en": "Foreman"
+      },
+      {
+        "de": "Tiefbaufacharbeiter/in",
+        "en": "Civil engineering worker"
+      },
+      {
+        "de": "Rohrleitungsbauer/in",
+        "en": "Pipeline builder"
+      },
+      {
+        "de": "Baggerfahrer/in",
+        "en": "Excavator operator"
+      },
+      {
+        "de": "Kranführer/in",
+        "en": "Crane operator"
+      },
+      {
+        "de": "Maurer/in",
+        "en": "Bricklayer"
+      },
+      {
+        "de": "Zimmerer/Zimmerin",
+        "en": "Carpenter"
+      },
+      {
+        "de": "Dachdecker/in",
+        "en": "Roofer"
+      },
+      {
+        "de": "Maler/in und Lackierer/in",
+        "en": "Painter and varnisher"
+      },
+      {
+        "de": "Stuckateur/in",
+        "en": "Plasterer"
+      },
+      {
+        "de": "Gerüstbauer/in",
+        "en": "Scaffolder"
+      },
+      {
+        "de": "Straßenbauer/in",
+        "en": "Road builder"
+      },
+      {
+        "de": "Auszubildende/r Bau",
+        "en": "Construction apprentice"
+      }
+    ]
+  },
+  {
+    "de": "Elektro",
+    "en": "Electrical",
+    "roles": [
+      {
+        "de": "Elektromeister/in",
+        "en": "Electrical master"
+      },
+      {
+        "de": "Elektroniker/in Energie- und Gebäudetechnik",
+        "en": "Electronics technician, energy and building"
+      },
+      {
+        "de": "Elektroniker/in",
+        "en": "Electrician"
+      },
+      {
+        "de": "Obermonteur/in Elektro",
+        "en": "Lead fitter electrical"
+      },
+      {
+        "de": "Projektleiter/in Elektrotechnik",
+        "en": "Electrical project manager"
+      },
+      {
+        "de": "Elektriker/in Rechenzentrum",
+        "en": "Data centre electrician"
+      },
+      {
+        "de": "Monteur/in PV",
+        "en": "PV installer"
+      },
+      {
+        "de": "Servicetechniker/in PV",
+        "en": "PV service technician"
+      },
+      {
+        "de": "Spleißtechniker/in Glasfaser",
+        "en": "Fibre optic splicer"
+      },
+      {
+        "de": "Monteur/in Glasfaser",
+        "en": "Fibre optic installer"
+      },
+      {
+        "de": "Auszubildende/r Elektroniker",
+        "en": "Electrical apprentice"
+      }
+    ]
+  },
+  {
+    "de": "Sanitär, Heizung, Klima",
+    "en": "Plumbing, heating and cooling",
+    "roles": [
+      {
+        "de": "SHK-Meister/in",
+        "en": "Plumbing, heating and cooling master"
+      },
+      {
+        "de": "Anlagenmechaniker/in SHK",
+        "en": "Plant mechanic plumbing, heating, cooling"
+      },
+      {
+        "de": "Klimatechniker/in",
+        "en": "HVAC technician"
+      },
+      {
+        "de": "Klimaanlagenmonteur/in",
+        "en": "HVAC installer"
+      },
+      {
+        "de": "Kälteanlagenbauer/in",
+        "en": "Refrigeration technician"
+      },
+      {
+        "de": "Kundendiensttechniker/in SHK",
+        "en": "Service technician heating"
+      },
+      {
+        "de": "Wärmepumpen-Monteur/in",
+        "en": "Heat pump installer"
+      },
+      {
+        "de": "Auszubildende/r SHK",
+        "en": "Plumbing apprentice"
+      }
+    ]
+  },
+  {
+    "de": "Metall und Maschinen",
+    "en": "Metal and machines",
+    "roles": [
+      {
+        "de": "Schweißer/in",
+        "en": "Welder"
+      },
+      {
+        "de": "Metallbauer/in",
+        "en": "Metal worker"
+      },
+      {
+        "de": "Industriemechaniker/in",
+        "en": "Industrial mechanic"
+      },
+      {
+        "de": "Mechatroniker/in",
+        "en": "Mechatronics technician"
+      },
+      {
+        "de": "CNC-Fachkraft",
+        "en": "CNC machinist"
+      },
+      {
+        "de": "Maschinenführer/in",
+        "en": "Machine operator"
+      },
+      {
+        "de": "Anlagenführer/in",
+        "en": "Plant operator"
+      },
+      {
+        "de": "Instandhalter/in",
+        "en": "Maintenance technician"
+      },
+      {
+        "de": "Bohrgeräteführer/in",
+        "en": "Drilling rig operator"
+      },
+      {
+        "de": "Spülungstechniker/in",
+        "en": "Drilling fluid technician"
+      }
+    ]
+  },
+  {
+    "de": "Fahrzeuge und Transport",
+    "en": "Vehicles and transport",
+    "roles": [
+      {
+        "de": "Kfz-Mechatroniker/in",
+        "en": "Vehicle mechatronics technician"
+      },
+      {
+        "de": "Berufskraftfahrer/in",
+        "en": "Truck driver"
+      },
+      {
+        "de": "Fahrer/in Baufahrzeuge",
+        "en": "Driver, construction vehicles"
+      },
+      {
+        "de": "Lagerlogistiker/in",
+        "en": "Warehouse logistics worker"
+      },
+      {
+        "de": "Disponent/in",
+        "en": "Dispatcher"
+      },
+      {
+        "de": "Fuhrparkkoordinator/in",
+        "en": "Fleet coordinator"
+      },
+      {
+        "de": "Gabelstaplerfahrer/in",
+        "en": "Forklift driver"
+      }
+    ]
+  },
+  {
+    "de": "Büro und Leitung",
+    "en": "Office and management",
+    "roles": [
+      {
+        "de": "Geschäftsführer/in",
+        "en": "Managing director"
+      },
+      {
+        "de": "Filialleitung",
+        "en": "Branch manager"
+      },
+      {
+        "de": "Projektleiter/in",
+        "en": "Project manager"
+      },
+      {
+        "de": "Betriebsleiter/in",
+        "en": "Operations manager"
+      },
+      {
+        "de": "Leiter/in Einkauf",
+        "en": "Purchasing manager"
+      },
+      {
+        "de": "Einkäufer/in",
+        "en": "Buyer"
+      },
+      {
+        "de": "Controller/in",
+        "en": "Controller"
+      },
+      {
+        "de": "Bilanzbuchhalter/in",
+        "en": "Accountant"
+      },
+      {
+        "de": "Buchhalter/in",
+        "en": "Bookkeeper"
+      },
+      {
+        "de": "Debitoren-/Kreditorenbuchhalter/in",
+        "en": "Accounts payable and receivable"
+      },
+      {
+        "de": "Personalreferent/in",
+        "en": "HR officer"
+      },
+      {
+        "de": "Assistenz der Geschäftsführung",
+        "en": "Executive assistant"
+      },
+      {
+        "de": "Büroleiter/in",
+        "en": "Office administrator"
+      },
+      {
+        "de": "Planer/in",
+        "en": "Planner"
+      },
+      {
+        "de": "Verkäufer/in",
+        "en": "Sales assistant"
+      }
+    ]
+  },
+  {
+    "de": "IT und Technik",
+    "en": "IT and technology",
+    "roles": [
+      {
+        "de": "IT-Systemadministrator/in",
+        "en": "IT system administrator"
+      },
+      {
+        "de": "Softwareentwickler/in",
+        "en": "Software developer"
+      },
+      {
+        "de": "ERP-/Prozessmanager/in",
+        "en": "ERP and process manager"
+      },
+      {
+        "de": "Netzwerktechniker/in",
+        "en": "Network technician"
+      },
+      {
+        "de": "Datenanalyst/in",
+        "en": "Data analyst"
+      }
+    ]
+  },
+  {
+    "de": "Umwelt und Energie",
+    "en": "Environment and energy",
+    "roles": [
+      {
+        "de": "Umwelt-/Entsorgungskoordinator/in",
+        "en": "Environmental and waste coordinator"
+      },
+      {
+        "de": "Fachkraft Anlagenbetrieb",
+        "en": "Plant technician, recycling"
+      },
+      {
+        "de": "Planer/in Erneuerbare Energien",
+        "en": "Renewable energy planner"
+      },
+      {
+        "de": "Projektleiter/in PV & Speicher",
+        "en": "Renewable energy project manager"
+      }
+    ]
+  },
+  {
+    "de": "Pflege und Gesundheit",
+    "en": "Care and health",
+    "roles": [
+      {
+        "de": "Pflegefachkraft",
+        "en": "Nurse"
+      },
+      {
+        "de": "Pflegehelfer/in",
+        "en": "Care assistant"
+      },
+      {
+        "de": "Medizinische/r Fachangestellte/r",
+        "en": "Medical assistant"
+      },
+      {
+        "de": "Physiotherapeut/in",
+        "en": "Physiotherapist"
+      }
+    ]
+  },
+  {
+    "de": "Küche und Gastronomie",
+    "en": "Food and hospitality",
+    "roles": [
+      {
+        "de": "Koch/Köchin",
+        "en": "Cook"
+      },
+      {
+        "de": "Bäcker/in",
+        "en": "Baker"
+      },
+      {
+        "de": "Fleischer/in",
+        "en": "Butcher"
+      },
+      {
+        "de": "Restaurantfachmann/-frau",
+        "en": "Restaurant specialist"
+      },
+      {
+        "de": "Hotelfachmann/-frau",
+        "en": "Hotel specialist"
+      }
+    ]
+  }
+]

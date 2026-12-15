@@ -1,0 +1,1162 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Wings49 HR Skill Runway (Copy)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--ink:#1C1B1F;--p:#522583;--pm:#6B3AA0;--deep:#3B1A5E;--gold:#CAAF66;--golddeep:#9C7F35;--mut:#4A4A55;--line:#E3E0D8;--line2:#C9C5B8;--cream:#FFFFFF;--bg:#FFFFFF;--font:"Roboto",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--err:#B3261E;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55}
+h1,h2,h3,p,ol,ul{margin:0}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pm);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.num{font-variant-numeric:tabular-nums}
+.sub{font-size:13px;color:var(--mut)}
+.note{font-size:14px;color:var(--mut)}
+.lead{color:var(--mut);font-size:16px}
+/* buttons */
+.btn{display:inline-block;border:1.5px solid var(--p);background:var(--p);color:#fff;padding:10px 22px;border-radius:999px;font-weight:500;text-decoration:none;line-height:1.3;transition:background .15s,color .15s}
+.btn:hover{background:var(--ink);border-color:var(--ink)}
+.btn.ghost{background:#fff;color:var(--p)}.btn.ghost:hover{background:#fff;border-color:var(--ink);color:var(--ink)}
+.btn.big{padding:13px 36px;font-size:17px}
+.btn.xl{padding:14px 30px;font-size:17px}
+.link{background:none;border:0;padding:2px 0;color:var(--p);text-decoration:underline;text-underline-offset:3px;font-weight:500}
+/* nav */
+.nav{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:20px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--p);text-decoration:none;font-weight:700;font-size:19px}
+.logo-mark{width:34px;height:34px;border:2px solid var(--p);border-radius:9px;display:grid;place-items:center;font-size:16px}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{padding:8px 14px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;border-radius:999px}
+.links a:hover{color:var(--p);text-decoration:underline;text-underline-offset:4px}
+.lang{display:flex;border:1.5px solid var(--p);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:#fff;color:var(--p);padding:6px 12px;font-weight:500;font-size:14px}
+.lang button[aria-pressed="true"]{background:var(--p);color:#fff}
+/* sections */
+.sect{padding:64px 0;border-top:1px solid var(--line)}
+.sect:first-of-type{border-top:0}
+.hero{padding:72px 0 64px}
+.eyebrow{color:var(--pm);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.hero h1{font-size:clamp(30px,4.6vw,50px);line-height:1.1;font-weight:700;color:var(--p);letter-spacing:-.01em;max-width:760px}
+.hero p.big{font-size:19px;line-height:1.55;margin-top:18px;max-width:640px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.chips{list-style:none;padding:0;display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:28px;color:var(--mut);font-size:14px}
+.chips li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--p);margin-right:8px}
+.sect-head{max-width:640px;margin-bottom:28px}
+.sect-head h2,.res-h h2{font-size:clamp(24px,3vw,32px);line-height:1.2;color:var(--p);font-weight:700}
+.sect-head p{margin-top:8px;color:var(--mut);font-size:17px}
+.steps3{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.steps3 li{border:1.5px solid var(--line);border-radius:16px;padding:24px}
+.steps3 .n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--p);color:#fff;font-weight:700;margin-bottom:14px}
+.steps3 h3{font-size:18px;color:var(--p);margin-bottom:6px}
+.steps3 p{font-size:15px}
+/* cards */
+.card{border:1.5px solid var(--line);border-radius:16px;padding:24px;background:#fff}
+.card h3{font-size:20px;color:var(--p);margin-bottom:4px}
+.import{border:2px dashed var(--p);border-radius:16px;padding:28px;text-align:center;margin-bottom:28px}
+.import.over{background:#FAF7FD;border-style:solid}
+.import h3{font-size:22px;color:var(--p);margin-bottom:6px}
+.import p{max-width:560px;margin:0 auto 18px}
+.import .drop{margin-top:12px;font-size:14px;color:var(--mut)}
+.import .cols{margin-top:14px;font-size:13px;color:var(--mut);max-width:620px;margin-left:auto;margin-right:auto}
+.or{display:flex;align-items:center;gap:14px;color:var(--mut);font-weight:500;margin:0 0 18px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+/* entry table */
+table{border-collapse:collapse;width:100%}
+table.entry th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);text-align:left;padding:6px 8px;font-weight:500}
+table.entry td{padding:4px 4px;vertical-align:middle}
+table.entry input,table.entry select{width:100%;border:1.5px solid var(--line2);border-radius:10px;padding:8px 10px;background:#fff;min-height:40px}
+table.entry input:focus,table.entry select:focus{border-color:var(--p)}
+table.entry .x{border:0;background:none;color:var(--mut);font-size:22px;line-height:1;padding:6px 10px}
+table.entry .x:hover{color:var(--p)}
+table.entry:not(.full) .c-dept{display:none}
+.people-wrap{margin-top:14px;max-height:none}
+.calcrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:18px 0 10px}
+.stale-note{border:1.5px solid var(--p);border-radius:12px;padding:11px 14px;font-size:14px;margin-top:8px}
+.status{margin-top:12px;font-size:14px;font-weight:500;color:var(--p)}
+.status.bad{color:var(--err)}
+.warns{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--mut)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.actions .btn{padding:7px 16px;font-size:14px}
+.toolrow{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;margin:20px 0 28px;font-size:15px}
+/* results */
+#results.stale{opacity:.5}
+.res{border-top:1px solid var(--line);padding:32px 0}
+.res:first-child{border-top:0;padding-top:8px}
+.res-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:16px}
+.res-h h2{font-size:24px}
+.mean{border-left:4px solid var(--p);padding:4px 0 4px 16px;margin:14px 0 20px;font-size:17px}
+.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.metric{border:1.5px solid var(--line);border-radius:14px;padding:16px}
+.metric .v{font-size:34px;font-weight:700;color:var(--p);line-height:1.1}
+.metric .l{font-weight:500;margin-top:4px;font-size:14px}
+.metric .s{font-size:13px;color:var(--mut);margin-top:2px}
+.seg{display:inline-flex;border:1.5px solid var(--p);border-radius:999px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:#fff;color:var(--p);padding:6px 14px;font-weight:500;font-size:14px}
+.seg button[aria-pressed="true"]{background:var(--p);color:#fff}
+table.s3 th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);text-align:left;padding:8px 10px;font-weight:500;border-bottom:1.5px solid var(--line2)}
+table.s3 td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+table.s3 tbody tr[data-n]{cursor:pointer}
+table.s3 tbody tr[data-n]:hover td{background:#FAF7FD}
+.rolebtn{background:none;border:0;padding:0;text-align:left;font-weight:700;color:var(--p);text-decoration:underline;text-underline-offset:3px}
+.pill{display:inline-block;border-radius:999px;padding:2px 11px;font-size:13px;font-weight:500;border:1.5px solid var(--p);color:var(--p);background:#fff;white-space:nowrap}
+.pill.High,.pill.Strong{background:var(--p);color:#fff}
+.pill.Medium,.pill.Shortage{border-style:solid}
+.pill.Low,.pill.None,.pill.Nodata,.pill.NotListed{border-color:var(--line2);color:var(--mut)}
+.pill.Watch{border-style:dashed}
+.late{font-weight:700}.soon{font-weight:500}.good{color:var(--mut)}
+.tbl-wrap{overflow-x:auto}
+/* idle */
+.idle{border:1.5px solid var(--line);border-radius:16px;padding:28px;text-align:center}
+.idle h2{font-size:20px;color:var(--p);margin-bottom:6px}
+.idle p{max-width:560px;margin:0 auto;color:var(--mut)}
+/* report + footer */
+.repcard{display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:space-between;border:1.5px solid var(--p);border-radius:16px;padding:26px}
+.repcard h2{font-size:22px;color:var(--p)}.repcard p{margin-top:4px;max-width:520px}
+.rep-cta{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.price{font-size:22px;font-weight:700;color:var(--p)}
+.msg{flex-basis:100%;font-size:14px;color:var(--mut)}
+.foot{border-top:1.5px solid var(--p);padding:32px 0 40px}
+.foot-in{display:grid;grid-template-columns:.5fr 1.5fr;gap:28px}
+.foot b{color:var(--p);font-size:18px}
+.foot p{font-size:13px;color:var(--mut);line-height:1.65}
+.foot p+p{margin-top:8px;color:var(--ink)}
+/* modals */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(59,26,94,.4);display:flex;align-items:flex-start;justify-content:center;padding:max(16px,4vh) 16px;overflow:auto}
+.sheet{position:relative;background:#fff;border-radius:16px;border:1.5px solid var(--p);padding:26px;width:100%;max-width:640px}
+.sheet.wide{max-width:860px}
+.sheet h2{font-size:22px;color:var(--p);margin:0 28px 14px 0}
+.sheet h3{font-size:18px;color:var(--p)}
+.mx{position:absolute;right:12px;top:10px;border:0;background:none;font-size:28px;line-height:1;color:var(--p);padding:6px 10px}
+.sheet ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;counter-reset:st}
+.sheet ol li{counter-increment:st;border:1.5px solid var(--line);border-radius:12px;padding:14px;font-size:14px;line-height:1.55}
+.sheet ol li::before{content:counter(st);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--p);color:#fff;font-weight:700;font-size:13px;margin-bottom:8px}
+.facts{display:flex;gap:8px 14px;flex-wrap:wrap;margin:8px 0 14px;font-size:14px;align-items:center}
+details.more{border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;margin:12px 0}
+details.more summary{cursor:pointer;font-weight:500;color:var(--p)}
+.pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pillar{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}.pillar b{color:var(--p)}
+table.routes{margin-top:12px}
+table.routes th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);text-align:left;padding:6px 8px;font-weight:500;border-bottom:1.5px solid var(--line2)}
+table.routes td{padding:9px 8px;border-bottom:1px solid var(--line);font-size:14px}
+.mkt{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;font-size:14px}
+.chart{width:100%;height:auto}
+.chart text{font-size:11px;fill:var(--mut)}.chart .val{fill:var(--ink);font-weight:500}.chart line{stroke:var(--line)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field label{display:block;font-size:13px;color:var(--mut);margin-bottom:3px}
+.field input{width:100%;border:1.5px solid var(--line2);border-radius:10px;padding:8px 10px;min-height:40px}
+.sc-grid{display:grid;gap:16px}
+.out>div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.out .big{font-weight:700;color:var(--p);font-size:16px;border-bottom:0}
+.dept-row{display:grid;grid-template-columns:1.4fr 1fr 40px;gap:12px;align-items:center;margin:8px 0;font-size:14px}
+.dept-row small{display:block;color:var(--mut)}
+.track{height:10px;border:1.5px solid var(--line2);border-radius:99px;overflow:hidden}.fill{height:100%;background:var(--p)}
+.fill.Medium{opacity:.7}.fill.Low{opacity:.4}
+.empty{color:var(--mut)}
+/* narrow screens */
+@media (max-width:860px){
+  .links{display:none}.nav-in{gap:12px}.lang{margin-left:auto}
+  .steps3{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.steps3 li{padding:16px}.steps3 h3{font-size:16px}.steps3 p{font-size:14px}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot-in{grid-template-columns:1fr}
+  .sect{padding:44px 0}.hero{padding:44px 0 40px}
+}
+@media (max-width:700px){
+  table.s3 thead{display:none}
+  table.s3,table.s3 tbody,table.s3 tr,table.s3 td{display:block;width:100%}
+  table.s3 tr{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+  table.s3 td{border:0;padding:3px 0;display:flex;justify-content:space-between;gap:12px;text-align:right}
+  table.s3 td::before{content:attr(data-l);color:var(--mut);font-size:13px;text-align:left;flex:none}
+  table.s3 td:first-child{display:block;text-align:left}table.s3 td:first-child::before{content:none}
+  table.s3 tbody tr[data-n]:hover td{background:none}
+  table.entry thead{display:none}
+  table.entry,table.entry tbody,table.entry tr,table.entry td{display:block;width:100%}
+  table.entry tr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;border:1.5px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px;position:relative}
+  table.entry td{padding:0}
+  table.entry td.c-n{display:none}
+  table.entry td.c-role,table.entry td.c-dept{grid-column:1/-1;padding-right:34px}
+  table.entry td.c-del{position:absolute;right:2px;top:6px;width:auto}
+  .import{padding:20px 16px}
+  .sheet ol,.pillars,.fields{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .steps3{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+  .steps3 li{flex:0 0 78%;scroll-snap-align:start}
+  .metrics{grid-template-columns:1fr 1fr}
+}
+
+/* hero with picture */
+.logo-t{display:flex;flex-direction:column;line-height:1.15}.logo-t b{font-size:17px}.logo-t small{font-size:12px;font-weight:400;color:var(--mut)}
+.logo-mark{background:var(--p);color:#fff;border-color:var(--p)}
+.hero{background:linear-gradient(135deg,#3B1A5E,#522583);color:#fff;padding:0;border-top:0;overflow:hidden}
+.hero-in{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding-top:56px;padding-bottom:56px}
+.hero .eyebrow{color:#EFE6F7}
+.hero h1{color:#fff}.hero p.big{color:#EFE6F7}
+.btn-light,.btn-line{display:inline-block;text-decoration:none;padding:13px 28px;border-radius:999px;font-weight:500;font-size:17px;line-height:1.3}
+.btn-light{background:#fff;color:var(--p);border:1.5px solid #fff}.btn-light:hover{background:#F3EBFA}
+.btn-line{border:1.5px solid rgba(255,255,255,.7);color:#fff}.btn-line:hover{background:rgba(255,255,255,.12)}
+.hero .chips{color:#EFE6F7}.hero .chips li::before{background:#fff}
+.hero-scene{width:100%;height:auto;max-height:340px;display:block}
+.team-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.team-head .up{text-align:right;display:flex;flex-direction:column;gap:2px;align-items:flex-end}
+.team-head .up .btn{padding:7px 16px;font-size:14px}
+.card #drop.over{outline:2px dashed var(--p);outline-offset:6px;border-radius:12px}
+.idle-art{width:96px;height:auto;margin-bottom:10px}
+@media (max-width:860px){.hero-in{grid-template-columns:1fr;padding-top:36px;padding-bottom:32px}.hero-scene{max-height:240px}.team-head .up{align-items:flex-start;text-align:left}}
+
+/* Wings49 brand: cream page, white cards, purple, gold accents */
+.nav{border-bottom:3px solid var(--gold)}
+.sect{border-top:0}
+.sect-head h2,.res-h h2{position:relative;padding-bottom:10px}
+.sect-head h2::after,.res-h h2::after{content:"";position:absolute;left:0;bottom:0;width:48px;height:3px;border-radius:2px;background:var(--gold)}
+.steps3 li,.card,.metric,.idle,.repcard,.pillar,.mkt,details.more,.sheet ol li{background:#fff}
+.steps3 li{border-color:var(--line);border-top:3px solid var(--gold)}
+.steps3 .n{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--gold)}
+.steps3 h3,.card h3,.res-h h2{color:var(--p)}
+.metric{border-top:3px solid var(--gold)}
+.metric .l{color:var(--ink)}
+.mean{border-left-color:var(--gold);background:#fff;padding:12px 16px;border-radius:0 12px 12px 0}
+.chips li::before{background:var(--gold)}
+.hero{border-bottom:4px solid var(--gold)}
+.hero .eyebrow{color:var(--gold)}
+.hero .chips li::before{background:var(--gold)}
+.repcard{border-color:var(--gold);border-width:2px}
+.foot{background:linear-gradient(180deg,#522583,#3B1A5E);border-top:4px solid var(--gold);color:#fff}
+.foot b{color:#fff}.foot p,.foot p+p{color:#EFE6F7}
+.logo-t small{color:var(--mut)}
+table.s3 tbody tr[data-n]:hover td{background:rgba(82,37,131,.06)}
+.import.over,.card #drop.over{background:transparent}
+.pill{background:#fff}.pill.High,.pill.Strong{background:var(--p);border-color:var(--p);color:#fff}
+.pill.Watch{border-style:dashed}
+.seg button,.lang button{background:#fff}.seg button[aria-pressed="true"],.lang button[aria-pressed="true"]{background:var(--p);color:#fff}
+.lead,.sect-head p,.note,.sub,.chart text{color:var(--mut)}
+.chart text{fill:var(--mut)}
+.team-head .up #uploadtop{background:var(--p);color:#fff;border:2px solid var(--gold);padding:9px 20px 9px 16px;font-size:15px;font-weight:500;display:inline-flex;align-items:center;gap:10px;box-shadow:0 2px 0 var(--golddeep)}
+.team-head .up #uploadtop::before{content:"";width:18px;height:18px;flex:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23CAAF66' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V4M7 9l5-5 5 5M4 20h16'/%3E%3C/svg%3E")}
+.team-head .up #uploadtop:hover{background:var(--deep)}
+.team-head .up .note{margin-top:4px}
+.foot p a{color:#fff;font-weight:500;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+.sect.alt{background:#fff}
+.manual{font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--p);margin-top:16px}
+.team-head{display:block}
+.team-head .up{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;text-align:left;gap:6px 14px;margin-top:14px}
+.team-head .up .note{margin:0}
+.team-head .up #uploadtop{white-space:nowrap}
+@media (max-width:860px){.team-head .up{align-items:center;text-align:left}}
+@media (max-width:420px){.team-head .up #uploadtop{font-size:14px;padding:9px 14px 9px 12px}}
+.team-head{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:nowrap;gap:20px}
+.team-head>div:first-child{flex:1 1 auto;min-width:0}
+.team-head .up{flex:none;display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:6px;margin-top:0}
+.team-head .up .note{margin:0}
+@media (max-width:640px){.team-head{flex-wrap:wrap}.team-head .up{align-items:flex-end;width:100%}}
+@media(min-width:700px){.res-h{flex-wrap:nowrap}.res-h>div:first-child{flex:1 1 0;min-width:0}.res-h>.seg{flex:0 0 auto;flex-wrap:nowrap;white-space:nowrap}}
+</style>
+<div class="site" id="top">
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top"><span class="logo-mark">W</span><span class="logo-t"><b>Wings49 HR</b><small>Skill Runway</small></span></a>
+    <nav class="links" data-i18n-aria="navAria"><a href="#how" data-i18n="navHow"></a><a href="#calculator" data-i18n="navCalc"></a></nav>
+    <div class="lang" role="group" aria-label="Sprache / Language" id="lang"><button type="button" data-lang="de" aria-pressed="true">DE</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <div class="eyebrow" data-i18n="eyebrow"></div>
+      <h1 data-i18n="h1"></h1>
+      <p class="big" data-i18n="heroP"></p>
+      <div class="hero-btns"><a class="btn-light" href="#calculator" data-i18n="heroTry"></a><a class="btn-line" href="#how" data-i18n="heroHow"></a></div>
+      <ul class="chips"><li data-i18n="chip1"></li><li data-i18n="chip2"></li><li data-i18n="chip3"></li></ul>
+    </div>
+    <svg class="hero-scene" viewBox="0 0 520 340" role="img" data-i18n-aria="sceneAria">
+  <defs>
+    <symbol id="wk" viewBox="0 0 40 90">
+      <path d="M6 90V54a14 14 0 0 1 28 0v36z" fill="var(--shirt)"/>
+      <rect x="6" y="64" width="28" height="5" fill="var(--stripe)" opacity=".85"/>
+      <circle cx="20" cy="30" r="9" fill="var(--skin)"/>
+      <path d="M9 28a11 11 0 0 1 22 0z" fill="var(--hat)"/>
+      <rect x="6" y="27" width="28" height="4" rx="2" fill="var(--hat)"/>
+    </symbol>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B3AA0" stop-opacity="0"/><stop offset="1" stop-color="#8A62B8" stop-opacity=".35"/></linearGradient>
+  </defs>
+  <rect x="0" y="0" width="520" height="340" rx="20" fill="url(#sky)"/>
+  <circle cx="392" cy="112" r="64" fill="#EFE6F7"/>
+  <circle cx="392" cy="112" r="84" fill="none" stroke="#EFE6F7" stroke-opacity=".35" stroke-width="2"/>
+  <ellipse cx="120" cy="70" rx="46" ry="12" fill="#fff" opacity=".14"/><ellipse cx="150" cy="60" rx="30" ry="10" fill="#fff" opacity=".14"/>
+  <ellipse cx="270" cy="40" rx="38" ry="10" fill="#fff" opacity=".12"/>
+  <g fill="#4A2379"><rect x="30" y="170" width="46" height="100"/><rect x="82" y="150" width="38" height="120"/><rect x="126" y="184" width="52" height="86"/><rect x="330" y="176" width="44" height="94"/><rect x="380" y="158" width="52" height="112"/><rect x="438" y="190" width="48" height="80"/></g>
+  <g fill="#CAAF66" opacity=".8"><rect x="40" y="184" width="8" height="8"/><rect x="58" y="184" width="8" height="8"/><rect x="40" y="206" width="8" height="8"/><rect x="92" y="166" width="8" height="8"/><rect x="106" y="190" width="8" height="8"/><rect x="92" y="212" width="8" height="8"/><rect x="342" y="192" width="8" height="8"/><rect x="392" y="176" width="8" height="8"/><rect x="410" y="200" width="8" height="8"/><rect x="450" y="206" width="8" height="8"/></g>
+  <rect x="0" y="266" width="520" height="60" rx="10" fill="#2A1046"/>
+  <line x1="16" y1="296" x2="504" y2="296" stroke="#CAAF66" stroke-width="3" stroke-dasharray="20 14" stroke-linecap="round"/>
+  <use href="#wk" x="36" y="184" width="44" height="99" style="--hat:#CAAF66;--skin:#E8B88E;--shirt:#8B6BB5;--stripe:#F1ECF7"/>
+  <use href="#wk" x="92" y="190" width="42" height="94" style="--hat:#CAAF66;--skin:#C98F63;--shirt:#6B3AA0;--stripe:#F1ECF7"/>
+  <use href="#wk" x="146" y="194" width="40" height="90" style="--hat:#CAAF66;--skin:#E8B88E;--shirt:#8B6BB5;--stripe:#F1ECF7"/>
+  <use href="#wk" x="198" y="198" width="38" height="86" style="--hat:#CAAF66;--skin:#D9A074;--shirt:#6B3AA0;--stripe:#F1ECF7"/>
+  <rect x="250" y="216" width="40" height="66" rx="8" fill="none" stroke="#EFE6F7" stroke-width="2.5" stroke-dasharray="6 6"/>
+  <use href="#wk" x="306" y="200" width="38" height="86" style="--hat:#fff;--skin:#E8B88E;--shirt:#F1ECF7;--stripe:#CAAF66"/>
+  <use href="#wk" x="352" y="206" width="36" height="80" style="--hat:#fff;--skin:#C98F63;--shirt:#F1ECF7;--stripe:#CAAF66"/>
+  <use href="#wk" x="396" y="210" width="34" height="76" style="--hat:#fff;--skin:#D9A074;--shirt:#F1ECF7;--stripe:#CAAF66"/>
+  <path d="M470 40 C 400 30, 330 120, 270 210" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="2 8" stroke-linecap="round"/>
+  <g transform="translate(472 40) rotate(-25)" fill="#fff"><path d="M0-12 L5-3 L26 8 V13 L5 8 L4 20 L11 25 V28 L0 26 L-11 28 V25 L-4 20 L-5 8 L-26 13 V8 L-5-3 Z"/></g>
+  <g font-family="Roboto, system-ui, sans-serif" font-size="14" font-weight="500">
+    <rect x="30" y="118" width="124" height="28" rx="14" fill="#CAAF66"/><text x="92" y="137" text-anchor="middle" fill="#2A1046" data-i18n="sceneOld"></text>
+    <rect x="258" y="294" width="0" height="0"/>
+    <rect x="296" y="146" width="140" height="28" rx="14" fill="#fff"/><text x="366" y="165" text-anchor="middle" fill="#3B1A5E" data-i18n="sceneYoung"></text>
+    <rect x="196" y="214" width="0" height="0"/>
+  </g>
+</svg>
+  </div>
+</section>
+
+<section class="sect" id="how" aria-labelledby="t-hows">
+  <div class="wrap">
+    <div class="sect-head"><h2 id="t-hows" data-i18n="howT"></h2><p data-i18n="howSub"></p></div>
+    <ol class="steps3">
+      <li><span class="n">1</span><h3 data-i18n="s1h"></h3><p data-i18n="s1p"></p></li>
+      <li><span class="n">2</span><h3 data-i18n="s2h"></h3><p data-i18n="s2p"></p></li>
+      <li><span class="n">3</span><h3 data-i18n="s3h"></h3><p data-i18n="s3p"></p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sect" id="calculator" aria-labelledby="t-calc">
+  <div class="wrap">
+    <div class="sect-head"><h2 id="t-calc" data-i18n="calcT"></h2><p data-i18n="calcSub"></p></div>
+    <main>
+      <section class="card" id="start" aria-labelledby="h-start"><div id="drop">
+        <div class="team-head"><div><h3 id="h-start" data-i18n="teamH"></h3><p class="note" data-i18n="teamP"></p></div><div class="up"><button type="button" class="btn ghost" id="uploadtop" data-i18n="impBtn"></button><input type="file" id="file" accept=".xlsx,.xls,.csv" hidden><div class="note" data-i18n="impDrop"></div></div></div>
+        <p class="manual" data-i18n="manual"></p>
+        <div class="people-wrap">
+          <table class="entry" id="entrytbl">
+            <thead><tr><th>#</th><th data-i18n="thRole"></th><th class="c-dept" data-i18n="thDept"></th><th data-i18n="thMonth"></th><th data-i18n="thYear"></th><th data-i18n="thImp"></th><th><span class="sr" data-i18n="remove"></span></th></tr></thead>
+            <tbody id="people"></tbody>
+          </table>
+        </div>
+        <datalist id="dl-role"></datalist><datalist id="dl-dept"></datalist>
+        <p class="note" style="margin-top:8px" data-i18n="impNote"></p>
+        <div class="calcrow">
+          <button type="button" class="btn ghost" id="addperson" data-i18n="add"></button>
+          <button type="button" class="btn big" id="calcbtn" data-i18n="calc"></button>
+          <button type="button" class="btn ghost" id="moredet" aria-pressed="false" data-i18n="moreDet"></button>
+        </div>
+        <div class="stale-note" id="stale" hidden data-i18n-html="stale"></div>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+        <ul class="warns" id="warns"></ul>
+        <div class="actions">
+          <span class="note" data-i18n="orLbl"></span>
+          <button type="button" class="btn ghost" id="sample" data-i18n="exSmall"></button>
+          <button type="button" class="btn ghost" id="sample50" data-i18n="ex50"></button>
+          <button type="button" class="btn ghost" id="clearall" data-i18n="clear"></button>
+        </div>
+      </div></section>
+      <div class="toolrow"><button type="button" class="link" data-open="m-how" data-i18n="lnkHow"></button><button type="button" class="link" data-open="m-chart" data-i18n="lnkChart"></button><button type="button" class="link" data-open="m-more" data-i18n="lnkMore"></button></div>
+
+      <div id="results" hidden>
+        <section class="res" aria-labelledby="h-over">
+          <div class="res-h"><h2 id="h-over" data-i18n="overH"></h2></div>
+          <p class="note" id="over-sub"></p>
+          <div class="mean" id="mean"></div>
+          <div class="metrics" id="metrics"></div>
+        </section>
+        <section class="res" aria-labelledby="h-risk">
+          <div class="res-h">
+            <div><h2 id="h-risk" data-i18n="riskH"></h2><p class="lead" data-i18n="riskP"></p></div>
+            <div class="seg" role="group" id="bands" data-i18n-aria="bandAria">
+              <button type="button" data-b="All" aria-pressed="true"></button><button type="button" data-b="High" aria-pressed="false"></button><button type="button" data-b="Medium" aria-pressed="false"></button><button type="button" data-b="Low" aria-pressed="false"></button>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+            <table class="s3"><thead id="rows-head"></thead><tbody id="rows"></tbody></table>
+          </div>
+          <p class="note" style="margin-top:10px" data-i18n="riskNote"></p>
+          <p style="margin-top:8px"><button type="button" class="link" id="more"></button></p>
+        </section>
+        <section class="res" aria-labelledby="h-mkt">
+          <div class="res-h"><div><h2 id="h-mkt" data-i18n="mktH"></h2><p class="lead" data-i18n="mktP"></p></div></div>
+          <div class="tbl-wrap" id="mkt"></div>
+          <p class="note" style="margin-top:10px" id="mkt-miss"></p>
+          <p class="note" style="margin-top:6px" data-i18n="mktSrc"></p>
+          <p class="note" style="margin-top:6px" data-i18n="mktList"></p>
+        </section>
+      </div>
+      <div class="idle" id="idle"><svg class="idle-art" viewBox="0 0 120 90" aria-hidden="true"><rect x="8" y="10" width="104" height="70" rx="10" fill="#fff" stroke="#C9B7DE" stroke-width="2"/><rect x="24" y="48" width="14" height="22" rx="3" fill="#522583"/><rect x="46" y="36" width="14" height="34" rx="3" fill="#6B3AA0"/><rect x="68" y="26" width="14" height="44" rx="3" fill="#8A62B8"/><rect x="90" y="40" width="10" height="30" rx="3" fill="#D9CBEA"/></svg><h2 data-i18n="idleH"></h2><p data-i18n-html="idleP"></p></div>
+    </main>
+  </div>
+</section>
+
+<section class="sect" id="report" aria-labelledby="h-rep">
+  <div class="wrap">
+    <div class="repcard">
+      <div><h2 id="h-rep" data-i18n="repH"></h2><p data-i18n="repP"></p></div>
+      <div class="rep-cta"><span class="price" id="price"></span><button type="button" class="btn" id="buyrep" data-i18n="repBtn"></button></div>
+      <div class="msg" id="repmsg" hidden></div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div><b>Wings49 HR</b><br>Skill Runway</div>
+    <div><p data-i18n="foot1"></p><p data-i18n-html="foot2"></p></div>
+  </div>
+</footer>
+</div>
+
+<div class="modal" id="m-how" hidden><div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="t-how"><button type="button" class="mx" data-close data-i18n-aria="close">&times;</button>
+  <h2 id="t-how" data-i18n="howH"></h2>
+  <ol>
+    <li data-i18n-html="how1"></li><li data-i18n-html="how2"></li><li data-i18n-html="how3"></li><li data-i18n-html="how4"></li><li data-i18n-html="how5"></li>
+  </ol>
+  <p class="note" style="margin-top:14px" data-i18n="foot1"></p>
+</div></div>
+<div class="modal" id="m-chart" hidden><div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="t-chart"><button type="button" class="mx" data-close data-i18n-aria="close">&times;</button>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:8px">
+    <div><h2 id="t-chart" style="margin:0" data-i18n="chartH"></h2><p class="note" data-i18n="chartP"></p></div>
+    <div class="seg" role="group" id="horizon" data-i18n-aria="horAria">
+      <button type="button" data-h="2" aria-pressed="false"></button><button type="button" data-h="5" aria-pressed="false"></button><button type="button" data-h="10" aria-pressed="true"></button><button type="button" data-h="15" aria-pressed="false"></button>
+    </div>
+  </div>
+  <svg id="chart" class="chart" viewBox="0 0 640 250" role="img"></svg>
+  <p class="note" id="chart-note"></p>
+</div></div>
+<div class="modal" id="m-role" hidden><div class="sheet" role="dialog" aria-modal="true" data-i18n-aria="roleAria"><button type="button" class="mx" data-close data-i18n-aria="close">&times;</button>
+  <div id="panel" aria-live="polite"></div>
+</div></div>
+<div class="modal" id="m-more" hidden><div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="t-more"><button type="button" class="mx" data-close data-i18n-aria="close">&times;</button>
+  <h2 id="t-more" data-i18n="moreH"></h2>
+  <details class="more"><summary data-i18n="deptSum"></summary><div id="dept" style="margin-top:14px"></div></details>
+  <details class="more"><summary data-i18n="scSum"></summary>
+    <div class="sc-grid" style="margin-top:12px">
+      <div class="fields">
+        <div class="field"><label for="c-g" data-i18n="scG"></label><input id="c-g" type="number" step="1" data-sc="growth"></div>
+        <div class="field"><label for="c-p" data-i18n="scP"></label><input id="c-p" type="number" step="1" data-sc="prod"></div>
+        <div class="field"><label for="c-a" data-i18n="scA"></label><input id="c-a" type="number" step="1" data-sc="sage"></div>
+        <div class="field"><label for="c-l" data-i18n="scL"></label><input id="c-l" type="number" step="1" data-sc="loss"></div>
+        <div class="field"><label for="c-ap" data-i18n="scAp"></label><input id="c-ap" type="number" step="1" data-sc="app"></div>
+        <div class="field"><label for="c-i" data-i18n="scI"></label><input id="c-i" type="number" step="1" data-sc="intl"></div>
+        <div class="field"><label for="c-d" data-i18n="scD"></label><input id="c-d" type="number" step="1" data-sc="dom"></div>
+      </div>
+      <div class="out" id="sc-out"></div>
+    </div>
+  </details>
+  <details class="more"><summary data-i18n="setSum"></summary>
+    <div class="fields" style="margin-top:12px">
+      <div class="field"><label for="s-year" data-i18n="sYear"></label><input id="s-year" type="number" step="1" data-k="year"></div>
+      <div class="field"><label for="s-ret" data-i18n="sRet"></label><input id="s-ret" type="number" step="1" data-k="ret"></div>
+      <div class="field"><label for="s-hi" data-i18n="sHi"></label><input id="s-hi" type="number" step="1" data-k="hi"></div>
+      <div class="field"><label for="s-med" data-i18n="sMed"></label><input id="s-med" type="number" step="1" data-k="med"></div>
+      <div class="field"><label for="s-w0" data-i18n="sW0"></label><input id="s-w0" type="number" step="0.05" data-w="0"></div>
+      <div class="field"><label for="s-w1" data-i18n="sW1"></label><input id="s-w1" type="number" step="0.05" data-w="1"></div>
+      <div class="field"><label for="s-w2" data-i18n="sW2"></label><input id="s-w2" type="number" step="0.05" data-w="2"></div>
+      <div class="field"><label for="s-w3" data-i18n="sW3"></label><input id="s-w3" type="number" step="0.05" data-w="3"></div>
+      <div class="field"><label for="s-w4" data-i18n="sW4"></label><input id="s-w4" type="number" step="0.05" data-w="4"></div>
+      <div class="field"><label for="s-dom" data-i18n="sDom"></label><input id="s-dom" type="number" step="1" data-k="dom"></div>
+      <div class="field"><label for="s-intl" data-i18n="sIntl"></label><input id="s-intl" type="number" step="1" data-k="intl"></div>
+      <div class="field"><label for="s-tr" data-i18n="sTr"></label><input id="s-tr" type="number" step="1" data-k="transfer"></div>
+      <div class="field"><label for="s-ramp" data-i18n="sRamp"></label><input id="s-ramp" type="number" step="1" data-k="ramp"></div>
+    </div>
+    <p class="note" id="wsum" style="margin-top:10px"></p>
+    <p style="margin-top:8px"><button type="button" class="link" id="reset" data-i18n="reset"></button></p>
+  </details>
+</div></div>
+<script>
+const TXT = {
+de: {
+ navAria:'Abschnitte', navHow:'So funktioniert’s', navCalc:'Rechner',
+ eyebrow:'Für kleine und mittlere Unternehmen',
+ h1:'Wissen, wer bald in Rente geht und wann Sie mit der Suche beginnen sollten',
+ heroP:'Tragen Sie Ihr Team ein oder laden Sie eine Datei hoch, klicken Sie auf Berechnen und sehen Sie, welche Stellen gefährdet sind und wie knapp Fachkräfte dafür auf dem Arbeitsmarkt sind.',
+ heroTry:'Rechner starten', heroHow:'So funktioniert’s',
+ chip1:'Ohne Anmeldung', chip2:'Keine Namen nötig', chip3:'Daten bleiben in Ihrem Browser',
+ howT:'So funktioniert’s', howSub:'Drei einfache Schritte. Ihre Daten bleiben in Ihrem Browser.',
+ s1h:'Team erfassen', s1p:'Laden Sie eine Datei hoch oder tragen Sie pro Person eine Zeile ein: Beruf, Geburtsjahr und Wichtigkeit der Stelle. Der Geburtsmonat ist optional.',
+ s2h:'Berechnen klicken', s2p:'Das Tool zählt, wer in den nächsten 2, 5 und 10 Jahren das Rentenalter erreicht.',
+ s3h:'Ergebnis ansehen', s3p:'Sie sehen die dringendsten Stellen, wann Sie mit der Suche beginnen sollten und wie knapp Fachkräfte im jeweiligen Beruf sind.',
+ sceneAria:'Berufstätige auf einer Startbahn. Die älteren links gehen bald in Rente, jüngere rechts rücken nach.', sceneOld:'Bald in Rente', sceneYoung:'Jüngeres Team',
+ calcT:'Ihr Team', calcSub:'Wir starten mit Beispielpersonen. Ersetzen Sie sie durch Ihr Team und klicken Sie auf Berechnen.',
+ impH:'Datei hochladen (CSV oder Excel)', impP:'Der schnellste Weg: Laden Sie Ihre Personalliste hoch. Wir erkennen die Spalten automatisch.',
+ impBtn:'Datei hochladen (CSV oder Excel)', impDrop:'oder Datei hierher ziehen',
+ impCols:'Benötigt: Beruf (Rolle) und Geburtsjahr oder Alter. Optional: Geburtsmonat, Abteilung, Wichtigkeit (Hoch, Mittel, Niedrig).',
+ orType:'Oder Personen von Hand eintragen',
+ teamH:'Ihr Team', teamP:'Eine Zeile pro Person. Der Geburtsmonat ist optional, macht die Termine aber genauer. Namen sind nicht nötig.',
+ manual:'Von Hand hinzufügen', thRole:'Beruf', thDept:'Abteilung', thMonth:'Geburtsmonat', thYear:'Geburtsjahr', thImp:'Wichtigkeit', remove:'Entfernen',
+ impNote:'Wichtigkeit: „Hoch“ bedeutet, dass Ihr Betrieb Schwierigkeiten hätte, wenn diese Person ausfällt. Unter „Mehr Angaben“ können Sie die Abteilung ergänzen.',
+ add:'+ Person hinzufügen', calc:'Berechnen', moreDet:'Mehr Angaben', lessDet:'Weniger Angaben',
+ stale:'Sie haben die Liste geändert. Klicken Sie erneut auf <b>Berechnen</b>, um die Ergebnisse zu aktualisieren.',
+ orLbl:'Oder:', exSmall:'Kleines Beispiel', ex50:'Beispiel mit 50 Personen', clear:'Alles löschen',
+ lnkHow:'Wie wird gerechnet?', lnkChart:'Diagramm anzeigen', lnkMore:'Weitere Werkzeuge',
+ rolePh:'Beruf wählen oder eingeben', deptPh:'Wählen oder eingeben', month:'Monat', yearPh:'z. B. 1968',
+ aRole:'Beruf, Person {0}', aDept:'Abteilung, Person {0}', aMonth:'Geburtsmonat, Person {0}', aYear:'Geburtsjahr, Person {0}', aImp:'Wichtigkeit, Person {0}', aDel:'Person {0} entfernen',
+ close:'Schließen', bandAria:'Dringlichkeit filtern', horAria:'Zeitraum', roleAria:'Details zur Stelle',
+ ownRoles:'Ihre eigenen Berufe', baGroup:'Berufe laut Bundesagentur (Engpassliste 2025)',
+ High:'Hoch', Medium:'Mittel', Low:'Niedrig', All:'Alle',
+ person:'Person', people:'Personen',
+ stNone:'Tragen Sie mindestens eine Person mit Beruf und Geburtsjahr ein, um Ergebnisse zu sehen.',
+ stAdded:'{0} {1} erfasst. Klicken Sie auf Berechnen.', stCounted:'{0} {1} in den Ergebnissen berücksichtigt.',
+ wInc1:'{0} Zeile ist noch nicht vollständig. Jede Person braucht einen Beruf und ein Geburtsjahr.', wIncN:'{0} Zeilen sind noch nicht vollständig. Jede Person braucht einen Beruf und ein Geburtsjahr.',
+ lblEx:'Das sind Beispieldaten.', lblLoaded:'Geladen aus {0}.',
+ fNoRows:'Die Datei enthält keine Zeilen.', fMissing:'Diese Spalten wurden nicht gefunden: {0}. Prüfen Sie die erste Zeile Ihrer Datei.', fBy:'Geburtsjahr oder Alter', fRole:'Beruf',
+ fNoImp:'Keine Spalte „Wichtigkeit“ gefunden. Jede Stelle wird als „Mittel“ gezählt.',
+ fSkip1:'{0} Zeile wurde übersprungen, weil Beruf oder Alter fehlte.', fSkipN:'{0} Zeilen wurden übersprungen, weil Beruf oder Alter fehlte.',
+ fCrit1:'{0} Zeile hat eine Wichtigkeit, die nicht Hoch, Mittel oder Niedrig ist. Sie wird als Mittel gezählt.', fCritN:'{0} Zeilen haben eine Wichtigkeit, die nicht Hoch, Mittel oder Niedrig ist. Sie werden als Mittel gezählt.',
+ fCouldNot:'Aus {0} konnten keine Personen gelesen werden.', fXlsx:'Der Excel-Leser konnte nicht geladen werden. Speichern Sie die Tabelle als CSV und versuchen Sie es erneut.', fFail:'Diese Datei konnte nicht gelesen werden.',
+ myTeam:'Mein Team',
+ overH:'Was das für Sie bedeutet', overSub:'Wir rechnen ab {0} und gehen von einem Rentenalter von {1} aus. Das können Sie unter „Weitere Werkzeuge“ ändern.',
+ mPeople:'Personen in Ihrem Team', mPeopleS:'von Ihnen erfasst', mR2:'In Rente innerhalb von 2 Jahren', mR5:'In Rente innerhalb von 5 Jahren', mR10:'In Rente innerhalb von 10 Jahren', mPct:'{0} % Ihres Teams',
+ mHi:'Dringender Handlungsbedarf', mHiS:'dringend und schwer zu ersetzen',
+ meanEmpty:'Tragen Sie oben Personen ein, um die Übersicht zu sehen.',
+ mean1:'<b>Kurz gesagt:</b> {0} von {1} {2} ({3} %) erreichen innerhalb von 10 Jahren das Rentenalter, {4} innerhalb von 5 Jahren und {5} innerhalb von 2 Jahren.',
+ meanHi1:' Eine Person arbeitet in einer Stelle, die bald Handeln erfordert.', meanHiN:' {0} Personen arbeiten in Stellen, die bald Handeln erfordern.',
+ meanTail:' Unten sehen Sie, wer es ist, wann Sie mit der Suche beginnen sollten und wie der Arbeitsmarkt aussieht.',
+ w2:'<b>In Rente innerhalb von 2 Jahren:</b> {0}.', now:'jetzt', inY1:'in 1 Jahr', inYN:'in {0} Jahren', andMore:' und {0} weitere',
+ mktSum:'<b>Arbeitsmarkt:</b> {0} der {1} dringendsten Personen arbeiten in einem Engpassberuf. Dort ist Ersatz schwer zu finden, beginnen Sie früh.',
+ riskH:'Wen Sie zuerst im Blick haben sollten', riskP:'Die dringendsten Personen stehen oben. Klicken Sie auf eine Zeile für Details und Wege, die Stelle zu besetzen.',
+ hRole:'Beruf', hAge:'Alter', hRet:'Rente', hImp:'Wichtigkeit', hUrg:'Dringlichkeit', hMkt:'Arbeitsmarkt', hStart:'Suche starten',
+ riskNote:'Die Dringlichkeit ist höher, wenn jemand bald in Rente geht und die Stelle schwer zu ersetzen ist. „Hoch“ bedeutet: jetzt planen. „Suche starten“ gilt für die Suche vor Ort.',
+ showAll:'Alle {0} Personen anzeigen', showTop:'Nur die ersten 5 anzeigen',
+ mktH:'Arbeitsmarkt für Ihre Berufe', mktP:'Wie schwer es ist, Fachkräfte für Ihre Berufe zu finden, laut Bundesagentur für Arbeit.',
+ mHRole:'Beruf (Bundesagentur)', mHYou:'Ihre Personen', mH10:'In Rente in 10 Jahren', mHState:'Lage am Arbeitsmarkt', mHMean:'Bedeutung für Sie',
+ mktMiss:'Für diese Berufe haben wir noch keine Daten der Bundesagentur hinterlegt: {0}.', mktNone:'Für die eingetragenen Berufe liegen noch keine Daten der Bundesagentur vor.',
+ mktSrc:'Quelle: Bundesagentur für Arbeit, Fachkräfteengpassanalyse 2025 (veröffentlicht 2026). Die Werte gelten bundesweit, nicht regional, und gelten für Beruf und Anforderungsniveau (Fachkraft, Spezialist oder Experte). Der Wert reicht von 0 bis 3. Ab 2,0 gilt ein Beruf als Engpassberuf.',
+ Strong:'Sehr hoher Engpass', Shortage:'Engpass', Watch:'Beobachtung', None:'Kein Engpass', NotListed:'Kein Engpass', Nodata:'Noch nicht eingestuft',
+ mean_NotListed:'Nicht auf der Engpassliste der Bundesagentur. Die Suche dürfte leichter sein.', mean_Nodata:'Für diesen Beruf liegt noch keine Einstufung vor. Die Agentur für Arbeit vor Ort kann die Lage einschätzen.', noRating:'Noch keine Einstufung', onList:'Auf der Engpassliste 2025 (Wert ab 2,0)', notOnList:'Nicht als Engpassberuf aufgeführt (2025)', approxT:'nächstliegende Zuordnung',
+ mktList:'Grundlage ist die vollständige Tabelle der Bundesagentur (519 Berufe nach Anforderungsniveau, davon 157 Engpassberufe). Ihre Berufsbezeichnung wird dem passendsten Beruf zugeordnet. Bei „(ähnlich)“ ist die Zuordnung eine Annäherung. „Noch nicht eingestuft“ heißt: Wir konnten den Beruf keinem Beruf der Bundesagentur zuordnen.',
+ mean_Strong:'Sehr schwer zu besetzen. Beginnen Sie so früh wie möglich und denken Sie an eigene Ausbildung oder Fachkräfte aus dem Ausland.',
+ mean_Shortage:'Schwer zu besetzen. Planen Sie mehr Zeit für die Suche ein.',
+ mean_Watch:'Noch kein Engpass, wird aber beobachtet.',
+ mean_None:'Aktuell kein Engpass. Die Suche dürfte leichter sein.',
+ score:'Wert {0} von 3,0', noLonger:'2025 nicht mehr als Engpass eingestuft',
+ pAge:'Alter {0}', pRet:'Rente {0}', pImp:'Wichtigkeit {0}', pUrg:'Dringlichkeit: {0}',
+ stepsSum:'Empfohlene Schritte für diese Stelle',
+ st1:'1. Finden', st1a:'Diese Stelle ist kritisch. Suchen Sie zuerst intern nach einer Nachfolge.', st1b:'Prüfen Sie, ob ein Kollege aus derselben Abteilung einspringen kann.',
+ st2:'2. Ausbilden', st2a:'Planen Sie {0} Monate Überlappung ein, damit das Wissen vor dem Abschied übergeben wird.', st2b:'Nutzen Sie Auszubildende oder Weiterbildung. Die Einarbeitung dauert etwa {0} Jahre.',
+ st3:'3. Besetzen', st3a:'In diesem Beruf ist der Markt angespannt. Starten Sie die Suche früh, bilden Sie selbst aus und prüfen Sie Fachkräfte aus dem Ausland.', st3b:'Der Markt ist aktuell entspannter. Eine Suche vor Ort ist realistisch.', st3c:'Starten Sie eine Suche vor Ort. Prüfen Sie zusätzlich, ob Fachkräfte aus dem Ausland infrage kommen.',
+ st4:'4. Einarbeiten', st4a:'Planen Sie die Einarbeitung ein. Bei Fachkräften aus dem Ausland gehören Sprachförderung und die Anerkennung der Abschlüsse dazu.',
+ rWay:'Weg, die Stelle zu besetzen', rTime:'Dauer', rWhen:'Wann starten', rLocal:'Vor Ort einstellen', rAbroad:'Aus dem Ausland einstellen', rTrain:'Eigene Mitarbeitende ausbilden', rMonths:'{0} Monate',
+ rNoteHand:'Die Vorlaufzeit enthält {0} Monate Wissensübergabe. ', rNoteY1:'1 Jahr bis zur Rente', rNoteYN:'{0} Jahre bis zur Rente', rNoteM:', gerechnet als etwa {0} Monate', rNoteBm:' ab heute.', rNoteNoBm:'. Mit dem Geburtsmonat wird es genauer.',
+ mktLine:'<b>Arbeitsmarkt:</b> {0} ({1})', mktLineNo:'<b>Arbeitsmarkt:</b> Für diesen Beruf haben wir noch keine Daten der Bundesagentur.',
+ empty:'Keine Personen in dieser Gruppe.',
+ startNow:'Jetzt starten', startLate:'Jetzt starten, {0} Monate zu spät', startIn:'Start in {0} Monaten',
+ chartH:'Wann erreichen Mitarbeitende das Rentenalter?', chartP:'Jeder Balken ist ein Jahr. Je höher der Balken, desto mehr Personen gehen in diesem Jahr. Klicken Sie auf einen Balken, um zu sehen, wer.',
+ chartAria:'Personen, die pro Jahr das Rentenalter erreichen', chartTitle:'Personen, die pro Jahr das Rentenalter erreichen', year:'Jahr', nowLbl:'Jetzt', barTip:'{0}: {1}. Klicken für Details.',
+ chartNote:'{0} Personen ({1} % von heute) erreichen bis {2} das Rentenalter. Dunkle Balken liegen im gewählten Zeitraum.',
+ h2y:'2 Jahre', h5y:'5 Jahre', h10y:'10 Jahre', h15y:'15 Jahre',
+ moreH:'Weitere Werkzeuge', deptSum:'Abteilungen: Wo altert das Team?', deptSub:'{0} Personen, {1} gehen innerhalb von {2} Jahren',
+ scSum:'Optional: Was, wenn wir wachsen oder Mitarbeitende später in Rente gehen?',
+ scG:'Geschäftswachstum (%)', scP:'Arbeit mit weniger Personen (%)', scA:'Rentenalter in diesem Szenario', scL:'Personen, die unerwartet gehen könnten', scAp:'Eingestellte Auszubildende', scI:'Geplante Einstellungen aus dem Ausland', scD:'Geplante Einstellungen im Inland',
+ sc1:'Zusätzlich benötigte Personen durch Wachstum', sc2:'Nettobedarf nach Produktivität', sc3:'Personen, die innerhalb von 10 Jahren in Rente gehen (Rentenalter {0})', sc4:'Puffer für unerwartete Abgänge', sc5:'Auszubildende (wirksame Stellen)', sc6:'Einstellungen aus dem Ausland (wirksam im 1. Jahr)', sc7:'Einstellungen im Inland (wirksam im 1. Jahr)', sc8:'Geschätzte Lücke (Personen)',
+ setSum:'Optional: Einstellungen ändern',
+ sYear:'Planungsjahr', sRet:'Rentenalter', sHi:'Hohe Dringlichkeit ab Wert', sMed:'Mittlere Dringlichkeit ab Wert', sW0:'Gewicht: Rente ist nah', sW1:'Gewicht: Wichtigkeit', sW2:'Gewicht: nur eine Person hat die Stelle', sW3:'Gewicht: Abteilung ist älter', sW4:'Gewicht: Nachfolge ist dringend',
+ sDom:'Suche vor Ort: Monate bis Start', sIntl:'Suche im Ausland: Monate bis Start', sTr:'Wissensübergabe: Monate', sRamp:'Einarbeitung Auszubildende: Jahre',
+ wsum:'Die Gewichte ergeben zusammen {0}.', wsumBad:' Sie sollten zusammen 1,00 ergeben.', reset:'Auf Standardwerte zurücksetzen',
+ idleH:'Ihr Ergebnis erscheint hier', idleP:'Tragen Sie Ihr Team ein oder laden Sie eine Datei hoch und klicken Sie auf <b>Berechnen</b>. Dann sehen Sie, wie viele Personen bald in Rente gehen, wen Sie zuerst im Blick haben sollten und wie der Arbeitsmarkt für diese Berufe aussieht.',
+ repH:'Vollständiger Bericht', repP:'Jede Stelle mit Risikowert, Plan und Startterminen sowie die Arbeitsmarktlage aller Berufe.', price:'Preis folgt', repBtn:'Vollständigen Bericht herunterladen',
+ repMsg:'Die Bezahlung ist noch nicht angebunden. Im fertigen Produkt bezahlt das Unternehmen hier und lädt den Bericht als PDF herunter.',
+ foot1:'Die Dringlichkeit nutzt ganze Jahre bis zur Rente. Die Monate bis zur Rente nutzen den Geburtsmonat, wenn Sie ihn angeben, sonst Jahre mal 12. Marktdaten: Bundesagentur für Arbeit, Fachkräfteengpassanalyse 2025. Das Tool ist eine Planungshilfe und keine Rechtsberatung. Bitte prüfen Sie den Datenschutz, bevor Sie echte Firmendaten eingeben.',
+ foot2:'Sie brauchen Unterstützung bei der Personalsuche? Wir helfen Ihnen gern: <a href="mailto:support@wings49.com">support@wings49.com</a> · <a href="https://www.wings49.com" target="_blank" rel="noopener">www.wings49.com</a>',
+ howH:'Wie wird gerechnet?',
+ how1:'<b>Alter und Restjahre.</b> Das Alter ist das Planungsjahr minus Geburtsjahr. Die Restjahre sind das Rentenalter (67) minus Alter. Wenn Sie den Geburtsmonat angeben, zählt das Tool die genauen Monate.',
+ how2:'<b>Rente in 2, 5 oder 10 Jahren.</b> Das Tool zählt die Personen, deren Restjahre höchstens 2, 5 oder 10 betragen. Die Gruppen überlappen sich: Wer in 2 Jahren geht, zählt auch bei 5 und 10.',
+ how3:'<b>Dringlichkeit (Hoch, Mittel, Niedrig).</b> Jede Person bekommt einen Wert von 0 bis 100. Er ist höher, wenn die Person bald in Rente geht, die Stelle wichtig ist, nur wenige oder niemand sonst diese Arbeit macht, die Abteilung älter ist und wenig Zeit bleibt, jemanden einzuarbeiten. Ab 70 ist die Dringlichkeit Hoch, 40 bis 69 Mittel.',
+ how4:'<b>Suche starten.</b> Restmonate minus die Dauer der Suche: 6 Monate vor Ort, 12 Monate aus dem Ausland, plus 12 Monate Wissensübergabe bei hoher Wichtigkeit. Liegt das Ergebnis unter null, sind Sie bereits spät dran.',
+ how5:'<b>Arbeitsmarkt.</b> Wir ordnen Ihren Beruf einem Beruf der Bundesagentur für Arbeit zu. Dessen Wert (0 bis 3) ist der Durchschnitt aus sechs Indikatoren, etwa wie lange Stellen offen bleiben und wie viele Arbeitsuchende auf eine Stelle kommen. Ab 2,0 ist es ein Engpassberuf, ab 1,5 steht er unter Beobachtung. Unsere Einteilung: ab 2,5 sehr hoch. Der Wert ändert die Dringlichkeit nicht, er zeigt, wie schwer Ersatz zu finden ist. Er gilt bundesweit. Berufe ohne Eintrag zeigen „Keine Daten“.',
+ mons:['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'], dec:','
+},
+en: {
+ navAria:'Sections', navHow:'How it works', navCalc:'Calculator',
+ eyebrow:'For small and mid-sized companies',
+ h1:'Know who retires soon, and when to start hiring',
+ heroP:'Add your team or upload a file, press Calculate, and see which roles are at risk and how scarce skilled workers are for each of them.',
+ heroTry:'Start the calculator', heroHow:'How it works',
+ chip1:'No sign-up', chip2:'No names needed', chip3:'Data stays in your browser',
+ howT:'How it works', howSub:'Three simple steps. Your data stays in your browser.',
+ s1h:'Add your team', s1p:'Upload a file or type one row per person: job role, birth year and how important the role is. Birth month is optional.',
+ s2h:'Press Calculate', s2p:'The tool counts who reaches retirement age in the next 2, 5 and 10 years.',
+ s3h:'See the result', s3p:'You see the most urgent roles, when to start hiring and how scarce skilled workers are in each profession.',
+ sceneAria:'Workers on a runway. The older ones on the left retire soon, younger ones on the right move up.', sceneOld:'Retiring soon', sceneYoung:'Younger team',
+ calcT:'Your team', calcSub:'We start with example people. Replace them with your own team, then press Calculate.',
+ impH:'Upload a file (CSV or Excel)', impP:'The fastest way: upload your staff list. We recognise the columns automatically.',
+ impBtn:'Upload a file (CSV or Excel)', impDrop:'or drop the file here',
+ impCols:'Needed: job role and birth year or age. Optional: birth month, department, importance (High, Medium, Low).',
+ orType:'Or type in your people',
+ teamH:'Your team', teamP:'One row per person. The birth month is optional but makes the dates more exact. No names needed.',
+ manual:'Add manually', thRole:'Job role', thDept:'Department', thMonth:'Birth month', thYear:'Birth year', thImp:'Importance', remove:'Remove',
+ impNote:'Importance: High means your business would struggle if this person left. More details lets you add the department.',
+ add:'+ Add person', calc:'Calculate', moreDet:'More details', lessDet:'Fewer details',
+ stale:'You changed the list. Press <b>Calculate</b> again to update the results.',
+ orLbl:'Or:', exSmall:'Small example', ex50:'50-person example', clear:'Clear all',
+ lnkHow:'How is this calculated?', lnkChart:'Show the chart', lnkMore:'More tools',
+ rolePh:'Choose or type a role', deptPh:'Choose or type', month:'Month', yearPh:'e.g. 1968',
+ aRole:'Job role, person {0}', aDept:'Department, person {0}', aMonth:'Birth month, person {0}', aYear:'Birth year, person {0}', aImp:'Importance, person {0}', aDel:'Remove person {0}',
+ close:'Close', bandAria:'Filter by urgency', horAria:'Time frame', roleAria:'Role details',
+ ownRoles:'Your own roles', baGroup:'Occupations per Bundesagentur (shortage list 2025, German names)',
+ High:'High', Medium:'Medium', Low:'Low', All:'All',
+ person:'person', people:'people',
+ stNone:'Add at least one person with a job role and a birth year to see the results.',
+ stAdded:'{0} {1} added. Press Calculate.', stCounted:'{0} {1} counted in the results.',
+ wInc1:'{0} row is not complete yet. Each person needs a job role and a birth year.', wIncN:'{0} rows are not complete yet. Each person needs a job role and a birth year.',
+ lblEx:'This is example data.', lblLoaded:'Loaded from {0}.',
+ fNoRows:'The file has no rows.', fMissing:'These columns were not found: {0}. Check the first row of your file.', fBy:'Birth year or age', fRole:'Job role',
+ fNoImp:'No importance column found. Every role is counted as Medium.',
+ fSkip1:'{0} row was skipped because the role or age was missing.', fSkipN:'{0} rows were skipped because the role or age was missing.',
+ fCrit1:'{0} row has an importance that is not High, Medium or Low. Counted as Medium.', fCritN:'{0} rows have an importance that is not High, Medium or Low. Counted as Medium.',
+ fCouldNot:'Could not read any people from {0}.', fXlsx:'The Excel reader could not load. Save the sheet as CSV and try again.', fFail:'Could not read this file.',
+ myTeam:'My team',
+ overH:'What this means for you', overSub:'We count from {0} and assume people retire at {1}. You can change this under More tools.',
+ mPeople:'People in your team', mPeopleS:'you entered', mR2:'Retire within 2 years', mR5:'Retire within 5 years', mR10:'Retire within 10 years', mPct:'{0}% of your team',
+ mHi:'Need action soon', mHiS:'urgent and hard to replace',
+ meanEmpty:'Add people above to see the overview.',
+ mean1:'<b>In short:</b> {0} of your {1} {2} ({3}%) will reach retirement age within 10 years, {4} within 5 years and {5} within 2 years.',
+ meanHi1:' One person is in a role that needs action soon.', meanHiN:' {0} people are in roles that need action soon.',
+ meanTail:' Below you see who, when to start hiring and what the job market looks like.',
+ w2:'<b>Retiring within 2 years:</b> {0}.', now:'now', inY1:'in 1 year', inYN:'in {0} years', andMore:' and {0} more',
+ mktSum:'<b>Job market:</b> {0} of your {1} most urgent people work in a shortage occupation. Replacements are hard to find there, so start early.',
+ riskH:'Who to plan for first', riskP:'The most urgent people come first. Click a row for details and ways to fill the role.',
+ hRole:'Role', hAge:'Age', hRet:'Retires', hImp:'Importance', hUrg:'Urgency', hMkt:'Job market', hStart:'Start hiring',
+ riskNote:'Urgency is higher when someone retires soon and the role is hard to replace. High means plan now. "Start hiring" is for hiring locally.',
+ showAll:'Show all {0} people', showTop:'Show top 5 only',
+ mktH:'Job market for your roles', mktP:'How hard it is to find skilled workers for your roles, according to the German Federal Employment Agency.',
+ mHRole:'Occupation (Employment Agency)', mHYou:'Your people', mH10:'Retiring within 10 years', mHState:'Job market', mHMean:'What it means for you',
+ mktMiss:'We have no Employment Agency data yet for these roles: {0}.', mktNone:'There is no Employment Agency data yet for the roles you entered.',
+ mktSrc:'Source: Bundesagentur für Arbeit (German Federal Employment Agency), Fachkräfteengpassanalyse 2025 (published 2026). Values are national, not regional, and apply to an occupation at a skill level (skilled worker, specialist or expert). The score runs from 0 to 3. From 2.0 an occupation counts as a shortage occupation.',
+ Strong:'Severe shortage', Shortage:'Shortage', Watch:'Under watch', None:'No shortage', NotListed:'No shortage', Nodata:'Not rated yet',
+ mean_NotListed:'Not on the Employment Agency shortage list. The search should be easier.', mean_Nodata:'There is no rating for this occupation yet. Your local employment agency can assess the situation.', noRating:'No rating yet', onList:'On the 2025 shortage list (score 2.0 or more)', notOnList:'Not listed as a shortage occupation (2025)', approxT:'closest match',
+ mktList:'The basis is the complete Bundesagentur table (519 occupations by skill level, of which 157 are shortage occupations). Your job title is matched to the closest occupation. "(similar)" means the match is an approximation. "Not rated yet" means we could not match the role to a Bundesagentur occupation.',
+ mean_Strong:'Very hard to fill. Start as early as possible and consider training your own people or hiring from abroad.',
+ mean_Shortage:'Hard to fill. Plan more time for the search.',
+ mean_Watch:'Not a shortage yet, but being watched.',
+ mean_None:'No shortage at the moment. The search should be easier.',
+ score:'Score {0} of 3.0', noLonger:'No longer classed as a shortage in 2025',
+ pAge:'Age {0}', pRet:'Retires {0}', pImp:'{0} importance', pUrg:'Urgency: {0}',
+ stepsSum:'Suggested steps for this role',
+ st1:'1. Find', st1a:'This role is critical. Look for an internal successor first.', st1b:'Check if a colleague in the same department can step in.',
+ st2:'2. Train', st2a:'Plan {0} months of overlap so the knowledge is handed over before the exit.', st2b:'Use an apprentice or upskilling route. Ramp-up takes about {0} years.',
+ st3:'3. Recruit', st3a:'The market is tight for this profession. Start early, train your own people and look at skilled workers from abroad.', st3b:'The market is less tight at the moment. A local search is realistic.', st3c:'Open a local search. Also check whether skilled workers from abroad are an option.',
+ st4:'4. Integrate', st4a:'Plan onboarding. For hires from abroad this includes language support and recognition of qualifications.',
+ rWay:'Way to fill the role', rTime:'Time it takes', rWhen:'When to start', rLocal:'Hire locally', rAbroad:'Hire from abroad', rTrain:'Train someone from your team', rMonths:'{0} months',
+ rNoteHand:'Lead time includes {0} months of knowledge handover. ', rNoteY1:'1 year to retirement', rNoteYN:'{0} years to retirement', rNoteM:', counted as about {0} months', rNoteBm:' from today.', rNoteNoBm:'. Add the birth month for a more exact date.',
+ mktLine:'<b>Job market:</b> {0} ({1})', mktLineNo:'<b>Job market:</b> We have no Employment Agency data for this role yet.',
+ empty:'No people in this group.',
+ startNow:'Start now', startLate:'Start now, {0} months late', startIn:'Start in {0} months',
+ chartH:'When do people reach retirement age?', chartP:'Each bar is one year. A taller bar means more people leave that year. Click a bar to see who.',
+ chartAria:'People reaching retirement age per year', chartTitle:'People reaching retirement age per year', year:'Year', nowLbl:'Now', barTip:'{0}: {1}. Click for details.',
+ chartNote:'{0} people ({1}% of today) reach retirement age by {2}. Dark bars are inside the chosen time frame.',
+ h2y:'2 years', h5y:'5 years', h10y:'10 years', h15y:'15 years',
+ moreH:'More tools', deptSum:'Departments: where is the team ageing?', deptSub:'{0} people, {1} leaving within {2} years',
+ scSum:'Optional: what if we grow, or people retire later?',
+ scG:'Business growth (%)', scP:'Work done with fewer people (%)', scA:'Retirement age in this scenario', scL:'People who may leave unexpectedly', scAp:'Apprentices hired', scI:'International hires planned', scD:'Domestic hires planned',
+ sc1:'Extra people needed for growth', sc2:'Net growth need after productivity', sc3:'People retiring within 10 years at age {0}', sc4:'Buffer for unexpected leavers', sc5:'Apprentices (effective people)', sc6:'International hires (effective in year 1)', sc7:'Domestic hires (effective in year 1)', sc8:'Estimated gap (people)',
+ setSum:'Optional: change settings',
+ sYear:'Planning year', sRet:'Retirement age', sHi:'High urgency from score', sMed:'Medium urgency from score', sW0:'Weight: retirement is close', sW1:'Weight: importance', sW2:'Weight: only one person has the role', sW3:'Weight: department is old', sW4:'Weight: succession is urgent',
+ sDom:'Local hire: months to start', sIntl:'International hire: months to start', sTr:'Knowledge handover: months', sRamp:'Apprentice ramp-up: years',
+ wsum:'Weights add up to {0}.', wsumBad:' They should add up to 1.00.', reset:'Reset to the standard settings',
+ idleH:'Your result appears here', idleP:'Add your team or upload a file, then press <b>Calculate</b>. You will see how many people retire soon, who to plan for first and what the job market looks like for these roles.',
+ repH:'Full report', repP:'Every role with its risk score, plan and start dates, plus the job market for all roles.', price:'Price to be set', repBtn:'Download full report',
+ repMsg:'Payment is not connected yet. In the live product the company pays here and downloads the report as a PDF.',
+ foot1:'Urgency uses whole years to retirement. Months left use the birth month when you add it, and years x 12 when you do not. Market data: Bundesagentur für Arbeit, Fachkräfteengpassanalyse 2025. This is a planning aid, not legal advice. Please check data protection before using real company data.',
+ foot2:'Need help with hiring? We are happy to help: <a href="mailto:support@wings49.com">support@wings49.com</a> · <a href="https://www.wings49.com" target="_blank" rel="noopener">www.wings49.com</a>',
+ howH:'How is this calculated?',
+ how1:'<b>Age and years left.</b> Age is the planning year minus the birth year. Years left is the retirement age (67) minus that age. If you add the birth month, the tool counts the exact months left.',
+ how2:'<b>Retire within 2, 5 or 10 years.</b> The tool counts the people whose years left is 2, 5 or 10 or fewer. The groups overlap, so everyone retiring within 2 years is also counted in 5 and 10.',
+ how3:'<b>Urgency (High, Medium, Low).</b> Each person gets a score from 0 to 100. It is higher when the person retires soon, the role is important, few or no others do the same job, the department is older, and there is little time to train a successor. A score of 70 or more is High, 40 to 69 is Medium.',
+ how4:'<b>Start hiring.</b> Months left, minus the time hiring takes: 6 months locally, 12 months from abroad, plus 12 months for handover when the role is High importance. If the result is below zero, you are already late.',
+ how5:'<b>Job market.</b> We match your role to an occupation of the German Federal Employment Agency. Its score (0 to 3) is the average of six indicators, such as how long vacancies stay open and how many job seekers there are per vacancy. From 2.0 it is a shortage occupation, from 1.5 it is under watch. Our grouping: from 2.5 is severe. The score does not change the urgency. It shows how hard a replacement is to find. It is national. Roles without an entry show "No data".',
+ mons:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], dec:'.'
+}
+};
+
+/* Bundesagentur für Arbeit, Fachkräfteengpassanalyse 2025 (published 2026).
+   Score 0 to 3 = average of six indicators. From 2.0 shortage occupation, 1.5 to under 2.0 under observation.
+   Only occupations we could verify are listed. Roles without a match show "No data". */
+const BAF = [["1110","Berufe in der Landwirtschaft (ohne Spezialisierung)","Fachkraft",2.3],["1110","Berufe in der Landwirtschaft (ohne Spezialisierung)","Experte",0.8],["1113","Berufe landwirtsch.-techn. Laboratorium","Fachkraft",1.2],["1119","Aufsicht und Führung - Landwirtschaft","Spezialist",1.8],["1121","Berufe in der Nutztierhaltung","Fachkraft",2.2],["1130","Berufe in der Pferdewirtschaft (ohne Spezialisierung)","Fachkraft",1.3],["1152","Berufe in der Haus-, Zootierpflege","Fachkraft",1.2],["1158","Berufe in der Tierpflege (sonstige)","Fachkraft",0.8],["1171","Berufe in der Forstwirtschaft","Fachkraft",1.8],["1172","Berufe in der Natur-, Landschaftspflege","Spezialist",1.5],["1172","Berufe in der Natur-, Landschaftspflege","Experte",1.4],["1210","Berufe im Gartenbau (ohne Spezialisierung)","Fachkraft",2.2],["1211","Berufe im Obst-, Gemüsebau","Fachkraft",2.0],["1212","Berufe BaumschuleStauden, Zierpflanzenbau","Fachkraft",1.5],["1213","Berufe in der Friedhofsgärtnerei","Fachkraft",1.2],["1214","Berufe Garten-, Landschafts, Sportplatzbau","Fachkraft",2.0],["1214","Berufe Garten-, Landschafts, Sportplatzbau","Spezialist",1.3],["1214","Berufe Garten-, Landschafts, Sportplatzbau","Experte",1.7],["1219","Aufsicht und Führung - Gartenbau","Spezialist",2.0],["1220","Berufe in der Floristik","Fachkraft",1.5],["2122","Berufe in der Baustoffherstellung","Fachkraft",2.0],["2123","Berufe in der Steinmetztechnik","Fachkraft",2.0],["2210","Kunststoff-, Kautschukherstellung (ohne Spezialisierung)","Fachkraft",2.0],["2211","Berufe in derReifen-, Vulkanisationstechnik","Fachkraft",2.0],["2220","Berufe in der Farb-, Lacktechnik (ohne Spezialisierung)","Fachkraft",2.0],["2221","Berufe in der Fahrzeuglackierung","Fachkraft",1.8],["2230","Berufe in der Holzbe-, -verarbeitung (ohne Spezialisierung)","Fachkraft",0.8],["2234","Berufe im Holz-, Möbel-, Innenausbau","Fachkraft",1.5],["2239","Aufsicht und Führung: Holzbe-, -verarbeitung","Spezialist",2.0],["2312","Berufe Papierverarb., Verpackungstechnik","Fachkraft",1.7],["2321","Berufe Digital-, Printmediengestaltung","Fachkraft",0.7],["2322","Berufe Grafik-Kommunikations-, Fotodesign","Fachkraft",0.4],["2322","Berufe Grafik-Kommunikations-, Fotodesign","Spezialist",1.0],["2322","Berufe Grafik-Kommunikations-, Fotodesign","Experte",0.7],["2332","Berufe in der Fotografie","Fachkraft",1.2],["2341","Berufe in der Drucktechnik","Fachkraft",1.0],["2342","Berufe Buchbinderei, Druckweiterverarb.","Fachkraft",1.3],["2412","Berufe in der Metallumformung","Fachkraft",1.6],["2413","Berufe in der industriellen Gießerei","Fachkraft",1.8],["2420","Berufe in der Metallbearbeitung (ohne Spezialisierung)","Fachkraft",1.0],["2421","Berufe in der spanlosen Metallbearbeitung","Fachkraft",1.2],["2422","Berufe in der schleifenden Metallbearbeit.","Fachkraft",1.3],["2423","Berufe in der spanenden Metallbearbeitung","Fachkraft",1.8],["2423","Berufe in der spanenden Metallbearbeitung","Spezialist",1.3],["2429","Aufsicht: Metallbearbeitung","Spezialist",0.8],["2430","Berufe Metalloberflächenbehandlung (o.S)","Fachkraft",2.2],["2441","Berufe im Metallbau","Fachkraft",2.0],["2441","Berufe im Metallbau","Spezialist",2.3],["2442","Berufe in der Schweiß-, Verbindungstechnik","Fachkraft",1.8],["2442","Berufe in der Schweiß-, Verbindungstechnik","Spezialist",2.2],["2449","Aufsicht: Metallbau und Schweißtechnik","Spezialist",2.3],["2451","Berufe in der Feinwerktechnik","Fachkraft",1.7],["2452","Berufe in der Werkzeugtechnik","Fachkraft",1.7],["2510","Berufe Maschinenbau-, Betriebstechn.(ohne Spezialisierung)","Fachkraft",1.5],["2510","Berufe Maschinenbau-, Betriebstechn.(ohne Spezialisierung)","Spezialist",1.8],["2510","Berufe Maschinenbau-, Betriebstechn.(ohne Spezialisierung)","Experte",1.0],["2511","Maschinen-, Gerätezusammensetzer/innen","Fachkraft",1.2],["2512","Maschinen- und Anlagenführer/innen","Fachkraft",1.3],["2513","Technische Servicekräfte Wartung, Instandhaltung","Fachkraft",1.8],["2513","Technische Servicekräfte Wartung, Instandhaltung","Spezialist",2.0],["2519","Aufsicht und Führung: Maschinenbau, Betriebst.","Experte",1.0],["2521","Berufe in der Kraftfahrzeugtechnik","Fachkraft",2.5],["2521","Berufe in der Kraftfahrzeugtechnik","Spezialist",1.8],["2521","Berufe in der Kraftfahrzeugtechnik","Experte",1.5],["2522","Berufe in der Land-, Baumaschinentechnik","Fachkraft",2.3],["2523","Berufe in der Luft- und Raumfahrttechnik","Fachkraft",2.7],["2523","Berufe in der Luft- und Raumfahrttechnik","Experte",1.6],["2524","Berufe in der Schiffbautechnik","Fachkraft",1.8],["2525","Berufe in der Zweiradtechnik","Fachkraft",1.7],["2529","Aufsicht und Führung: Fahr.LuftRaum.Schiffbau","Spezialist",2.3],["2611","Berufe in der Mechatronik","Fachkraft",2.3],["2611","Berufe in der Mechatronik","Spezialist",2.4],["2611","Berufe in der Mechatronik","Experte",1.0],["2612","Berufe in der Automatisierungstechnik","Fachkraft",2.2],["2612","Berufe in der Automatisierungstechnik","Spezialist",2.0],["2612","Berufe in der Automatisierungstechnik","Experte",1.5],["2621","Berufe in der Bauelektrik","Fachkraft",2.7],["2622","Berufe in der Elektromaschinentechnik","Fachkraft",2.2],["2623","Berufe in der Energie-, Kraftwerkstechnik","Spezialist",1.7],["2623","Berufe in der Energie-, Kraftwerkstechnik","Experte",1.5],["2624","Berufe in der regenerativen Energietechnik","Fachkraft",1.8],["2624","Berufe in der regenerativen Energietechnik","Experte",1.2],["2625","Berufe in der elektrischen Betriebstechnik","Fachkraft",2.3],["2626","Berufe Leitungsinstallation, -wartung","Fachkraft",2.7],["2630","Berufe in der Elektrotechnik (ohne Spezialisierung)","Fachkraft",1.8],["2630","Berufe in der Elektrotechnik (ohne Spezialisierung)","Spezialist",2.2],["2630","Berufe in der Elektrotechnik (ohne Spezialisierung)","Experte",1.8],["2631","Berufe Informations, Telekommunikationst.","Fachkraft",1.3],["2631","Berufe Informations, Telekommunikationst.","Spezialist",1.3],["2631","Berufe Informations, Telekommunikationst.","Experte",1.0],["2632","Berufe in der Mikrosystemtechnik","Experte",1.6],["2633","Berufe Luftver., Schiff, Fahrzeugelektron.","Fachkraft",2.2],["2633","Berufe Luftver., Schiff, Fahrzeugelektron.","Experte",1.4],["2638","Berufe in der Elektrotechnik (sonstige)","Fachkraft",1.4],["2639","Aufsicht: Elektrotechnik","Spezialist",2.3],["2710","Berufe tech. Forschung, Entwicklung (ohne Spezialisierung)","Spezialist",2.0],["2710","Berufe tech. Forschung, Entwicklung (ohne Spezialisierung)","Experte",1.3],["2719","Führung - Techn. Forschung, Entwicklung","Experte",1.0],["2721","Technische Zeichner/innen","Fachkraft",1.7],["2722","Berufe in der Konstruktion u. im Gerätebau","Spezialist",1.5],["2722","Berufe in der Konstruktion u. im Gerätebau","Experte",1.7],["2730","Berufe tech. Produktionsplan., -steuerung","Fachkraft",1.4],["2730","Berufe tech. Produktionsplan., -steuerung","Spezialist",1.5],["2730","Berufe tech. Produktionsplan., -steuerung","Experte",1.3],["2731","Berufe technische Qualitätssicherung","Fachkraft",1.3],["2731","Berufe technische Qualitätssicherung","Spezialist",1.8],["2731","Berufe technische Qualitätssicherung","Experte",1.2],["2739","Aufsicht und Führung: Produktionsplan, steuer.","Spezialist",1.7],["2739","Aufsicht und Führung: Produktionsplan, steuer.","Experte",1.0],["2810","Berufe in der Textiltechnik (ohne Spezialisierung)","Fachkraft",1.7],["2812","Berufe in der Textilherstellung","Fachkraft",1.6],["2822","Berufe in der Bekleidungsherstellung","Fachkraft",1.2],["2823","Technische Konfektionäre, Segelmacher","Fachkraft",1.7],["2824","Berufe Polsterei, Fahrzeuginnenausstat.","Fachkraft",1.3],["2833","Berufe in der Schuhherstellung","Fachkraft",1.8],["2920","Berufe in der Lebensmittelherstellung (ohne Spezialisierung)","Fachkraft",2.5],["2920","Berufe in der Lebensmittelherstellung (ohne Spezialisierung)","Experte",1.8],["2922","Berufe Back-, Konditoreiwarenherstell.","Fachkraft",2.2],["2923","Berufe in der Fleischverarbeitung","Fachkraft",2.5],["2925","Berufe in der Milchproduktherstellung","Fachkraft",2.2],["2929","Aufsicht und Führung: Lebens-, Genussmittelher","Spezialist",2.0],["2930","Köche/Köchinnen (ohne Spezialisierung)","Fachkraft",2.0],["2938","Köche/Köchinnen (sonstige)","Fachkraft",1.5],["2939","Aufsicht, Führung - Speisenzubereitung","Spezialist",2.0],["3110","Berufe Bauplanung u. -überwachung (ohne Spezialisierung)","Spezialist",2.0],["3110","Berufe Bauplanung u. -überwachung (ohne Spezialisierung)","Experte",1.8],["3111","Berufe in der Architektur","Experte",1.3],["3112","Berufe in der Stadt- und Raumplanung","Experte",1.8],["3114","Berufe in der Wasserwirtschaft","Experte",1.8],["3116","Bausachverständige und Baukontrolleure","Experte",1.2],["3117","Berufe in der Bauabrechnung, -kalkulation","Spezialist",2.3],["3119","Aufsicht und Führung: Bauplanung, -überwachung, Architektur","Experte",2.0],["3121","Berufe in der Vermessungstechnik","Fachkraft",2.0],["3121","Berufe in der Vermessungstechnik","Experte",1.6],["3122","Berufe in der Kartografie","Fachkraft",1.4],["3210","Berufe im Hochbau (ohne Spezialisierung)","Fachkraft",1.7],["3210","Berufe im Hochbau (ohne Spezialisierung)","Spezialist",2.2],["3210","Berufe im Hochbau (ohne Spezialisierung)","Experte",1.3],["3211","Berufe im Beton- und Stahlbetonbau","Fachkraft",1.5],["3212","Berufe im Maurerhandwerk","Fachkraft",1.7],["3214","Berufe in der Dachdeckerei","Fachkraft",2.0],["3216","Berufe im Gerüstbau","Fachkraft",2.0],["3219","Aufsicht: Hochbau","Spezialist",2.3],["3220","Berufe im Tiefbau (ohne Spezialisierung)","Fachkraft",2.7],["3220","Berufe im Tiefbau (ohne Spezialisierung)","Experte",2.0],["3221","Pflasterer/innen, Steinsetzer/innen","Fachkraft",2.7],["3222","Berufe im Straßen- und Asphaltbau","Fachkraft",2.5],["3222","Berufe im Straßen- und Asphaltbau","Experte",1.5],["3223","Berufe im Gleisbau","Fachkraft",2.8],["3225","Berufe im Kanal- und Tunnelbau","Fachkraft",2.5],["3229","Aufsicht: Tiefbau","Spezialist",2.7],["3310","Berufe in der Bodenverlegung (ohne Spezialisierung)","Fachkraft",2.0],["3311","Berufe Fliesen-, Platten-, Mosaikverlegung","Fachkraft",1.5],["3313","Berufe in der Parkettverlegung","Fachkraft",1.5],["3321","Berufe für Maler- und Lackiererarbeiten","Fachkraft",1.5],["3322","Berufe für Stuckateurarbeiten","Fachkraft",1.7],["3329","Aufsicht: MalerStuckBauwerksabdBautensch.","Spezialist",1.8],["3330","Berufe im Aus- und Trockenbau (ohne Spezialisierung)","Fachkraft",1.7],["3331","Berufe in der Isolierung","Fachkraft",2.0],["3332","Berufe in der Zimmerei","Fachkraft",1.8],["3333","Berufe in der Bautischlerei","Fachkraft",1.5],["3334","Berufe in der Glaserei","Fachkraft",2.2],["3335","Berufe im Rollladen- und Jalousiebau","Fachkraft",2.0],["3339","Aufsicht: Aus-, Trockenbau.Iso.Zimm.Glas.","Spezialist",2.5],["3410","Berufe in der Gebäudetechnik (ohne Spezialisierung)","Fachkraft",0.5],["3410","Berufe in der Gebäudetechnik (ohne Spezialisierung)","Spezialist",2.0],["3410","Berufe in der Gebäudetechnik (ohne Spezialisierung)","Experte",2.0],["3419","Aufsicht: Gebäudetechnik","Spezialist",2.0],["3420","Berufe in der Klempnerei (ohne Spezialisierung)","Fachkraft",2.5],["3421","Berufe Sanitär-, Heizungs-, Klimatechnik","Fachkraft",2.5],["3421","Berufe Sanitär-, Heizungs-, Klimatechnik","Spezialist",2.5],["3421","Berufe Sanitär-, Heizungs-, Klimatechnik","Experte",2.0],["3423","Berufe in der Kältetechnik","Fachkraft",2.5],["3429","Aufsicht: Klemp.Sanitär, Heizung, Klimatech","Spezialist",2.5],["3430","Berufe in der Ver- und Entsorgung (ohne Spezialisierung)","Fachkraft",1.8],["3430","Berufe in der Ver- und Entsorgung (ohne Spezialisierung)","Experte",1.8],["3431","Berufe Wasserversorgung, Abwassertechnik","Fachkraft",1.8],["3432","Berufe im Rohrleitungsbau","Fachkraft",2.5],["3433","Berufe in der Abfallwirtschaft","Fachkraft",1.0],["3434","Berufe Anlagen-, Behälter-, Apparatebau","Fachkraft",2.0],["3434","Berufe Anlagen-, Behälter-, Apparatebau","Spezialist",1.3],["4110","Berufe in der Mathematik (ohne Spezialisierung)","Experte",0.8],["4111","Berufe in der Statistik","Experte",1.6],["4118","Berufe in der Mathematik (sonstige)","Experte",1.6],["4120","Berufe in der Biologie (ohne Spezialisierung)","Experte",0.7],["4121","Berufe im biologisch-techn. Laboratorium","Fachkraft",0.8],["4121","Berufe im biologisch-techn. Laboratorium","Experte",0.6],["4128","Berufe in der Biologie (sonstige)","Experte",0.8],["4129","Aufsicht und Führung - Biologie","Experte",0.6],["4130","Berufe in der Chemie (ohne Spezialisierung)","Experte",0.7],["4131","Berufe in der Chemie- und Pharmatechnik","Fachkraft",1.3],["4131","Berufe in der Chemie- und Pharmatechnik","Experte",1.0],["4132","Berufe im chemisch-techn. Laboratorium","Fachkraft",1.2],["4138","Berufe in der Chemie (sonstige)","Experte",1.2],["4140","Berufe in der Physik (ohne Spezialisierung)","Experte",0.8],["4142","Berufe in der Werkstofftechnik","Fachkraft",1.7],["4142","Berufe in der Werkstofftechnik","Experte",1.2],["4143","Berufe in der Baustoffprüfung","Fachkraft",2.0],["4148","Berufe in der Physik (sonstige)","Experte",1.2],["4212","Berufe in der Geologie","Experte",1.3],["4213","Berufe in der Geografie","Experte",1.2],["4220","Berufe in der Umweltschutztechnik (ohne Spezialisierung)","Experte",1.4],["4231","Berufe Umweltschutzverwaltung, -beratung","Spezialist",1.3],["4231","Berufe Umweltschutzverwaltung, -beratung","Experte",0.7],["4310","Berufe in der Informatik (ohne Spezialisierung)","Fachkraft",1.2],["4310","Berufe in der Informatik (ohne Spezialisierung)","Spezialist",2.0],["4310","Berufe in der Informatik (ohne Spezialisierung)","Experte",1.7],["4311","Berufe in der Wirtschaftsinformatik","Fachkraft",1.0],["4311","Berufe in der Wirtschaftsinformatik","Spezialist",1.3],["4311","Berufe in der Wirtschaftsinformatik","Experte",1.7],["4312","Berufe in der technischen Informatik","Fachkraft",1.5],["4312","Berufe in der technischen Informatik","Spezialist",2.2],["4312","Berufe in der technischen Informatik","Experte",1.2],["4313","Berufe in der Bio- und Medizininformatik","Experte",1.0],["4314","Berufe in der Geoinformatik","Experte",1.5],["4315","Berufe in der Medieninformatik","Spezialist",1.3],["4315","Berufe in der Medieninformatik","Experte",0.8],["4321","Berufe in der IT-Systemanalyse","Experte",1.6],["4322","Berufe in der IT-Anwendungsberatung","Spezialist",0.8],["4323","Berufe im IT-Vertrieb","Spezialist",1.2],["4331","Berufe in der IT-Netzwerktechnik","Spezialist",1.0],["4332","Berufe in der IT-Koordination","Spezialist",0.8],["4333","Berufe in der IT-Organisation","Spezialist",1.0],["4334","Berufe in der IT-Systemadministration","Spezialist",1.0],["4335","Berufe Datenbankentwickl., -administr.","Spezialist",1.0],["4338","IT-Netzwerkt., -Koord., -Admin., -Org.(ssT)","Spezialist",0.8],["4338","IT-Netzwerkt., -Koord., -Admin., -Org.(ssT)","Experte",1.5],["4339","Führung: IT-Netzw., -Koord., -Admin., -Orga.","Experte",0.6],["4341","Berufe in der Softwareentwicklung","Fachkraft",0.8],["4341","Berufe in der Softwareentwicklung","Spezialist",1.5],["4341","Berufe in der Softwareentwicklung","Experte",1.7],["4342","Berufe in der Programmierung","Spezialist",0.8],["5121","Straßen- und Tunnelwärter/innen","Fachkraft",1.7],["5122","Überwach., Wartung Eisenbahninfrastruktur","Fachkraft",2.3],["5131","Berufe in der Lagerwirtschaft","Fachkraft",1.3],["5132","Berufe für Post- und Zustelldienste","Fachkraft",1.3],["5133","Berufe im Güter- und Warenumschlag","Fachkraft",1.3],["5139","Aufsicht und Führung: Lagerw.Zustell.Güterum.","Spezialist",2.0],["5139","Aufsicht und Führung: Lagerw.Zustell.Güterum.","Experte",1.5],["5141","Servicefachkräfte Straßen-, Schienenverk.","Fachkraft",1.2],["5150","Berufe Überwachung Verkehrsbetrieb (ohne Spezialisierung)","Experte",1.8],["5152","Berufe Überwachung Eisenbahnverkehrsbetr","Fachkraft",2.3],["5159","Aufsicht und Führung: Überwach. Verkehrsbetr.","Spezialist",1.7],["5162","Speditions- und Logistikkaufleute","Fachkraft",1.8],["5162","Speditions- und Logistikkaufleute","Spezialist",0.8],["5162","Speditions- und Logistikkaufleute","Experte",1.7],["5163","Straßen- und Schienenverkehrskaufleute","Fachkraft",1.7],["5166","Kurier-Express-Postdienstleistungskaufl.","Fachkraft",1.4],["5169","Führung: Verkehr, Logistik (kaufm.Bereich)","Experte",1.2],["5211","Berufskraftfahrer(Personentransport/PKW)","Fachkraft",1.5],["5212","Berufskraftfahrer (Güterverkehr/LKW)","Fachkraft",2.5],["5213","Bus-, Straßenbahnfahrer/innen","Fachkraft",2.3],["5218","Fahrzeugführer im Straßenverkehr(sonstige)","Fachkraft",1.5],["5220","Triebfahrzeugführer Eisenbahnverkehr(ohne Spezialisierung)","Fachkraft",1.5],["5241","Nautische Schiffsoffiziere und Kapitäne","Spezialist",1.8],["5242","Schiffsführer Binnen-, Hafenverkehr","Fachkraft",2.0],["5251","Führer land-, forstwirtschaftl. Maschinen","Fachkraft",1.8],["5252","Führer Erdbewegungs-, verwandte Maschinen","Fachkraft",1.8],["5253","Kranführer, Bediener Hebeeinrichtungen","Fachkraft",1.2],["5311","Berufe im Objekt-, Werte-, Personenschutz","Fachkraft",1.7],["5312","Berufe Arbeitssicherh. Sicherheitstech.","Spezialist",2.0],["5312","Berufe Arbeitssicherh. Sicherheitstech.","Experte",1.6],["5313","Berufe im Brandschutz","Fachkraft",1.3],["5313","Berufe im Brandschutz","Spezialist",1.3],["5314","Berufe in der Badeaufsicht","Fachkraft",2.2],["5318","Obj.Pers.Brandschutz, Arbeitssicherh(ssT)","Spezialist",2.3],["5318","Obj.Pers.Brandschutz, Arbeitssicherh(ssT)","Experte",1.4],["5319","Aufsicht und Führung: Objekt-, Brandschutz","Spezialist",1.7],["5321","Berufe im Polizeivollzugsdienst","Fachkraft",1.2],["5332","Gesundheitsaufsicht, Hygieneüberwachung","Spezialist",1.8],["5333","Berufe in der Lebensmittelkontrolle","Spezialist",1.0],["5334","Berufe Desinfektion, Schädlingsbekämpfung","Fachkraft",2.0],["5411","Berufe in der Gebäudereinigung","Fachkraft",1.5],["5412","Berufe in der Glas-, Fensterreinigung","Fachkraft",2.0],["5413","Berufe in der Textilreinigung","Fachkraft",1.3],["5414","Berufe in der Maschinen-, Anlagenreinigung","Fachkraft",1.2],["5419","Aufsicht: Reinigung","Spezialist",1.5],["6111","Berufe im Einkauf","Fachkraft",1.5],["6111","Berufe im Einkauf","Spezialist",1.7],["6112","Berufe im Vertrieb (außer IKT)","Fachkraft",1.5],["6112","Berufe im Vertrieb (außer IKT)","Spezialist",1.5],["6112","Berufe im Vertrieb (außer IKT)","Experte",0.8],["6114","Kaufleute im Automatenservice","Fachkraft",1.8],["6119","Führung - Einkauf und Vertrieb","Experte",0.8],["6120","Kaufleute im Handel (ohne Spezialisierung)","Spezialist",1.2],["6121","Kaufleute im Groß- und Außenhandel","Fachkraft",1.2],["6128","Kaufleute im Handel (sonstige)","Fachkraft",1.2],["6128","Kaufleute im Handel (sonstige)","Spezialist",1.5],["6131","Berufe Immobilienvermarktung, -verwaltung","Fachkraft",1.2],["6131","Berufe Immobilienvermarktung, -verwaltung","Spezialist",1.3],["6131","Berufe Immobilienvermarktung, -verwaltung","Experte",1.8],["6132","Berufe im Facility-Management","Spezialist",2.0],["6210","Berufe im Verkauf (ohne Produktspezial.)","Fachkraft",1.7],["6210","Berufe im Verkauf (ohne Produktspezial.)","Spezialist",1.4],["6211","Kassierer/innen, Kartenverkäufer/innen","Fachkraft",1.3],["6212","Verkaufsstand-, Marktverkäufer/innen","Fachkraft",1.2],["6218","Berufe im Verkauf (o. Produktspez.)(ssT)","Fachkraft",1.2],["6218","Berufe im Verkauf (o. Produktspez.)(ssT)","Spezialist",1.0],["6219","Aufsicht und Führung - Verkauf","Spezialist",1.3],["6219","Aufsicht und Führung - Verkauf","Experte",2.2],["6221","Berufe im Verkauf (Bekleid., Leder, Sport)","Fachkraft",1.7],["6222","Berufe im Verkauf (Schmuck, Uhren)","Fachkraft",2.0],["6223","Berufe im Verkauf (Büro, Geschenk, Spiel)","Fachkraft",2.2],["6224","Berufe im Verkauf (Elektro, Haushaltsw.)","Fachkraft",2.2],["6225","Berufe im Verkauf (Möbel, Einrichtung)","Fachkraft",2.0],["6226","Berufe im Verkauf (Garten, Heimwerk.)","Fachkraft",1.8],["6227","Berufe im Verkauf (KFZ, Zweirad, Zubehör)","Fachkraft",1.8],["6228","Berufe im Verkauf (ssT)","Fachkraft",2.0],["6230","Berufe im Verkauf von Lebensmitteln (ohne Spezialisierung)","Fachkraft",2.0],["6231","Berufe Verkauf Back-, Konditoreiwaren","Fachkraft",2.5],["6232","Berufe im Verkauf von Fleischwaren","Fachkraft",2.5],["6238","Berufe Verkauf von Lebensmitteln (s.s.T)","Fachkraft",2.2],["6241","Verkauf drogerie-, apothekenübliche Waren","Fachkraft",1.5],["6242","Berufe Verkauf Sanitäts-, Medizinbedarf","Fachkraft",2.2],["6251","Berufe im Buchhandel","Fachkraft",1.2],["6311","Tourismuskaufleute","Fachkraft",1.7],["6311","Tourismuskaufleute","Experte",1.8],["6312","Sport-, Fitnesskaufleute, Sportmanager","Fachkraft",1.7],["6321","Hotelkaufleute","Fachkraft",1.7],["6322","Berufe im Hotelservice","Fachkraft",2.3],["6329","Aufsicht und Führung - Hotellerie","Spezialist",1.7],["6329","Aufsicht und Führung - Hotellerie","Experte",1.7],["6330","Berufe im Gastronomieservice (ohne Spezialisierung)","Fachkraft",2.3],["6330","Berufe im Gastronomieservice (ohne Spezialisierung)","Spezialist",2.5],["6331","Berufe in der Systemgastronomie","Fachkraft",2.2],["6338","Berufe in der Gastronomie (sonstige)","Fachkraft",2.0],["6339","Aufsicht und Führung - Gastronomie","Experte",2.0],["6340","Berufe im Veranstaltungsservice, -manag.","Fachkraft",1.3],["6340","Berufe im Veranstaltungsservice, -manag.","Spezialist",1.2],["6340","Berufe im Veranstaltungsservice, -manag.","Experte",1.0],["7110","Geschäftsführer/innen und Vorstände","Experte",0.8],["7130","Berufe kaufm., techn.Betriebswirtsch.(ohne Spezialisierung)","Fachkraft",1.5],["7130","Berufe kaufm., techn.Betriebswirtsch.(ohne Spezialisierung)","Spezialist",1.0],["7130","Berufe kaufm., techn.Betriebswirtsch.(ohne Spezialisierung)","Experte",1.6],["7131","Berufe Unternehmensorganisation, -planung","Experte",1.2],["7132","Berufe in der Unternehmensberatung","Experte",1.5],["7138","Berufe Unternehmensorga., strategie (ssT)","Spezialist",0.8],["7138","Berufe Unternehmensorga., strategie (ssT)","Experte",1.2],["7139","Aufsicht und Führung: Unternehmensorg, strateg","Spezialist",1.3],["7139","Aufsicht und Führung: Unternehmensorg, strateg","Experte",1.2],["7140","Büro- und Sekretariatskräfte (ohne Spezialisierung)","Fachkraft",0.8],["7140","Büro- und Sekretariatskräfte (ohne Spezialisierung)","Spezialist",1.5],["7141","Fremdsprachensekretäre, -korrespondenten","Fachkraft",0.6],["7142","Dolmetscher/innen und Übersetzer/innen","Experte",0.8],["7151","Berufe Personalentwickl., -sachbearbeit.","Fachkraft",1.5],["7151","Berufe Personalentwickl., -sachbearbeit.","Spezialist",0.7],["7151","Berufe Personalentwickl., -sachbearbeit.","Experte",1.3],["7152","Berufe in der Personaldienstleistung","Fachkraft",1.5],["7152","Berufe in der Personaldienstleistung","Spezialist",0.5],["7152","Berufe in der Personaldienstleistung","Experte",1.6],["7159","Führung - Personalwesen, -dienstleistung","Experte",1.2],["7211","Bankkaufleute","Fachkraft",1.5],["7211","Bankkaufleute","Spezialist",1.3],["7212","Anlageberater u. sonst. Finanzdienstl.","Fachkraft",1.2],["7212","Anlageberater u. sonst. Finanzdienstl.","Spezialist",1.5],["7212","Anlageberater u. sonst. Finanzdienstl.","Experte",1.2],["7213","Versicherungskaufleute","Fachkraft",2.0],["7213","Versicherungskaufleute","Spezialist",1.2],["7213","Versicherungskaufleute","Experte",2.0],["7214","Finanzanalysten/innen","Experte",1.6],["7219","Führung: Versicherung-, Finanzdienstleist.","Experte",1.5],["7221","Berufe in der Buchhaltung","Spezialist",1.3],["7221","Berufe in der Buchhaltung","Experte",2.2],["7222","Berufe in Kostenrechnung und Kalkulation","Spezialist",2.0],["7223","Berufe im Controlling","Spezialist",1.0],["7223","Berufe im Controlling","Experte",1.5],["7224","Berufe in Wirtschaftsprüfung","Spezialist",1.7],["7224","Berufe in Wirtschaftsprüfung","Experte",2.4],["7229","Führung: Rechnungsw., Controlling, Revision","Experte",1.4],["7230","Berufe in der Steuerberatung","Fachkraft",2.5],["7230","Berufe in der Steuerberatung","Spezialist",2.5],["7230","Berufe in der Steuerberatung","Experte",2.3],["7310","Rechtsberatung, -sprechung, -ordnung(ohne Spezialisierung)","Experte",1.7],["7311","Assistenz Rechtsanwaltskanzlei, Notariat","Fachkraft",2.2],["7313","Rechtsanwälte/-anwältinnen","Experte",1.8],["7318","Rechtsberatung, -sprechung, -ordnung (ssT)","Spezialist",1.8],["7318","Rechtsberatung, -sprechung, -ordnung (ssT)","Experte",1.5],["7320","Berufe in der öffentlichen Verwaltung (ohne Spezialisierung)","Fachkraft",1.8],["7320","Berufe in der öffentlichen Verwaltung (ohne Spezialisierung)","Spezialist",1.8],["7320","Berufe in der öffentlichen Verwaltung (ohne Spezialisierung)","Experte",1.5],["7321","Berufe Sozialverwaltung, versicherung","Fachkraft",1.2],["7322","Verwalt. Berufe Sozial-, Gesundheitswesen","Fachkraft",1.3],["7322","Verwalt. Berufe Sozial-, Gesundheitswesen","Spezialist",1.8],["7323","Berufe in der Steuerverwaltung","Spezialist",0.8],["7325","Berufe in der Justizverwaltung","Fachkraft",1.5],["7328","Berufe öffentliche Verwaltung (sonstige)","Fachkraft",1.5],["7331","Berufe im Archivwesen","Fachkraft",0.4],["7331","Berufe im Archivwesen","Experte",1.0],["7332","Berufe im Bibliothekswesen","Fachkraft",0.3],["7332","Berufe im Bibliothekswesen","Experte",1.0],["7333","Berufe Dokumentations, Informationsdienst","Fachkraft",0.6],["7334","Berufe in der medizinischen Dokumentation","Fachkraft",0.5],["8110","Medizinische Fachangestellte (ohne Spezialisierung)","Fachkraft",2.0],["8110","Medizinische Fachangestellte (ohne Spezialisierung)","Spezialist",1.8],["8111","Zahnmedizinische Fachangestellte","Fachkraft",2.7],["8111","Zahnmedizinische Fachangestellte","Spezialist",2.8],["8114","Tiermedizinische Fachangestellte","Fachkraft",2.2],["8118","Medizinische Fachangestellte (sonstige)","Fachkraft",1.7],["8121","Medizinisch-techn.Berufe im Laboratorium","Fachkraft",1.3],["8122","Medizin-tech. Berufe Funktionsdiagnostik","Fachkraft",1.7],["8123","Medizinisch-technische Berufe Radiologie","Fachkraft",2.2],["8123","Medizinisch-technische Berufe Radiologie","Experte",2.0],["8133","Berufe operations-/med.-techn. Assistenz","Fachkraft",2.3],["8134","Berufe im Rettungsdienst","Fachkraft",2.2],["8135","Berufe Geburtshilfe, Entbindungspflege","Spezialist",1.7],["8140","Ärzte/Ärztinnen (o. S.)","Experte",1.7],["8141","Fachärzte in der Kinder- u. Jugendmedizin","Experte",2.0],["8142","Fachärzte/innen in der Inneren Medizin","Experte",2.6],["8143","Fachärzte/innen in der Chirurgie","Experte",2.0],["8144","Fachärzte Hautkr., Sinnes-Geschlechtsorg.","Experte",1.8],["8145","Fachärzte/-ärztinnen Anästhesiologie","Experte",2.4],["8146","Fachärzte Neurol., Psychiatr., Psychother.","Experte",2.4],["8147","Zahnärzte/innen, Kieferorthopäden/innen","Experte",2.0],["8148","Ärzte/Ärztinnen (sonstige)","Experte",2.6],["8149","Führung - Human- und Zahnmedizin","Experte",1.8],["8150","Tierärzte/-ärztinnen (ohne Spezialisierung)","Experte",2.2],["8161","Berufe in der nicht klinischen Psychologie","Experte",1.2],["8162","Berufe in der klinischen Psychologie","Experte",1.2],["8163","Berufe nicht ärztliche Psychotherapie","Experte",1.7],["8171","Berufe in der Physiotherapie","Fachkraft",1.8],["8171","Berufe in der Physiotherapie","Spezialist",2.8],["8172","Berufe in der Ergotherapie","Spezialist",2.7],["8173","Berufe in der Sprachtherapie","Spezialist",2.5],["8174","Berufe in der Musik-, Kunsttherapie","Spezialist",1.6],["8176","Berufe in der Diät- und Ernährungstherapie","Fachkraft",2.2],["8177","Podologen/innen","Fachkraft",2.3],["8178","Berufe nichtärztl. Therapie, Heilk.(ssT)","Spezialist",2.2],["8180","Apotheker, Pharmazeuten","Experte",1.7],["8182","Berufe pharmazeutisch-techn. Assistenz","Fachkraft",1.8],["8188","Berufe in der Pharmazie (sonstige)","Experte",1.0],["8221","Berufe in der Gesundheitsberatung","Spezialist",0.8],["8221","Berufe in der Gesundheitsberatung","Experte",1.2],["8222","Wellnessberufe","Fachkraft",1.3],["8224","Qualitätsbeauftragte im Gesundheitswesen","Spezialist",1.2],["8228","Ernährungs, Gesundheitsber., Wellness(ssT)","Experte",1.0],["8231","Berufe im Friseurgewerbe","Fachkraft",1.7],["8232","Berufe in der Kosmetik","Fachkraft",1.5],["8239","Aufsicht: Körperpflege","Spezialist",2.3],["8240","Berufe im Bestattungswesen","Fachkraft",1.3],["8250","Medizintechnik (ohne Spezialisierung)","Spezialist",2.2],["8250","Medizintechnik (ohne Spezialisierung)","Experte",1.5],["8251","Berufe in der Orthopädie-, Rehatechnik","Fachkraft",2.3],["8251","Berufe in der Orthopädie-, Rehatechnik","Spezialist",2.3],["8252","Berufe in der Augenoptik","Fachkraft",2.5],["8253","Berufe in der Hörgeräteakustik","Fachkraft",2.7],["8254","Berufe in der Zahntechnik","Fachkraft",2.2],["8259","Aufsicht und Führung: Med-Orthopäd, Rehatechn.","Spezialist",2.5],["8311","Berufe in der Kinderbetreuung, -erziehung","Spezialist",2.2],["8312","Berufe in der Sozialarbeit, Sozialpädagogik","Spezialist",1.2],["8312","Berufe in der Sozialarbeit, Sozialpädagogik","Experte",2.2],["8313","Berufe Heilerziehungspflege, Sonderpäd.","Fachkraft",1.7],["8313","Berufe Heilerziehungspflege, Sonderpäd.","Spezialist",2.2],["8313","Berufe Heilerziehungspflege, Sonderpäd.","Experte",2.3],["8314","Berufe in der Haus- und Familienpflege","Fachkraft",1.5],["8314","Berufe in der Haus- und Familienpflege","Spezialist",2.2],["8315","Berufe Sozial-, Erziehungs-, Suchtberatung","Experte",1.8],["8319","Aufsicht und Führung: Erziehung, Sozialarbeit","Spezialist",1.5],["8319","Aufsicht und Führung: Erziehung, Sozialarbeit","Experte",2.0],["8321","Berufe in der Hauswirtschaft","Fachkraft",1.3],["8329","Aufsicht: Hauswirtschaft, Verbraucherber.","Spezialist",1.8],["8331","Berufe in der Theologie","Experte",1.0],["8411","Lehrkräfte in der Primarstufe","Experte",1.0],["8412","Lehrkräfte in der Sekundarstufe","Experte",1.2],["8413","Lehrkräfte an Förderschulen","Experte",0.8],["8418","Lehrkräfte allgemeinbild. Schulen (ssT)","Spezialist",1.0],["8421","Lehrkräfte für berufsbildende Fächer","Spezialist",2.0],["8421","Lehrkräfte für berufsbildende Fächer","Experte",1.2],["8422","Berufe betriebl. Ausbildung, Berufspäd.","Spezialist",1.3],["8422","Berufe betriebl. Ausbildung, Berufspäd.","Experte",2.0],["8430","Berufe i. d. Hochschullehre, -forschung","Experte",1.3],["8440","Berufe in der Erwachsenenbildung (ohne Spezialisierung)","Experte",1.2],["8441","Berufe in der Musikpädagogik","Fachkraft",1.0],["8441","Berufe in der Musikpädagogik","Experte",1.0],["8443","Berufe in der Kunst-, Theaterpädagogik","Experte",1.4],["8445","(Fremd-)Sprachenlehrer/innen","Experte",1.3],["8448","Lehrkräfte außerschul.Bild.einrich.(ssT)","Spezialist",1.2],["8450","Sportlehrer/innen (ohne Spezialisierung)","Spezialist",1.6],["8450","Sportlehrer/innen (ohne Spezialisierung)","Experte",1.6],["8451","Fahrlehrer/innen","Spezialist",2.0],["8455","Trainer/innen - Fitness und Gymnastik","Spezialist",1.7],["9122","Berufe in Geschichtswissenschaften","Experte",0.8],["9123","Berufe in der Archäologie","Experte",1.8],["9124","Berufe in Medien-, Theaterwissenschaft","Experte",0.6],["9131","Berufe in der Politologie","Experte",0.6],["9132","Berufe in der Soziologie","Experte",0.8],["9133","Berufe in der Erziehungswissenschaft","Experte",1.7],["9138","Berufe Gesellschaftswissenschaften (ssT)","Experte",1.2],["9140","Berufe in Wirtschaftswissenschaften (ohne Spezialisierung)","Experte",0.8],["9211","Berufe in Werbung und Marketing","Fachkraft",1.0],["9211","Berufe in Werbung und Marketing","Spezialist",0.8],["9211","Berufe in Werbung und Marketing","Experte",0.5],["9212","Berufe im Dialogmarketing","Fachkraft",1.0],["9213","Berufe im Kundenmanagement","Spezialist",1.2],["9219","Aufsicht, Führung - Werbung u. Marketing","Spezialist",1.0],["9219","Aufsicht, Führung - Werbung u. Marketing","Experte",1.0],["9220","Berufe in der Öffentlichkeitsarbeit","Spezialist",1.0],["9220","Berufe in der Öffentlichkeitsarbeit","Experte",1.3],["9230","Verlags- und Medienkaufleute (ohne Spezialisierung)","Fachkraft",1.2],["9241","Redakteure/innen, Journalisten/innen","Spezialist",0.8],["9241","Redakteure/innen, Journalisten/innen","Experte",1.0],["9321","Berufe in der Innenarchitektur","Experte",1.5],["9322","Berufe im visuellen Marketing","Fachkraft",1.3],["9323","Berufe in der Raumausstattung","Fachkraft",0.8],["9352","Kunsthandw.Schmuckherst., Edelsteinbearb.","Fachkraft",1.8],["9354","Berufe Schilder-, Lichtreklameherstellung","Fachkraft",2.0],["9411","Musiker/innen","Experte",1.8],["9412","Sänger/innen","Experte",2.0],["9421","Schauspieler/innen","Experte",1.2],["9422","Tänzer/innen, Choreografen/innen","Experte",1.5],["9440","Berufe Theater-, Film-, Fernsehproduk.(ohne Spezialisierung)","Fachkraft",1.0],["9449","Aufsicht und Führung: TheaterFilm, Fernsehprod","Spezialist",0.8],["9451","Berufe Veranstaltungs- und Bühnentechnik","Fachkraft",1.0],["9453","Berufe in der Bild- und Tontechnik","Fachkraft",1.4],["9459","Aufsicht: Veranstaltungs-Kamera-, Tontech.","Spezialist",1.2],["9461","Berufe in der Bühnen- und Kostümbildnerei","Fachkraft",1.3],["9470","Museumsberufe (ohne Spezialisierung)","Experte",0.6],["813x+821","Pflegeberufe","Fachkraft",2.7],["813x+821","Pflegeberufe","Spezialist",2.5],["813x+821","Pflegeberufe","Experte",2.5]];
+const LVEN = {"Fachkraft": "skilled worker", "Spezialist": "specialist", "Experte": "expert"};
+const BA = [
+ { k:"tiefsup", re:/bauleiter.*tiefbau|aufsicht.*tiefbau|kolonnenführer|foreman/, i:150, en:"Supervision, civil engineering" },
+ { k:"tiefbau", re:/tiefbau|civil engineering/, i:143, en:"Civil engineering" },
+ { k:"rohr", re:/rohrleitungsbauer|pipeline builder/, i:177, en:"Pipeline construction" },
+ { k:"bauplan", re:/bauleiter|site manager/, i:131, en:"Supervision, construction planning and monitoring" },
+ { k:"elprojekt", re:/projektleiter.*elektro|electrical project/, i:85, en:"Electrical engineering" },
+ { k:"bauel", re:/elektroniker|elektriker|elektromeister|electrician|electrical master|electrical apprentice|electronics technician|lead fitter electrical|obermonteur.*elektro|monteur.*pv|pv installer|servicetechniker.*pv|pv service/, i:76, en:"Building electrics" },
+ { k:"shk", re:/shk|anlagenmechaniker|hvac|klimatechn|klimaanlage|sanitär|heizung|heating|wärmepumpe|heat pump|plumb|kälteanlagen|refrigeration/, i:169, en:"Plumbing, heating, air conditioning" },
+ { k:"lkw", re:/berufskraftfahrer|truck driver|lkw/, i:250, en:"Professional drivers (freight)" },
+ { k:"kfz", re:/kfz|vehicle mechatronics/, i:61, en:"Motor vehicle technology" },
+ { k:"metall", re:/metallbauer|metal worker/, i:46, en:"Metal construction" },
+ { k:"schweiss", re:/schweißer|welder/, i:48, en:"Welding and joining technology" },
+ { k:"cnc", re:/cnc|zerspan/, i:42, en:"Metal cutting and machining" },
+ { k:"mechatr", re:/mechatroniker|mechatronics/, i:70, en:"Mechatronics" },
+ { k:"indmech", re:/industriemechaniker|industrial mechanic/, i:53, en:"Mechanical engineering and plant technology", approx:true },
+ { k:"steuer", re:/steuer|\btax\b/, i:370, en:"Tax advice" },
+ { k:"buch", re:/buchhalt|accountant|bookkeep|debitoren|kreditoren|accounts payable/, i:362, en:"Accounting" },
+ { k:"soft", re:/software/, i:230, en:"Software development" },
+ { k:"it", re:/systemadministr|system administrator|netzwerktechn|network technician|datenanalyst|data analyst|erp/, i:205, en:"Computer science and IT" },
+ { k:"controll", re:/controller/, i:363, en:"Cost accounting and calculation", approx:true },
+ { k:"pfhelf", re:/pflegehelfer|pflegeassist|care assistant/, i:516, en:"Nursing and care", approx:true },
+ { k:"pflege", re:/pflegefach|nurse/, i:516, en:"Nursing and care" },
+ { k:"mfa", re:/medizinische.*fachangestellte|medical assistant/, i:392, en:"Medical assistants" },
+ { k:"physio", re:/physio/, i:420, en:"Physiotherapy" },
+ { k:"koch", re:/(^|[^a-zäöü])(koch|köchin|cook)([^a-zäöü]|$)/, i:121, en:"Cooks" },
+ { k:"gastro", re:/restaurantfach|restaurant specialist|kellner|waiter/, i:322, en:"Restaurant service" },
+ { k:"einkauf", re:/einkauf|einkäufer|purchasing|buyer/, i:277, en:"Purchasing" },
+ { k:"hr", re:/personalreferent|hr officer/, i:344, en:"Human resources" },
+ { k:"gf", re:/geschäftsführ|managing director|betriebsleiter|operations manager/, i:339, en:"Management" },
+ { k:"buero", re:/assistenz|executive assistant|büroleiter|office administrator/, i:340, en:"Office and secretarial work" },
+ { k:"dispo", re:/disponent|dispatcher|fuhrpark|fleet coordinator/, i:243, en:"Freight forwarding and logistics" },
+ { k:"maler", re:/maler|painter/, i:154, en:"Painting and varnishing" },
+ { k:"stuck", re:/stuckateur|plasterer/, i:155, en:"Plastering" },
+ { k:"zimmer", re:/zimmerer|carpenter/, i:159, en:"Carpentry" },
+ { k:"dach", re:/dachdecker|roofer/, i:162, en:"Roofing", approx:true },
+ { k:"maurer", re:/maurer|bricklayer/, i:135, en:"Building construction", approx:true },
+ { k:"geruest", re:/gerüstbauer|scaffolder/, i:141, en:"Scaffolding" },
+ { k:"strasse", re:/straßenbauer|road builder/, i:146, en:"Road and asphalt construction" },
+ { k:"bagger", re:/bagger|kranführer|excavator|crane operator|baumaschinen/, i:257, en:"Construction machine operation" },
+ { k:"pvproj", re:/projektleiter.*pv|projektleiter.*speicher|renewable energy project/, i:94, en:"Supervision: electrical engineering", approx:true },
+ { k:"filiale", re:/filialleit|store manager|branch manager/, i:299, en:"Supervision and management: sales", approx:true },
+ { k:"lager", re:/lager|warehouse/, i:234, en:"Warehousing" },
+ { k:"bohr", re:/bohrgeräteführer|bohrhelfer|maschinist.*bohr|drilling rig|spülungstechniker|drilling fluid|hdd/, i:143, en:"Civil engineering", approx:true },
+ { k:"glasfaser", re:/spleiß|glasfaser|fibre|fiber/, i:87, en:"Information and telecommunications technology", approx:true },
+ { k:"regen", re:/planer.*erneuerbar|renewable energy planner|erneuerbare/, i:80, en:"Renewable energy technology", approx:true },
+ { k:"anlage", re:/anlagenführer|maschinenführer|anlagenbetrieb|plant operator|machine operator|verwertung/, i:57, en:"Machine and plant operation", approx:true },
+ { k:"umwelt", re:/entsorgung|umwelt|environmental|waste/, i:174, en:"Supply and disposal", approx:true },
+ { k:"verkauf", re:/verkäufer|sales assistant|retail/, i:292, en:"Retail sales", approx:true }
+];
+function baEntry(i, en, k, approx) { const f = BAF[i]; return { k: k || ('f' + i), de: f[1], en: en || f[1], lvl: f[2], lvlEn: LVEN[f[2]], sc: f[3], approx: !!approx, code: f[0] }; }
+function baStatus(b) { if (b.sc === null || b.sc === undefined) return 'Nodata'; return b.sc >= 2.5 ? 'Strong' : b.sc >= 2.0 ? 'Shortage' : b.sc >= 1.5 ? 'Watch' : 'None'; }
+const BA_LIST = Array.from(new Set(BAF.map(f => f[1]))).sort((a, b) => a.localeCompare(b, 'de'));
+function baListEntry(name) {
+  const n = String(name || '').trim().toLowerCase();
+  if (!n) return null;
+  let best = -1;
+  BAF.forEach((f, i) => { if (f[1].toLowerCase() === n && (best < 0 || (f[3] || 0) > (BAF[best][3] || 0))) best = i; });
+  return best < 0 ? null : baEntry(best);
+}
+function matchBA(role) {
+  const r = String(role || '').toLowerCase(); const x = baListEntry(role); if (x) return x;
+  const m = BA.find(b => b.re.test(r)); return m ? baEntry(m.i, m.en, m.k, m.approx) : null;
+}
+
+const ROLES = [
+ ['Bau und Tiefbau', 'Construction and civil', [['Bauleiter/in','Site manager'],['Kolonnenführer/in','Foreman'],['Tiefbaufacharbeiter/in','Civil engineering worker'],['Rohrleitungsbauer/in','Pipeline builder'],['Baggerfahrer/in','Excavator operator'],['Kranführer/in','Crane operator'],['Maurer/in','Bricklayer'],['Zimmerer/Zimmerin','Carpenter'],['Dachdecker/in','Roofer'],['Maler/in und Lackierer/in','Painter and varnisher'],['Stuckateur/in','Plasterer'],['Gerüstbauer/in','Scaffolder'],['Straßenbauer/in','Road builder'],['Auszubildende/r Bau','Construction apprentice']]],
+ ['Elektro', 'Electrical', [['Elektromeister/in','Electrical master'],['Elektroniker/in Energie- und Gebäudetechnik','Electronics technician, energy and building'],['Elektroniker/in','Electrician'],['Obermonteur/in Elektro','Lead fitter electrical'],['Projektleiter/in Elektrotechnik','Electrical project manager'],['Elektriker/in Rechenzentrum','Data centre electrician'],['Monteur/in PV','PV installer'],['Servicetechniker/in PV','PV service technician'],['Spleißtechniker/in Glasfaser','Fibre optic splicer'],['Monteur/in Glasfaser','Fibre optic installer'],['Auszubildende/r Elektroniker','Electrical apprentice']]],
+ ['Sanitär, Heizung, Klima', 'Plumbing, heating and cooling', [['SHK-Meister/in','Plumbing, heating and cooling master'],['Anlagenmechaniker/in SHK','Plant mechanic plumbing, heating, cooling'],['Klimatechniker/in','HVAC technician'],['Klimaanlagenmonteur/in','HVAC installer'],['Kälteanlagenbauer/in','Refrigeration technician'],['Kundendiensttechniker/in SHK','Service technician heating'],['Wärmepumpen-Monteur/in','Heat pump installer'],['Auszubildende/r SHK','Plumbing apprentice']]],
+ ['Metall und Maschinen', 'Metal and machines', [['Schweißer/in','Welder'],['Metallbauer/in','Metal worker'],['Industriemechaniker/in','Industrial mechanic'],['Mechatroniker/in','Mechatronics technician'],['CNC-Fachkraft','CNC machinist'],['Maschinenführer/in','Machine operator'],['Anlagenführer/in','Plant operator'],['Instandhalter/in','Maintenance technician'],['Bohrgeräteführer/in','Drilling rig operator'],['Spülungstechniker/in','Drilling fluid technician']]],
+ ['Fahrzeuge und Transport', 'Vehicles and transport', [['Kfz-Mechatroniker/in','Vehicle mechatronics technician'],['Berufskraftfahrer/in','Truck driver'],['Fahrer/in Baufahrzeuge','Driver, construction vehicles'],['Lagerlogistiker/in','Warehouse logistics worker'],['Disponent/in','Dispatcher'],['Fuhrparkkoordinator/in','Fleet coordinator'],['Gabelstaplerfahrer/in','Forklift driver']]],
+ ['Büro und Leitung', 'Office and management', [['Geschäftsführer/in','Managing director'],['Filialleitung','Branch manager'],['Projektleiter/in','Project manager'],['Betriebsleiter/in','Operations manager'],['Leiter/in Einkauf','Purchasing manager'],['Einkäufer/in','Buyer'],['Controller/in','Controller'],['Bilanzbuchhalter/in','Accountant'],['Buchhalter/in','Bookkeeper'],['Debitoren-/Kreditorenbuchhalter/in','Accounts payable and receivable'],['Personalreferent/in','HR officer'],['Assistenz der Geschäftsführung','Executive assistant'],['Büroleiter/in','Office administrator'],['Planer/in','Planner'],['Verkäufer/in','Sales assistant']]],
+ ['IT und Technik', 'IT and technology', [['IT-Systemadministrator/in','IT system administrator'],['Softwareentwickler/in','Software developer'],['ERP-/Prozessmanager/in','ERP and process manager'],['Netzwerktechniker/in','Network technician'],['Datenanalyst/in','Data analyst']]],
+ ['Umwelt und Energie', 'Environment and energy', [['Umwelt-/Entsorgungskoordinator/in','Environmental and waste coordinator'],['Fachkraft Anlagenbetrieb','Plant technician, recycling'],['Planer/in Erneuerbare Energien','Renewable energy planner'],['Projektleiter/in PV & Speicher','Renewable energy project manager']]],
+ ['Pflege und Gesundheit', 'Care and health', [['Pflegefachkraft','Nurse'],['Pflegehelfer/in','Care assistant'],['Medizinische/r Fachangestellte/r','Medical assistant'],['Physiotherapeut/in','Physiotherapist']]],
+ ['Küche und Gastronomie', 'Food and hospitality', [['Koch/Köchin','Cook'],['Bäcker/in','Baker'],['Fleischer/in','Butcher'],['Restaurantfachmann/-frau','Restaurant specialist'],['Hotelfachmann/-frau','Hotel specialist']]]
+];
+const DEPTS = [['Bau','Construction'],['Elektro','Electrical'],['Sanitär, Heizung, Klima','Plumbing, heating and cooling'],['Metall und Maschinen','Metal and machines'],['Fuhrpark und Logistik','Fleet and logistics'],['Einkauf','Purchasing'],['Finanzen und Controlling','Finance and controlling'],['Personal und Verwaltung','HR and administration'],['IT','IT'],['Vertrieb und Verkauf','Sales and shops'],['Erneuerbare Energien','Renewable energy'],['Glasfaser und Netze','Fibre and network'],['Umwelt und Recycling','Environment and recycling'],['Geschäftsführung','Management'],['Pflege','Care'],['Küche und Service','Kitchen and service']];
+
+const SAMPLE = [{"id": "BEE-001", "by": 1962.0, "age": null, "dept": "Kabel- & Rohrleitungsbau", "role": "Bauleiter Tiefbau", "fte": 1.0, "crit": "High"}, {"id": "BEE-002", "by": 1964.0, "age": null, "dept": "Kabel- & Rohrleitungsbau", "role": "Kolonnenführer Rohrleitungsbau", "fte": 1.0, "crit": "High"}, {"id": "BEE-003", "by": 1967.0, "age": null, "dept": "Kabel- & Rohrleitungsbau", "role": "Rohrleitungsbauer Facharbeiter", "fte": 1.0, "crit": "High"}, {"id": "BEE-004", "by": 1971.0, "age": null, "dept": "Kabel- & Rohrleitungsbau", "role": "Maschinist Bagger", "fte": 1.0, "crit": "Medium"}, {"id": "BEE-005", "by": 1979.0, "age": null, "dept": "Kabel- & Rohrleitungsbau", "role": "Tiefbaufacharbeiter", "fte": 1.0, "crit": "Medium"}, {"id": "BEE-006", "by": 1986.0, "age": null, "dept": "Kabel- & Rohrleitungsbau", "role": "Tiefbaufacharbeiter", "fte": 1.0, "crit": "Medium"}, {"id": "BEE-007", "by": 1993.0, "age": null, "dept": "Kabel- & Rohrleitungsbau", "role": "Rohrleitungsbauer", "fte": 1.0, "crit": "Medium"}, {"id": "BEE-008", "by": 2002.0, "age": null, "dept": "Kabel- & Rohrleitungsbau", "role": "Auszubildende/r Tiefbau", "fte": 1.0, "crit": "Medium"}, {"id": "BEE-009", "by": 1965.0, "age": null, "dept": "Elektro", "role": "Elektromeister", "fte": 1.0, "crit": "High"}, {"id": "BEE-010", "by": 1968.0, "age": null, "dept": "Elektro", "role": "Projektleiter Elektrotechnik", "fte": 1.0, "crit": "High"}, {"id": "BEE-011", "by": 1976.0, "age": null, "dept": "Elektro", "role": "Elektroniker Energie- und Gebäudetechnik", "fte": 1.0, "crit": "High"}, {"id": "BEE-012", "by": 1982.0, "age": null, "dept": "Elektro", "role": "Obermonteur Elektro", "fte": 1.0, "crit": "High"}, {"id": "BEE-013", "by": 1989.0, "age": null, "dept": "Elektro", "role": "Elektroniker", "fte": 1.0, "crit": "Medium"}, {"id": "BEE-014", "by": 1995.0, "age": null, "dept": "Elektro", "role": "Elektroniker", "fte": 1.0, "crit": "Medium"}, {"id": "BEE-015", "by": 2004.0, "age": null, "dept": "Elektro", "role": "Auszubildende/r Elektroniker", "fte": 1.0, "crit": "Medium"}, {"id": "BEE-016", "by": 1963.0, "age": null, "dept": "Horizontalbohrtechnik", "role": "Bohrgeräteführer HDD", "fte": 1.0, "crit": "High"}, {"id": "BEE-017", "by": 1969.0, "age": null, "dept": "Horizontalbohrtechnik", "role": "Spülungstechniker/in", "fte": 1.0, "crit": "High"}, {"id": "BEE-018", "by": 1974.0, "age": null, "dept": "Horizontalbohrtechnik", "role": "HDD-Projektkoordinator/in", "fte": 1.0, "crit": "High"}, {"id": "BEE-019", "by": 1984.0, "age": null, "dept": "Horizontalbohrtechnik", "role": "Bohrhelfer/in", "fte": 1.0, "crit": "Medium"}, {"id": "BEE-020", "by": 1992.0, "age": null, "dept": "Horizontalbohrtechnik", "role": "Maschinist/in Bohranlage", "fte": 1.0, "crit": "Medium"}, {"id": "BEE-021", "by": 1966.0, "age": null, "dept": "Sanitär Heizung Klima", "role": "SHK-Meister/in", "fte": 1.0, "crit": "High"}, {"id": "BEE-022", "by": 1973.0, "age": null, "dept": "Sanitär Heizung Klima", "role": "Kundendiensttechniker/in SHK", "fte": 1.0, "crit": "High"}, {"id": "BEE-023", "by": 1981.0, "age": null, "dept": "Sanitär Heizung Klima", "role": "Anlagenmechaniker/in SHK", "fte": 1.0, "crit": "Medium"}, {"id": "BEE-024", "by": 1990.0, "age": null, "dept": "Sanitär Heizung Klima", "role": "Anlagenmechaniker/in SHK", "fte": 1.0, "crit": "Medium"}, {"id": "BEE-025", "by": 2005.0, "age": null, "dept": "Sanitär Heizung Klima", "role": "Auszubildende/r SHK", "fte": 1.0, "crit": "Medium"}, {"id": "BEE-026", "by": 1970.0, "age": null, "dept": "Erneuerbare Energien", "role": "Projektleiter/in PV & Speicher", "fte": 1.0, "crit": "High"}, {"id": "BEE-027", "by": 1985.0, "age": null, "dept": "Erneuerbare Energien", "role": "Servicetechniker/in PV", "fte": 1.0, "crit": "High"}, {"id": "BEE-028", "by": 1991.0, "age": null, "dept": "Erneuerbare Energien", "role": "Monteur/in PV", "fte": 1.0, "crit": "Medium"}, {"id": "BEE-029", "by": 1998.0, "age": null, "dept": "Erneuerbare Energien", "role": "Planer/in Erneuerbare Energien", "fte": 1.0, "crit": "Medium"}, {"id": "BEE-030", "by": 1964.0, "age": null, "dept": "Glasfaserverlegung", "role": "Spleißtechniker/in Glasfaser", "fte": 1.0, "crit": "High"}, {"id": "BEE-031", "by": 1978.0, "age": null, "dept": "Glasfaserverlegung", "role": "Bauleiter/in Glasfaser", "fte": 1.0, "crit": "High"}, {"id": "BEE-032", "by": 1987.0, "age": null, "dept": "Glasfaserverlegung", "role": "Monteur/in Glasfaser", "fte": 1.0, "crit": "Medium"}, {"id": "BEE-033", "by": 1996.0, "age": null, "dept": "Glasfaserverlegung", "role": "Monteur/in Glasfaser", "fte": 1.0, "crit": "Medium"}, {"id": "BEE-034", "by": 1961.0, "age": null, "dept": "Bohrspülungsverwertung", "role": "Anlagenführer/in Verwertung", "fte": 1.0, "crit": "High"}, {"id": "BEE-035", "by": 1975.0, "age": null, "dept": "Bohrspülungsverwertung", "role": "Umwelt-/Entsorgungskoordinator/in", "fte": 0.8, "crit": "High"}, {"id": "BEE-036", "by": 1988.0, "age": null, "dept": "Bohrspülungsverwertung", "role": "Fachkraft Anlagenbetrieb", "fte": 1.0, "crit": "Medium"}, {"id": "BEE-037", "by": 1962.0, "age": null, "dept": "Einkauf & Logistik", "role": "Leiter/in Einkauf", "fte": 1.0, "crit": "High"}, {"id": "BEE-038", "by": 1972.0, "age": null, "dept": "Einkauf & Logistik", "role": "Disponent/in Bauprojekte", "fte": 1.0, "crit": "High"}, {"id": "BEE-039", "by": 1983.0, "age": null, "dept": "Einkauf & Logistik", "role": "Lagerlogistiker/in", "fte": 1.0, "crit": "Medium"}, {"id": "BEE-040", "by": 1994.0, "age": null, "dept": "Einkauf & Logistik", "role": "Fuhrparkkoordinator/in", "fte": 1.0, "crit": "Medium"}, {"id": "BEE-041", "by": 1960.0, "age": null, "dept": "Finanzen & Controlling", "role": "Bilanzbuchhalter/in", "fte": 0.8, "crit": "High"}, {"id": "BEE-042", "by": 1977.0, "age": null, "dept": "Finanzen & Controlling", "role": "Controller/in Projekte", "fte": 1.0, "crit": "High"}, {"id": "BEE-043", "by": 1989.0, "age": null, "dept": "Finanzen & Controlling", "role": "Debitoren/Kreditoren", "fte": 0.8, "crit": "Medium"}, {"id": "BEE-044", "by": 1968.0, "age": null, "dept": "HR & Administration", "role": "Personalreferent/in", "fte": 0.8, "crit": "High"}, {"id": "BEE-045", "by": 1982.0, "age": null, "dept": "HR & Administration", "role": "Assistenz Geschäftsführung", "fte": 0.8, "crit": "Medium"}, {"id": "BEE-046", "by": 1991.0, "age": null, "dept": "IT & Digitalisierung", "role": "IT-Systemadministrator/in", "fte": 1.0, "crit": "High"}, {"id": "BEE-047", "by": 1986.0, "age": null, "dept": "IT & Digitalisierung", "role": "ERP/Prozessmanager/in", "fte": 1.0, "crit": "High"}, {"id": "BEE-048", "by": 1971.0, "age": null, "dept": "Fachgeschäfte", "role": "Filialleitung Fachgeschäft", "fte": 1.0, "crit": "High"}, {"id": "BEE-049", "by": 1990.0, "age": null, "dept": "Fachgeschäfte", "role": "Verkäufer/in Elektrohausgeräte", "fte": 0.8, "crit": "Medium"}, {"id": "BEE-050", "by": 1965.0, "age": null, "dept": "Geschäftsführung", "role": "Geschäftsführer/in Betrieb", "fte": 1.0, "crit": "High"}];
+const DEF = { year: 2026, ret: 67, hi: 70, med: 40, dom: 6, intl: 12, transfer: 12, ramp: 3, w: [0.3, 0.25, 0.2, 0.15, 0.1], sc: { growth: 20, prod: 10, sage: 69, loss: 3, app: 4, intl: 2, dom: 2 } };
+let S = JSON.parse(JSON.stringify(DEF));
+const state = { rows: [], h: 10, band: 'All', all: false, sel: null, label: null, note: [] };
+let M = [], calculated = false, LANG = 'de';
+try { const l = localStorage.getItem('sr_lang'); if (l === 'de' || l === 'en') LANG = l; } catch (e) {}
+const $ = id => document.getElementById(id);
+const sum = a => a.reduce((x, y) => x + y, 0);
+const r1 = n => Math.round((n + 1e-9) * 10) / 10;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const esca = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+function t(k) {
+  let s = (TXT[LANG][k] !== undefined ? TXT[LANG][k] : TXT.de[k]);
+  if (typeof s !== 'string') return s;
+  for (let i = 1; i < arguments.length; i++) s = s.split('{' + (i - 1) + '}').join(arguments[i]);
+  return s;
+}
+const f1 = n => (Math.round((n + 1e-9) * 10) / 10).toFixed(1).replace('.', TXT[LANG].dec);
+const f2 = n => (Math.round(n * 100) / 100).toFixed(2).replace('.', TXT[LANG].dec);
+const nm = (n, one, many) => n === 1 ? t(one) : t(many);
+
+/* ---------- reading a file ---------- */
+const HEAD = {
+  id: ['employeeid', 'id', 'staffid', 'personalnummer'],
+  by: ['birthyear', 'yearofbirth', 'born', 'geburtsjahr', 'jahrgang'], bm: ['birthmonth', 'geburtsmonat'], age: ['age', 'alter'],
+  dept: ['department', 'dept', 'abteilung'], role: ['jobrole', 'role', 'jobtitle', 'position', 'rolle', 'beruf', 'berufsbezeichnung', 'stelle'],
+  crit: ['criticality', 'importance', 'wichtigkeit', 'kritikalitat', 'kritikalitt', 'bedeutung']
+};
+const norm = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
+const CRITMAP = { high: 'High', hoch: 'High', medium: 'Medium', mittel: 'Medium', low: 'Low', niedrig: 'Low', gering: 'Low' };
+function mapRecords(recs) {
+  const warns = [];
+  if (!recs.length) return { rows: [], warns: [['fNoRows']] };
+  const keys = Object.keys(recs[0]), col = {};
+  Object.keys(HEAD).forEach(k => { col[k] = keys.find(h => HEAD[k].indexOf(norm(h)) > -1); });
+  const missing = [];
+  if (!col.role) missing.push('fRole');
+  if (!col.by && !col.age) missing.push('fBy');
+  if (missing.length) return { rows: [], warns: [['fMissing', missing]] };
+  if (!col.crit) warns.push(['fNoImp']);
+  const rows = []; let skipped = 0, fixed = 0;
+  recs.forEach((r, i) => {
+    const role = String(r[col.role] == null ? '' : r[col.role]).trim();
+    const dept = col.dept ? String(r[col.dept] == null ? '' : r[col.dept]).trim() : '';
+    const by = parseFloat(col.by ? r[col.by] : ''), ag = parseFloat(col.age ? r[col.age] : '');
+    if (!role || (isNaN(by) && isNaN(ag))) { if (role) skipped++; return; }
+    let crit = 'Medium';
+    if (col.crit) { const raw = String(r[col.crit]).trim().toLowerCase(); if (CRITMAP[raw]) crit = CRITMAP[raw]; else if (raw) fixed++; }
+    let bm = col.bm ? parseInt(r[col.bm], 10) : null; if (!(bm >= 1 && bm <= 12)) bm = null;
+    rows.push({ id: String((col.id && r[col.id]) || ''), by: isNaN(by) ? null : by, bm: bm, age: isNaN(ag) ? null : ag, dept: dept, role: role, crit: crit });
+  });
+  if (skipped) warns.push([skipped === 1 ? 'fSkip1' : 'fSkipN', skipped]);
+  if (fixed) warns.push([fixed === 1 ? 'fCrit1' : 'fCritN', fixed]);
+  return { rows: rows, warns: warns };
+}
+function csvToRecords(text) {
+  text = text.replace(/^﻿/, '');
+  const first = text.split(/\r?\n/)[0] || '';
+  const sep = (first.match(/;/g) || []).length > (first.match(/,/g) || []).length ? ';' : ',';
+  const out = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch === '"' && text[i + 1] === '"') { cur += '"'; i++; } else if (ch === '"') q = false; else cur += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === sep) { row.push(cur); cur = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(cur); out.push(row); row = []; cur = ''; }
+    else cur += ch;
+  }
+  if (cur || row.length) { row.push(cur); out.push(row); }
+  const h = out.shift() || [];
+  return out.filter(r => r.some(x => x !== '')).map(r => { const o = {}; h.forEach((k, i) => { o[k] = r[i] === undefined ? '' : r[i]; }); return o; });
+}
+async function readFile(file) {
+  let recs;
+  if (/\.csv$/i.test(file.name)) recs = csvToRecords(await file.text());
+  else {
+    if (typeof XLSX === 'undefined') throw new Error(t('fXlsx'));
+    const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+    const name = wb.SheetNames.indexOf('Employee_Input') > -1 ? 'Employee_Input' : wb.SheetNames[0];
+    recs = XLSX.utils.sheet_to_json(wb.Sheets[name], { defval: '' });
+  }
+  return { recs: recs, label: file.name };
+}
+
+/* ---------- the calculation ---------- */
+function ageOf(e) {
+  if (e.by !== null && e.by !== undefined && e.by !== '' && !isNaN(+e.by)) return S.year - e.by;
+  if (e.age !== null && e.age !== undefined && e.age !== '' && !isNaN(+e.age)) return +e.age;
+  return null;
+}
+function validRows() {
+  return state.rows.map((e, i) => Object.assign({}, e, { row: i, dept: String(e.dept || '').trim() || t('myTeam') }))
+    .filter(e => String(e.role || '').trim() && ageOf(e) !== null);
+}
+function monthsLeft(e, yrs) {
+  if (!yrs || !e.bm || e.by == null) return yrs * 12;
+  const d = new Date();
+  return Math.max(0, (+e.by + S.ret - d.getFullYear()) * 12 + (+e.bm - (d.getMonth() + 1)));
+}
+function compute() {
+  const R = validRows(), age = R.map(ageOf), deptAge = {}, roleN = {};
+  R.forEach((e, i) => { (deptAge[e.dept] = deptAge[e.dept] || []).push(age[i]); roleN[e.role] = (roleN[e.role] || 0) + 1; });
+  M = R.map((e, i) => {
+    const G = e.crit === 'High' ? 3 : e.crit === 'Medium' ? 2 : 1;
+    const yrs = Math.max(0, S.ret - age[i]);
+    const da = deptAge[e.dept] ? sum(deptAge[e.dept]) / deptAge[e.dept].length : 0;
+    const N = Math.min(100, Math.max(0, (da - 45) * 5));
+    const P = roleN[e.role] || 0;
+    const Q = P === 0 ? 0 : P === 1 ? 100 : P === 2 ? 70 : (P < 2 ? 55 : 25);
+    const U = (G === 3 && yrs <= 5) ? 100 : (G >= 2 && yrs <= 10) ? 70 : yrs <= 15 ? 40 : 10;
+    const risk = Math.round(S.w[0] * Math.min(100, Math.max(0, (15 - yrs) / 15 * 100)) + S.w[1] * (G / 3 * 100) + S.w[2] * Q + S.w[3] * N + S.w[4] * U);
+    const band = risk >= S.hi ? 'High' : risk >= S.med ? 'Medium' : 'Low';
+    return Object.assign({}, e, { n: e.row, ageNow: age[i], yrs: yrs, left: monthsLeft(e, yrs), risk: risk, band: band, retYear: S.year + yrs, ba: matchBA(e.role) });
+  });
+}
+function routes(e) {
+  const ov = e.crit === 'High' ? S.transfer : 0;
+  const list = [{ name: t('rLocal'), need: S.dom + ov }, { name: t('rAbroad'), need: S.intl + ov }, { name: t('rTrain'), need: S.ramp * 12 }];
+  list.forEach(x => { x.slack = e.left - x.need; });
+  return list;
+}
+function timingText(x) { return x.slack <= 0 ? (x.slack < 0 ? t('startLate', -x.slack) : t('startNow')) : t('startIn', x.slack); }
+function timing(x) { return '<span class="' + (x.slack < 0 ? 'late' : x.slack <= 12 ? 'soon' : 'good') + '">' + esc(timingText(x)) + '</span>'; }
+const retLabel = e => (e.bm && e.by != null ? TXT[LANG].mons[e.bm - 1] + ' ' : '') + e.retYear;
+const baStat = e => e.ba ? baStatus(e.ba) : 'Nodata';
+const baName = b => LANG === 'de' ? b.de : b.en;
+const scoreTxt = b => (b.sc === null || b.sc === undefined ? t('noRating') : t('score', f1(b.sc))) + (b.approx ? ', ' + t('approxT') : '');
+
+/* ---------- screens ---------- */
+function renderMetrics() {
+  const n = M.length;
+  const r2 = M.filter(e => e.yrs <= 2).length, r5 = M.filter(e => e.yrs <= 5).length, r10 = M.filter(e => e.yrs <= 10).length;
+  const hi = M.filter(e => e.band === 'High').length;
+  const pc = k => n ? t('mPct', Math.round(k / n * 100)) : '';
+  const items = [[n, t('mPeople'), t('mPeopleS')], [r2, t('mR2'), pc(r2)], [r5, t('mR5'), pc(r5)], [r10, t('mR10'), pc(r10)], [hi, t('mHi'), t('mHiS')]];
+  $('metrics').innerHTML = items.map(m => '<div class="metric"><div class="v num">' + m[0] + '</div><div class="l">' + esc(m[1]) + '</div><div class="s">' + esc(m[2]) + '</div></div>').join('');
+  $('over-sub').textContent = t('overSub', S.year, S.ret);
+  let h = '';
+  if (n) {
+    h = t('mean1', r10, n, nm(n, 'person', 'people'), Math.round(r10 / n * 100), r5, r2) + (hi === 1 ? t('meanHi1') : hi > 1 ? t('meanHiN', hi) : '') + t('meanTail');
+    const w2 = M.filter(e => e.yrs <= 2).sort((a, b) => a.yrs - b.yrs);
+    if (w2.length) h += '<br>' + t('w2', w2.slice(0, 6).map(e => esc(e.role) + ' (' + (e.yrs === 0 ? t('now') : e.yrs === 1 ? t('inY1') : t('inYN', e.yrs)) + ')').join(', ') + (w2.length > 6 ? t('andMore', w2.length - 6) : ''));
+    const top = M.slice().sort((a, b) => b.risk - a.risk || a.yrs - b.yrs).slice(0, 5);
+    const short = top.filter(e => { const s = baStat(e); return s === 'Strong' || s === 'Shortage'; }).length;
+    if (short) h += '<br>' + t('mktSum', short, top.length);
+  } else h = t('meanEmpty');
+  $('mean').innerHTML = h;
+  tweenMetrics(items.map(m => m[0]));
+}
+let lastVals = [];
+function tweenMetrics(vals) {
+  const els = $('metrics').querySelectorAll('.v');
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  els.forEach((el, i) => {
+    const to = +vals[i], from = lastVals[i] === undefined ? 0 : lastVals[i];
+    lastVals[i] = to;
+    if (reduce || isNaN(to) || from === to) return;
+    const t0 = performance.now(), dur = 600;
+    (function step(tt) {
+      const k = Math.min(1, (tt - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(from + (to - from) * e);
+      if (k < 1) requestAnimationFrame(step); else el.textContent = to;
+    })(t0);
+  });
+}
+function renderChart() {
+  const ys = []; for (let y = 0; y <= 15; y++) ys.push(y);
+  const vals = ys.map(y => M.filter(e => e.yrs === y).length);
+  const start = vals[0] > 0 ? 0 : 1, yrs = ys.slice(start), vs = vals.slice(start);
+  const W = 640, H = 250, L = 34, R = 10, T = 22, B = 36;
+  const max = Math.max(3, Math.ceil(Math.max.apply(null, vs)));
+  const bw = (W - L - R) / yrs.length;
+  let s = '';
+  for (let k = 0; k <= max; k++) {
+    const y = T + (H - T - B) * (1 - k / max);
+    s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '"/><text x="' + (L - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + k + '</text>';
+  }
+  yrs.forEach((yr, i) => {
+    const v = vs[i], h = (H - T - B) * v / max, x = L + i * bw + 4, y = H - B - h, on = yr <= state.h;
+    if (v > 0) {
+      const who = M.filter(e => e.yrs === yr).map(e => e.role).slice(0, 6).join(', ');
+      s += '<rect data-yr="' + yr + '" x="' + x + '" y="' + y + '" width="' + (bw - 8) + '" height="' + h + '" rx="3" fill="' + (on ? '#522583' : '#D9CBEA') + '"><title>' + esc(t('barTip', yr === 0 ? t('nowLbl') : S.year + yr, who)) + '</title></rect>';
+      s += '<text class="val" x="' + (x + (bw - 8) / 2) + '" y="' + (y - 5) + '" text-anchor="middle">' + v + '</text>';
+    }
+    s += '<text x="' + (x + (bw - 8) / 2) + '" y="' + (H - B + 16) + '" text-anchor="middle">' + (yr === 0 ? t('nowLbl') : String(S.year + yr).slice(2)) + '</text>';
+  });
+  s += '<text x="' + L + '" y="12">' + esc(t('chartTitle')) + '</text><text x="' + (W - R) + '" y="' + (H - 4) + '" text-anchor="end">' + esc(t('year')) + '</text>';
+  $('chart').innerHTML = s; $('chart').setAttribute('aria-label', t('chartAria'));
+  const within = M.filter(e => e.yrs <= state.h).length;
+  $('chart-note').textContent = t('chartNote', within, M.length ? Math.round(within / M.length * 100) : 0, S.year + state.h);
+}
+function renderDept() {
+  const d = {};
+  M.forEach(e => { (d[e.dept] = d[e.dept] || []).push(e); });
+  const list = Object.keys(d).map(k => ({ k: k, avg: sum(d[k].map(x => x.risk)) / d[k].length, out: d[k].filter(x => x.yrs <= state.h).length, n: d[k].length })).sort((a, b) => b.avg - a.avg).slice(0, 5);
+  $('dept').innerHTML = list.map(x => {
+    const band = x.avg >= S.hi ? 'High' : x.avg >= S.med ? 'Medium' : 'Low';
+    return '<div class="dept-row"><div>' + esc(x.k) + '<small>' + esc(t('deptSub', x.n, x.out, state.h)) + '</small></div><div class="track"><div class="fill ' + band + '" style="width:' + Math.min(100, Math.round(x.avg)) + '%"></div></div><div class="num">' + Math.round(x.avg) + '</div></div>';
+  }).join('');
+}
+function visible() {
+  let a = M.slice().sort((x, y) => y.risk - x.risk || x.yrs - y.yrs || x.n - y.n);
+  if (state.band !== 'All') a = a.filter(e => e.band === state.band);
+  return a;
+}
+function renderRows() {
+  const a = visible(), shown = state.all ? a : a.slice(0, 5);
+  if (state.sel === null || !a.some(e => e.n === state.sel)) state.sel = a.length ? a[0].n : null;
+  $('rows-head').innerHTML = '<tr><th>' + ['hRole', 'hAge', 'hRet', 'hImp', 'hUrg', 'hMkt', 'hStart'].map(k => esc(t(k))).join('</th><th>') + '</th></tr>';
+  $('rows').innerHTML = shown.map(e => {
+    const sid = String((state.rows[e.n] || {}).id || ''), st = baStat(e);
+    return '<tr data-n="' + e.n + '" aria-selected="' + (e.n === state.sel) + '"><td><button type="button" class="rolebtn" data-n="' + e.n + '">' + esc(e.role) + '</button>' + (sid ? '<div class="sub">' + esc(sid) + '</div>' : '') + '</td>' +
+      '<td class="num" data-l="' + esca(t('hAge')) + '">' + e.ageNow + '</td><td class="num" data-l="' + esca(t('hRet')) + '">' + esc(retLabel(e)) + '</td><td data-l="' + esca(t('hImp')) + '">' + esc(t(e.crit)) + '</td>' +
+      '<td data-l="' + esca(t('hUrg')) + '"><span class="pill ' + e.band + '">' + esc(t(e.band)) + '</span></td><td data-l="' + esca(t('hMkt')) + '"><span class="pill ' + st + '">' + esc(t(st)) + '</span></td>' +
+      '<td data-l="' + esca(t('hStart')) + '">' + esc(timingText(routes(e)[0])) + '</td></tr>';
+  }).join('');
+  $('more').textContent = a.length > 5 ? (state.all ? t('showTop') : t('showAll', a.length)) : '';
+  $('more').hidden = a.length <= 5;
+}
+const rk = b => b.sc !== null && b.sc !== undefined ? b.sc : 0;
+function renderMarket() {
+  const g = {}, miss = [];
+  M.forEach(e => { if (e.ba) { const key = e.ba.de; (g[key] = g[key] || { b: e.ba, n: 0, r10: 0 }); if (g[key].b.approx && !e.ba.approx) g[key].b = e.ba; g[key].n++; if (e.yrs <= 10) g[key].r10++; } else if (miss.indexOf(e.role) < 0) miss.push(e.role); });
+  const list = Object.keys(g).map(k => g[k]).sort((a, b) => rk(b.b) - rk(a.b) || b.r10 - a.r10);
+  if (!list.length && !miss.length) $('mkt').innerHTML = '<p class="note">' + esc(t('mktNone')) + '</p>';
+  else $('mkt').innerHTML = '<table class="s3"><thead><tr><th>' + ['mHRole', 'mHYou', 'mH10', 'mHState', 'mHMean'].map(k => esc(t(k))).join('</th><th>') + '</th></tr></thead><tbody>' +
+    list.map(x => { const st = baStatus(x.b); return '<tr><td><b>' + esc(baName(x.b)) + '</b>' + ((LANG === 'de' ? x.b.lvl : x.b.lvlEn) ? '<div class="sub">' + esc(LANG === 'de' ? x.b.lvl : x.b.lvlEn) + '</div>' : '') + '</td><td class="num" data-l="' + esca(t('mHYou')) + '">' + x.n + '</td><td class="num" data-l="' + esca(t('mH10')) + '">' + x.r10 + '</td><td data-l="' + esca(t('mHState')) + '"><span class="pill ' + st + '">' + esc(t(st)) + '</span><div class="sub">' + esc(scoreTxt(x.b)) + '</div></td><td data-l="' + esca(t('mHMean')) + '">' + esc(t('mean_' + st)) + '</td></tr>'; }).join('') + miss.map(r => { const c = M.filter(e => !e.ba && e.role === r); return '<tr><td><b>' + esc(r) + '</b></td><td class="num" data-l="' + esca(t('mHYou')) + '">' + c.length + '</td><td class="num" data-l="' + esca(t('mH10')) + '">' + c.filter(e => e.yrs <= 10).length + '</td><td data-l="' + esca(t('mHState')) + '"><span class="pill Nodata">' + esc(t('Nodata')) + '</span><div class="sub">' + esc(t('noRating')) + '</div></td><td data-l="' + esca(t('mHMean')) + '">' + esc(t('mean_Nodata')) + '</td></tr>'; }).join('') + '</tbody></table>';
+  $('mkt-miss').textContent = '';
+}
+function renderPanel() {
+  const e = M.find(x => x.n === state.sel);
+  if (!e) { $('panel').innerHTML = '<p class="empty">' + esc(t('empty')) + '</p>'; return; }
+  const rs = routes(e), st = baStat(e), tight = st === 'Strong' || st === 'Shortage';
+  const P = [
+    [t('st1'), e.crit === 'High' ? t('st1a') : t('st1b')],
+    [t('st2'), e.crit === 'High' ? t('st2a', S.transfer) : t('st2b', S.ramp)],
+    [t('st3'), tight ? t('st3a') : (e.ba ? t('st3b') : t('st3c'))],
+    [t('st4'), t('st4a')]
+  ];
+  const mk = e.ba ? t('mktLine', '<span class="pill ' + st + '">' + esc(t(st)) + '</span> ' + esc(baName(e.ba)), esc(scoreTxt(e.ba))) + '<div class="sub" style="margin-top:4px">' + esc(t('mean_' + st)) + '</div>' : t('mktLineNo');
+  $('panel').innerHTML =
+    '<h2 style="margin:0 28px 0 0">' + esc(e.role) + '</h2><div class="facts"><span>' + esc(e.dept) + '</span><span class="num">' + esc(t('pAge', e.ageNow)) + '</span><span class="num">' + esc(t('pRet', retLabel(e))) + '</span><span>' + esc(t('pImp', t(e.crit))) + '</span><span class="pill ' + e.band + '">' + esc(t('pUrg', t(e.band))) + '</span></div>' +
+    '<div class="mkt">' + mk + '</div>' +
+    '<table class="routes"><thead><tr><th>' + esc(t('rWay')) + '</th><th>' + esc(t('rTime')) + '</th><th>' + esc(t('rWhen')) + '</th></tr></thead><tbody>' +
+    rs.map(x => '<tr><td>' + esc(x.name) + '</td><td class="num">' + esc(t('rMonths', x.need)) + '</td><td>' + timing(x) + '</td></tr>').join('') + '</tbody></table>' +
+    '<p class="note" style="margin-top:10px">' + (e.crit === 'High' ? esc(t('rNoteHand', S.transfer)) : '') + esc(e.yrs === 1 ? t('rNoteY1') : t('rNoteYN', e.yrs)) + esc(t('rNoteM', e.left)) + esc(e.bm ? t('rNoteBm') : t('rNoteNoBm')) + '</p>' +
+    '<details class="more"><summary>' + esc(t('stepsSum')) + '</summary><div class="pillars" style="margin-top:10px">' + P.map(p => '<div class="pillar"><b>' + esc(p[0]) + '</b><p>' + esc(p[1]) + '</p></div>').join('') + '</div></details>';
+}
+function renderScenario() {
+  const c = S.sc, n = M.length, g = c.growth / 100, p = c.prod / 100;
+  const addDemand = r1(n * g), netGrowth = r1(n * ((1 + g) / (1 + p) - 1));
+  const sceneRet = M.filter(e => Math.max(0, c.sage - e.ageNow) <= 10).length;
+  const buffer = c.loss;
+  const app = r1(c.app * (1 / S.ramp)), intl = r1(c.intl * (Math.max(0, 12 - S.intl) / 12)), dom = r1(c.dom * (Math.max(0, 12 - S.dom) / 12));
+  const gap = r1(netGrowth + buffer + sceneRet - app - intl - dom);
+  const rows = [[t('sc1'), f1(addDemand)], [t('sc2'), f1(netGrowth)], [t('sc3', c.sage), f1(sceneRet)], [t('sc4'), f1(buffer)], [t('sc5'), f1(app)], [t('sc6'), f1(intl)], [t('sc7'), f1(dom)]];
+  $('sc-out').innerHTML = rows.map(r => '<div><span>' + esc(r[0]) + '</span><span class="num">' + r[1] + '</span></div>').join('') + '<div class="big"><span>' + esc(t('sc8')) + '</span><span class="num">' + f1(gap) + '</span></div>';
+}
+function doRender() { renderMetrics(); renderChart(); renderDept(); renderRows(); renderMarket(); renderPanel(); renderScenario(); }
+
+/* ---------- people table ---------- */
+function tableBy(e) { if (e.by != null && !isNaN(+e.by)) return e.by; return (e.age != null && !isNaN(+e.age)) ? S.year - e.age : ''; }
+function buildTable(focusLast) {
+  const mons = TXT[LANG].mons;
+  $('people').innerHTML = state.rows.map((e, i) => '<tr data-r="' + i + '"><td class="c-n num sub">' + (i + 1) + '</td>' +
+    '<td class="c-role"><input data-f="role" list="dl-role" placeholder="' + esca(t('rolePh')) + '" value="' + esca(e.role) + '" aria-label="' + esca(t('aRole', i + 1)) + '"></td>' +
+    '<td class="c-dept"><input data-f="dept" list="dl-dept" placeholder="' + esca(t('deptPh')) + '" value="' + esca(e.dept) + '" aria-label="' + esca(t('aDept', i + 1)) + '"></td>' +
+    '<td><select data-f="bm" aria-label="' + esca(t('aMonth', i + 1)) + '"><option value="">' + esc(t('month')) + '</option>' + mons.map((m, k) => '<option value="' + (k + 1) + '"' + (+e.bm === k + 1 ? ' selected' : '') + '>' + m + '</option>').join('') + '</select></td>' +
+    '<td><input data-f="by" type="number" min="1940" max="2010" step="1" placeholder="' + esca(t('yearPh')) + '" value="' + esca(tableBy(e)) + '" aria-label="' + esca(t('aYear', i + 1)) + '"></td>' +
+    '<td><select data-f="crit" aria-label="' + esca(t('aImp', i + 1)) + '">' + ['High', 'Medium', 'Low'].map(c => '<option value="' + c + '"' + (e.crit === c ? ' selected' : '') + '>' + esc(t(c)) + '</option>').join('') + '</select></td>' +
+    '<td class="c-del"><button type="button" class="x" data-del="' + i + '" aria-label="' + esca(t('aDel', i + 1)) + '">&times;</button></td></tr>').join('');
+  updateLists();
+  if (focusLast) { const r = $('people').querySelector('tr:last-child input'); if (r) r.focus(); }
+}
+function updateLists() {
+  const i = LANG === 'de' ? 0 : 1, uniq = k => Array.from(new Set(state.rows.map(e => String(e[k] || '').trim()).filter(Boolean)));
+  const builtin = [];
+  ROLES.forEach(g => g[2].forEach(r => builtin.push([r[i], g[i]])));
+  const known = new Set(); ROLES.forEach(g => g[2].forEach(r => { known.add(r[0]); known.add(r[1]); })); BA_LIST.forEach(x => known.add(x));
+  const own = uniq('role').filter(r => !known.has(r)).map(r => [r, t('ownRoles')]);
+  $('dl-role').innerHTML = own.concat(builtin, BA_LIST.map(x => [x, t('baGroup')])).map(x => '<option value="' + esca(x[0]) + '" label="' + esca(x[1]) + '">').join('');
+  const dk = new Set(); DEPTS.forEach(d => { dk.add(d[0]); dk.add(d[1]); });
+  $('dl-dept').innerHTML = uniq('dept').filter(d => !dk.has(d)).map(x => [x]).concat(DEPTS.map(d => [d[i]])).map(x => '<option value="' + esca(x[0]) + '">').join('');
+}
+function updateStatus() {
+  const total = state.rows.length, ok = validRows().length, bad = total - ok, warns = [];
+  if (bad > 0) warns.push(t(bad === 1 ? 'wInc1' : 'wIncN', bad));
+  (state.note || []).forEach(w => { warns.push(t.apply(null, [w[0]].concat(w[0] === 'fMissing' ? [w[1].map(k => t(k)).join(', ')] : [w[1]]))); });
+  const s = $('status');
+  s.textContent = ok ? t(calculated ? 'stCounted' : 'stAdded', ok, nm(ok, 'person', 'people')) + (state.label ? ' ' + t.apply(null, state.label) : '') : t('stNone');
+  s.className = 'status';
+  $('warns').innerHTML = warns.map(w => '<li>' + esc(w) + '</li>').join('');
+}
+function renderAll() { compute(); updateStatus(); if (calculated) doRender(); }
+function tableChanged() { compute(); updateStatus(); if (calculated) { $('results').classList.add('stale'); $('stale').hidden = false; } }
+function showResults(on) { $('results').hidden = !on; $('idle').hidden = on; }
+function calculate(scroll) {
+  compute(); updateStatus();
+  if (!validRows().length) { showResults(false); calculated = false; $('stale').hidden = true; return; }
+  calculated = true; showResults(true); $('results').classList.remove('stale'); $('stale').hidden = true;
+  updateStatus(); doRender();
+  if (scroll) $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ---------- language ---------- */
+function applyLang() {
+  document.documentElement.lang = LANG;
+  [].forEach.call($('lang').children, b => b.setAttribute('aria-pressed', b.dataset.lang === LANG));
+  [].forEach.call(document.querySelectorAll('[data-i18n]'), el => { el.textContent = t(el.dataset.i18n); });
+  [].forEach.call(document.querySelectorAll('[data-i18n-html]'), el => { el.innerHTML = t(el.dataset.i18nHtml); });
+  [].forEach.call(document.querySelectorAll('[data-i18n-aria]'), el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+  [].forEach.call($('bands').children, b => { b.textContent = t(b.dataset.b); });
+  [].forEach.call($('horizon').children, b => { b.textContent = t('h' + b.dataset.h + 'y'); });
+  $('moredet').textContent = $('entrytbl').classList.contains('full') ? t('lessDet') : t('moreDet');
+  $('price').textContent = t('price');
+  document.title = 'Wings49 HR Skill Runway';
+  buildTable(false); wsum(); compute(); updateStatus();
+  if ($('repmsg') && !$('repmsg').hidden) $('repmsg').textContent = t('repMsg');
+  if (calculated) doRender();
+}
+function setLang(l) { LANG = l; try { localStorage.setItem('sr_lang', l); } catch (e) {} applyLang(); }
+$('lang').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) setLang(b.dataset.lang); });
+
+/* ---------- settings and events ---------- */
+function fillSettings() {
+  document.querySelectorAll('[data-k]').forEach(i => { i.value = S[i.dataset.k]; });
+  document.querySelectorAll('[data-w]').forEach(i => { i.value = S.w[+i.dataset.w]; });
+  document.querySelectorAll('[data-sc]').forEach(i => { i.value = S.sc[i.dataset.sc]; });
+  wsum();
+}
+function wsum() { const s = Math.round(sum(S.w) * 100) / 100; $('wsum').textContent = t('wsum', f2(s)) + (s === 1 ? '' : t('wsumBad')); }
+document.addEventListener('input', ev => {
+  const i = ev.target, v = parseFloat(i.value);
+  if (isNaN(v)) return;
+  if (i.dataset.k) S[i.dataset.k] = v;
+  else if (i.dataset.w) { S.w[+i.dataset.w] = v; wsum(); }
+  else if (i.dataset.sc) S.sc[i.dataset.sc] = v;
+  else return;
+  renderAll();
+});
+$('reset').onclick = () => { S = JSON.parse(JSON.stringify(DEF)); fillSettings(); renderAll(); };
+$('horizon').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; state.h = +b.dataset.h; [].forEach.call($('horizon').children, x => x.setAttribute('aria-pressed', x === b)); renderChart(); renderDept(); });
+$('bands').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; state.band = b.dataset.b; state.all = false; [].forEach.call($('bands').children, x => x.setAttribute('aria-pressed', x === b)); renderRows(); renderPanel(); });
+$('rows').addEventListener('click', ev => { const tr = ev.target.closest('tr'); if (!tr) return; state.sel = +tr.dataset.n; renderRows(); renderPanel(); openModal('m-role'); });
+$('more').addEventListener('click', () => { state.all = !state.all; renderRows(); });
+$('buyrep').addEventListener('click', () => { const m = $('repmsg'); m.textContent = t('repMsg'); m.hidden = false; });
+$('chart').addEventListener('click', ev => {
+  const b = ev.target.closest('rect[data-yr]'); if (!b) return;
+  const yr = +b.dataset.yr, p = M.filter(e => e.yrs === yr).sort((a, c) => c.risk - a.risk)[0];
+  if (!p) return;
+  state.band = 'All'; [].forEach.call($('bands').children, x => x.setAttribute('aria-pressed', x.dataset.b === 'All'));
+  state.sel = p.n; renderRows(); renderPanel(); closeModals(); openModal('m-role');
+});
+function useRows(rows, label, warns, auto) {
+  state.rows = rows; state.sel = null; state.all = false; state.band = 'All';
+  state.label = label || null; state.note = warns || [];
+  [].forEach.call($('bands').children, x => x.setAttribute('aria-pressed', x.dataset.b === 'All'));
+  buildTable(false); calculated = false; showResults(false); $('results').classList.remove('stale'); $('stale').hidden = true;
+  compute(); updateStatus();
+  if (auto) calculate(false);
+}
+async function handleFile(file) {
+  if (!file) return;
+  try {
+    const r = await readFile(file), m = mapRecords(r.recs);
+    if (!m.rows.length) { state.note = m.warns; state.label = null; updateStatus(); $('status').textContent = t('fCouldNot', file.name); $('status').className = 'status bad'; return; }
+    useRows(m.rows, ['lblLoaded', r.label], m.warns, true);
+  } catch (e) { $('status').textContent = e.message || t('fFail'); $('status').className = 'status bad'; }
+}
+$('calcbtn').onclick = () => { if (!validRows().length) { updateStatus(); $('status').scrollIntoView({ block: 'center' }); return; } calculate(true); };
+$('uploadtop').onclick = () => $('file').click();
+$('file').addEventListener('change', ev => { handleFile(ev.target.files[0]); ev.target.value = ''; });
+const SMALL_IDS = ['BEE-001', 'BEE-004', 'BEE-006', 'BEE-009', 'BEE-013', 'BEE-014', 'BEE-016', 'BEE-021', 'BEE-024', 'BEE-030', 'BEE-041', 'BEE-046'];
+const SMALL = SAMPLE.filter(x => SMALL_IDS.indexOf(x.id) > -1).map(x => ({ id: '', by: x.by, bm: null, age: null, dept: x.dept, role: x.role, crit: x.crit }));
+$('sample').onclick = () => useRows(SMALL.map(x => Object.assign({}, x)), ['lblEx'], [], false);
+$('sample50').onclick = () => useRows(SAMPLE.map(x => ({ id: x.id, by: x.by, bm: null, age: null, dept: x.dept, role: x.role, crit: x.crit })), ['lblEx'], [], true);
+$('moredet').onclick = () => { const tb = $('entrytbl'), f = tb.classList.toggle('full'); $('moredet').setAttribute('aria-pressed', f); $('moredet').textContent = f ? t('lessDet') : t('moreDet'); };
+$('clearall').onclick = () => useRows([], null, []);
+$('addperson').onclick = () => { state.rows.push({ id: '', by: null, bm: null, age: null, dept: '', role: '', crit: 'Medium' }); buildTable(true); tableChanged(); };
+$('people').addEventListener('input', ev => {
+  const el = ev.target, tr = el.closest('tr'); if (!tr || !el.dataset.f) return;
+  const e = state.rows[+tr.dataset.r], f = el.dataset.f;
+  if (f === 'by') { e.by = el.value === '' ? null : +el.value; e.age = null; } else e[f] = el.value;
+  updateLists(); tableChanged();
+});
+$('people').addEventListener('change', ev => { const f = ev.target.dataset.f; if (f === 'crit' || f === 'bm') { state.rows[+ev.target.closest('tr').dataset.r][f] = ev.target.value; tableChanged(); } });
+$('people').addEventListener('click', ev => { const b = ev.target.closest('[data-del]'); if (!b) return; state.rows.splice(+b.dataset.del, 1); state.sel = null; buildTable(false); tableChanged(); });
+const drop = $('drop');
+['dragenter', 'dragover'].forEach(n => drop.addEventListener(n, ev => { ev.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(n => drop.addEventListener(n, ev => { ev.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', ev => handleFile(ev.dataTransfer.files[0]));
+function openModal(id) { closeModals(); $(id).hidden = false; const c = $(id).querySelector('[data-close]'); if (c) c.focus(); }
+function closeModals() { [].forEach.call(document.querySelectorAll('.modal'), m => { m.hidden = true; }); }
+document.addEventListener('click', ev => {
+  const o = ev.target.closest('[data-open]'); if (o) { openModal(o.dataset.open); return; }
+  if (ev.target.closest('[data-close]') || ev.target.classList.contains('modal')) closeModals();
+});
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeModals(); });
+fillSettings();
+applyLang();
+$('sample').click();
+
+</script>
+
+</body></html>

@@ -1,0 +1,472 @@
+[
+  {
+    "order": 1,
+    "key": "tiefsup",
+    "pattern": "bauleiter.*tiefbau|aufsicht.*tiefbau|kolonnenführer|foreman",
+    "code": "3229",
+    "level": "Spezialist",
+    "name": "Aufsicht: Tiefbau",
+    "en": "Supervision, civil engineering",
+    "closest": false
+  },
+  {
+    "order": 2,
+    "key": "tiefbau",
+    "pattern": "tiefbau|civil engineering",
+    "code": "3220",
+    "level": "Fachkraft",
+    "name": "Berufe im Tiefbau (ohne Spezialisierung)",
+    "en": "Civil engineering",
+    "closest": false
+  },
+  {
+    "order": 3,
+    "key": "rohr",
+    "pattern": "rohrleitungsbauer|pipeline builder",
+    "code": "3432",
+    "level": "Fachkraft",
+    "name": "Berufe im Rohrleitungsbau",
+    "en": "Pipeline construction",
+    "closest": false
+  },
+  {
+    "order": 4,
+    "key": "bauplan",
+    "pattern": "bauleiter|site manager",
+    "code": "3119",
+    "level": "Experte",
+    "name": "Aufsicht und Führung: Bauplanung, -überwachung, Architektur",
+    "en": "Supervision, construction planning and monitoring",
+    "closest": false
+  },
+  {
+    "order": 5,
+    "key": "elprojekt",
+    "pattern": "projektleiter.*elektro|electrical project",
+    "code": "2630",
+    "level": "Spezialist",
+    "name": "Berufe in der Elektrotechnik (ohne Spezialisierung)",
+    "en": "Electrical engineering",
+    "closest": false
+  },
+  {
+    "order": 6,
+    "key": "bauel",
+    "pattern": "elektroniker|elektriker|elektromeister|electrician|electrical master|electrical apprentice|electronics technician|lead fitter electrical|obermonteur.*elektro|monteur.*pv|pv installer|servicetechniker.*pv|pv service",
+    "code": "2621",
+    "level": "Fachkraft",
+    "name": "Berufe in der Bauelektrik",
+    "en": "Building electrics",
+    "closest": false
+  },
+  {
+    "order": 7,
+    "key": "shk",
+    "pattern": "shk|anlagenmechaniker|hvac|klimatechn|klimaanlage|sanitär|heizung|heating|wärmepumpe|heat pump|plumb|kälteanlagen|refrigeration",
+    "code": "3421",
+    "level": "Fachkraft",
+    "name": "Berufe Sanitär-, Heizungs-, Klimatechnik",
+    "en": "Plumbing, heating, air conditioning",
+    "closest": false
+  },
+  {
+    "order": 8,
+    "key": "lkw",
+    "pattern": "berufskraftfahrer|truck driver|lkw",
+    "code": "5212",
+    "level": "Fachkraft",
+    "name": "Berufskraftfahrer (Güterverkehr/LKW)",
+    "en": "Professional drivers (freight)",
+    "closest": false
+  },
+  {
+    "order": 9,
+    "key": "kfz",
+    "pattern": "kfz|vehicle mechatronics",
+    "code": "2521",
+    "level": "Fachkraft",
+    "name": "Berufe in der Kraftfahrzeugtechnik",
+    "en": "Motor vehicle technology",
+    "closest": false
+  },
+  {
+    "order": 10,
+    "key": "metall",
+    "pattern": "metallbauer|metal worker",
+    "code": "2441",
+    "level": "Fachkraft",
+    "name": "Berufe im Metallbau",
+    "en": "Metal construction",
+    "closest": false
+  },
+  {
+    "order": 11,
+    "key": "schweiss",
+    "pattern": "schweißer|welder",
+    "code": "2442",
+    "level": "Fachkraft",
+    "name": "Berufe in der Schweiß-, Verbindungstechnik",
+    "en": "Welding and joining technology",
+    "closest": false
+  },
+  {
+    "order": 12,
+    "key": "cnc",
+    "pattern": "cnc|zerspan",
+    "code": "2423",
+    "level": "Fachkraft",
+    "name": "Berufe in der spanenden Metallbearbeitung",
+    "en": "Metal cutting and machining",
+    "closest": false
+  },
+  {
+    "order": 13,
+    "key": "mechatr",
+    "pattern": "mechatroniker|mechatronics",
+    "code": "2611",
+    "level": "Fachkraft",
+    "name": "Berufe in der Mechatronik",
+    "en": "Mechatronics",
+    "closest": false
+  },
+  {
+    "order": 14,
+    "key": "indmech",
+    "pattern": "industriemechaniker|industrial mechanic",
+    "code": "2510",
+    "level": "Fachkraft",
+    "name": "Berufe Maschinenbau-, Betriebstechn.(ohne Spezialisierung)",
+    "en": "Mechanical engineering and plant technology",
+    "closest": true
+  },
+  {
+    "order": 15,
+    "key": "steuer",
+    "pattern": "steuer|\\btax\\b",
+    "code": "7230",
+    "level": "Spezialist",
+    "name": "Berufe in der Steuerberatung",
+    "en": "Tax advice",
+    "closest": false
+  },
+  {
+    "order": 16,
+    "key": "buch",
+    "pattern": "buchhalt|accountant|bookkeep|debitoren|kreditoren|accounts payable",
+    "code": "7221",
+    "level": "Experte",
+    "name": "Berufe in der Buchhaltung",
+    "en": "Accounting",
+    "closest": false
+  },
+  {
+    "order": 17,
+    "key": "soft",
+    "pattern": "software",
+    "code": "4341",
+    "level": "Experte",
+    "name": "Berufe in der Softwareentwicklung",
+    "en": "Software development",
+    "closest": false
+  },
+  {
+    "order": 18,
+    "key": "it",
+    "pattern": "systemadministr|system administrator|netzwerktechn|network technician|datenanalyst|data analyst|erp",
+    "code": "4310",
+    "level": "Spezialist",
+    "name": "Berufe in der Informatik (ohne Spezialisierung)",
+    "en": "Computer science and IT",
+    "closest": false
+  },
+  {
+    "order": 19,
+    "key": "controll",
+    "pattern": "controller",
+    "code": "7222",
+    "level": "Spezialist",
+    "name": "Berufe in Kostenrechnung und Kalkulation",
+    "en": "Cost accounting and calculation",
+    "closest": true
+  },
+  {
+    "order": 20,
+    "key": "pfhelf",
+    "pattern": "pflegehelfer|pflegeassist|care assistant",
+    "code": "813x+821",
+    "level": "Fachkraft",
+    "name": "Pflegeberufe",
+    "en": "Nursing and care",
+    "closest": true
+  },
+  {
+    "order": 21,
+    "key": "pflege",
+    "pattern": "pflegefach|nurse",
+    "code": "813x+821",
+    "level": "Fachkraft",
+    "name": "Pflegeberufe",
+    "en": "Nursing and care",
+    "closest": false
+  },
+  {
+    "order": 22,
+    "key": "mfa",
+    "pattern": "medizinische.*fachangestellte|medical assistant",
+    "code": "8110",
+    "level": "Fachkraft",
+    "name": "Medizinische Fachangestellte (ohne Spezialisierung)",
+    "en": "Medical assistants",
+    "closest": false
+  },
+  {
+    "order": 23,
+    "key": "physio",
+    "pattern": "physio",
+    "code": "8171",
+    "level": "Spezialist",
+    "name": "Berufe in der Physiotherapie",
+    "en": "Physiotherapy",
+    "closest": false
+  },
+  {
+    "order": 24,
+    "key": "koch",
+    "pattern": "(^|[^a-zäöü])(koch|köchin|cook)([^a-zäöü]|$)",
+    "code": "2930",
+    "level": "Fachkraft",
+    "name": "Köche/Köchinnen (ohne Spezialisierung)",
+    "en": "Cooks",
+    "closest": false
+  },
+  {
+    "order": 25,
+    "key": "gastro",
+    "pattern": "restaurantfach|restaurant specialist|kellner|waiter",
+    "code": "6330",
+    "level": "Fachkraft",
+    "name": "Berufe im Gastronomieservice (ohne Spezialisierung)",
+    "en": "Restaurant service",
+    "closest": false
+  },
+  {
+    "order": 26,
+    "key": "einkauf",
+    "pattern": "einkauf|einkäufer|purchasing|buyer",
+    "code": "6111",
+    "level": "Fachkraft",
+    "name": "Berufe im Einkauf",
+    "en": "Purchasing",
+    "closest": false
+  },
+  {
+    "order": 27,
+    "key": "hr",
+    "pattern": "personalreferent|hr officer",
+    "code": "7151",
+    "level": "Fachkraft",
+    "name": "Berufe Personalentwickl., -sachbearbeit.",
+    "en": "Human resources",
+    "closest": false
+  },
+  {
+    "order": 28,
+    "key": "gf",
+    "pattern": "geschäftsführ|managing director|betriebsleiter|operations manager",
+    "code": "7139",
+    "level": "Experte",
+    "name": "Aufsicht und Führung: Unternehmensorg, strateg",
+    "en": "Management",
+    "closest": false
+  },
+  {
+    "order": 29,
+    "key": "buero",
+    "pattern": "assistenz|executive assistant|büroleiter|office administrator",
+    "code": "7140",
+    "level": "Fachkraft",
+    "name": "Büro- und Sekretariatskräfte (ohne Spezialisierung)",
+    "en": "Office and secretarial work",
+    "closest": false
+  },
+  {
+    "order": 30,
+    "key": "dispo",
+    "pattern": "disponent|dispatcher|fuhrpark|fleet coordinator",
+    "code": "5162",
+    "level": "Fachkraft",
+    "name": "Speditions- und Logistikkaufleute",
+    "en": "Freight forwarding and logistics",
+    "closest": false
+  },
+  {
+    "order": 31,
+    "key": "maler",
+    "pattern": "maler|painter",
+    "code": "3321",
+    "level": "Fachkraft",
+    "name": "Berufe für Maler- und Lackiererarbeiten",
+    "en": "Painting and varnishing",
+    "closest": false
+  },
+  {
+    "order": 32,
+    "key": "stuck",
+    "pattern": "stuckateur|plasterer",
+    "code": "3322",
+    "level": "Fachkraft",
+    "name": "Berufe für Stuckateurarbeiten",
+    "en": "Plastering",
+    "closest": false
+  },
+  {
+    "order": 33,
+    "key": "zimmer",
+    "pattern": "zimmerer|carpenter",
+    "code": "3332",
+    "level": "Fachkraft",
+    "name": "Berufe in der Zimmerei",
+    "en": "Carpentry",
+    "closest": false
+  },
+  {
+    "order": 34,
+    "key": "dach",
+    "pattern": "dachdecker|roofer",
+    "code": "3335",
+    "level": "Fachkraft",
+    "name": "Berufe im Rollladen- und Jalousiebau",
+    "en": "Roofing",
+    "closest": true
+  },
+  {
+    "order": 35,
+    "key": "maurer",
+    "pattern": "maurer|bricklayer",
+    "code": "3210",
+    "level": "Fachkraft",
+    "name": "Berufe im Hochbau (ohne Spezialisierung)",
+    "en": "Building construction",
+    "closest": true
+  },
+  {
+    "order": 36,
+    "key": "geruest",
+    "pattern": "gerüstbauer|scaffolder",
+    "code": "3216",
+    "level": "Fachkraft",
+    "name": "Berufe im Gerüstbau",
+    "en": "Scaffolding",
+    "closest": false
+  },
+  {
+    "order": 37,
+    "key": "strasse",
+    "pattern": "straßenbauer|road builder",
+    "code": "3222",
+    "level": "Fachkraft",
+    "name": "Berufe im Straßen- und Asphaltbau",
+    "en": "Road and asphalt construction",
+    "closest": false
+  },
+  {
+    "order": 38,
+    "key": "bagger",
+    "pattern": "bagger|kranführer|excavator|crane operator|baumaschinen",
+    "code": "5252",
+    "level": "Fachkraft",
+    "name": "Führer Erdbewegungs-, verwandte Maschinen",
+    "en": "Construction machine operation",
+    "closest": false
+  },
+  {
+    "order": 39,
+    "key": "pvproj",
+    "pattern": "projektleiter.*pv|projektleiter.*speicher|renewable energy project",
+    "code": "2639",
+    "level": "Spezialist",
+    "name": "Aufsicht: Elektrotechnik",
+    "en": "Supervision: electrical engineering",
+    "closest": true
+  },
+  {
+    "order": 40,
+    "key": "filiale",
+    "pattern": "filialleit|store manager|branch manager",
+    "code": "6219",
+    "level": "Experte",
+    "name": "Aufsicht und Führung - Verkauf",
+    "en": "Supervision and management: sales",
+    "closest": true
+  },
+  {
+    "order": 41,
+    "key": "lager",
+    "pattern": "lager|warehouse",
+    "code": "5131",
+    "level": "Fachkraft",
+    "name": "Berufe in der Lagerwirtschaft",
+    "en": "Warehousing",
+    "closest": false
+  },
+  {
+    "order": 42,
+    "key": "bohr",
+    "pattern": "bohrgeräteführer|bohrhelfer|maschinist.*bohr|drilling rig|spülungstechniker|drilling fluid|hdd",
+    "code": "3220",
+    "level": "Fachkraft",
+    "name": "Berufe im Tiefbau (ohne Spezialisierung)",
+    "en": "Civil engineering",
+    "closest": true
+  },
+  {
+    "order": 43,
+    "key": "glasfaser",
+    "pattern": "spleiß|glasfaser|fibre|fiber",
+    "code": "2631",
+    "level": "Fachkraft",
+    "name": "Berufe Informations, Telekommunikationst.",
+    "en": "Information and telecommunications technology",
+    "closest": true
+  },
+  {
+    "order": 44,
+    "key": "regen",
+    "pattern": "planer.*erneuerbar|renewable energy planner|erneuerbare",
+    "code": "2624",
+    "level": "Fachkraft",
+    "name": "Berufe in der regenerativen Energietechnik",
+    "en": "Renewable energy technology",
+    "closest": true
+  },
+  {
+    "order": 45,
+    "key": "anlage",
+    "pattern": "anlagenführer|maschinenführer|anlagenbetrieb|plant operator|machine operator|verwertung",
+    "code": "2512",
+    "level": "Fachkraft",
+    "name": "Maschinen- und Anlagenführer/innen",
+    "en": "Machine and plant operation",
+    "closest": true
+  },
+  {
+    "order": 46,
+    "key": "umwelt",
+    "pattern": "entsorgung|umwelt|environmental|waste",
+    "code": "3430",
+    "level": "Fachkraft",
+    "name": "Berufe in der Ver- und Entsorgung (ohne Spezialisierung)",
+    "en": "Supply and disposal",
+    "closest": true
+  },
+  {
+    "order": 47,
+    "key": "verkauf",
+    "pattern": "verkäufer|sales assistant|retail",
+    "code": "6210",
+    "level": "Fachkraft",
+    "name": "Berufe im Verkauf (ohne Produktspezial.)",
+    "en": "Retail sales",
+    "closest": true
+  }
+]
