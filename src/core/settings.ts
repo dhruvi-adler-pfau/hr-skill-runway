@@ -30,10 +30,21 @@ export const SETTING_LIMITS = {
   transfer: [0, 60],
   ramp: [0, 10],
   w: [0, 1],
+  /** Business growth (%): a company can also shrink. */
   sc: [-100, 1000],
+  /** Numbers of people in the scenario (leavers, apprentices, hires): never negative. */
+  count: [0, 1000],
   /** Productivity change: below −90 % the scenario would divide by (almost) zero. */
   prod: [-90, 1000],
 } as const;
+
+/** Bounds for one scenario field. */
+export function scenarioLimits(k: keyof Settings['sc']): readonly [number, number] {
+  if (k === 'growth') return SETTING_LIMITS.sc;
+  if (k === 'prod') return SETTING_LIMITS.prod;
+  if (k === 'sage') return SETTING_LIMITS.ret;
+  return SETTING_LIMITS.count;
+}
 
 export function clamp(v: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, v));

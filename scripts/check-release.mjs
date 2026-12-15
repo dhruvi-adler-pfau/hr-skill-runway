@@ -20,8 +20,7 @@ for (const f of htmlFiles) {
   if (/class="draft"/.test(html)) problems.push(`${relative(dist, f)}: still marked as a draft`);
 }
 
-// 2. Canonical, hreflang and sitemap URLs must point at the real host.
-if (!process.env.VITE_SITE_URL) problems.push('VITE_SITE_URL is not set: canonical, hreflang and sitemap URLs fall back to https://www.wings49.com');
+// 2. Canonical, hreflang and sitemap URLs default to https://wings49.com (override with VITE_SITE_URL).
 
 // 3. No external origins in the built pages or scripts (fonts and SheetJS are self-hosted; CSP is 'self').
 for (const f of [...htmlFiles, ...walk(join(dist, 'assets')).filter(f => f.endsWith('.css'))]) {

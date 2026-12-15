@@ -87,14 +87,19 @@ test('editing after calculating shows the out-of-date note; empty rows are flagg
   await expect(page.getByText('Beruf fehlt · Geburtsjahr fehlt')).toBeVisible();
 });
 
-test('legal pages exist in both languages', async ({ page }) => {
-  await page.goto('/de/datenschutz/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Datenschutzerklärung');
-  await page.getByRole('button', { name: 'English' }).click();
-  await expect(page).toHaveURL(/\/en\/privacy\/$/);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Privacy policy');
-  await page.goto('/en/imprint/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Imprint');
+test('legal pages are switched off: not linked, not built, not in the sitemap', async ({ page, request }) => {
+  await page.goto('/de/');
+  await expect(page.locator('footer a[href*="datenschutz"], footer a[href*="impressum"]')).toHaveCount(0);
+  await expect(page.locator('footer')).toContainText('© ');
+  for (const path of ['/de/datenschutz/', '/de/impressum/', '/en/privacy/', '/en/imprint/']) {
+    expect((await request.get(path)).status(), path).toBe(404);
+  }
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  expect(sitemap).toContain('<loc>https://wings49.com/de/</loc>');
+  expect(sitemap).toContain('<loc>https://wings49.com/en/</loc>');
+  expect(sitemap).not.toMatch(/datenschutz|impressum|privacy|imprint/);
+  expect(await (await request.get('/robots.txt')).text()).toContain('Sitemap: https://wings49.com/sitemap.xml');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://wings49.com/de/');
 });
 
 test('no request leaves the site (fonts and scripts are self-hosted)', async ({ page }) => {
@@ -251,7 +256,7 @@ test('chart bar opens the role panel and the page stays scroll-locked', async ({
   await expect(page.getByRole('button', { name: 'Diagramm anzeigen' })).toBeFocused();
 });
 
-test('embedded on a host page: iframe grows and shrinks, dialogs open in view, links keep embed mode', async ({ page }) => {
+test('embedded on a host page: iframe grows and shrinks, dialogs open in view, language switch keeps embed mode', async ({ page }) => {
   await page.route('http://localhost:4173/host-test.html', r => r.fulfill({ contentType: 'text/html', body: '<!doctype html><html><body style="margin:0"><div style="height:300px">Host header</div><div data-skill-runway data-lang="de"></div><div style="height:800px">Host footer</div><script src="http://localhost:4173/embed.js"></script></body></html>' }));
   await page.goto('http://localhost:4173/host-test.html');
   const frameEl = page.locator('iframe');
@@ -279,9 +284,10 @@ test('embedded on a host page: iframe grows and shrinks, dialogs open in view, l
   expect(box!.y).toBeLessThan(vh);
   await page.keyboard.press('Escape');
 
-  const legal = frame.getByRole('link', { name: 'Datenschutz' });
-  await legal.click();
-  await expect(frame.getByRole('heading', { level: 1 })).toHaveText('Datenschutzerklärung');
+  // switching language inside the iframe keeps embed mode
+  await frame.getByRole('button', { name: 'English' }).click();
+  await expect(frame.locator('#sr-team-h')).toHaveText('Your team');
+  await expect(frame.locator('.hero')).toBeHidden();
   expect(await frameEl.evaluate(f => (f as HTMLIFrameElement).contentWindow!.location.search)).toContain('embed=1');
 });
 
@@ -348,7 +354,7 @@ test('production headers: CSP is sent and nothing violates it; no console errors
   await page.addInitScript(() => document.addEventListener('securitypolicyviolation', e =>
     console.error(`CSP violation: ${e.violatedDirective} ${e.blockedURI}`)));
 
-  for (const path of ['/de/', '/en/', '/de/datenschutz/', '/en/privacy/', '/de/impressum/', '/en/imprint/', '/de/?embed=1']) {
+  for (const path of ['/de/', '/en/', '/', '/de/?embed=1', '/en/?embed=1']) {
     const res = (await page.goto(path))!;
     expect(res.status(), path).toBe(200);
     expect(res.headers()['content-security-policy'], `${path} must carry the CSP`).toContain("script-src 'self'");

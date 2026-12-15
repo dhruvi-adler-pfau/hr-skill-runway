@@ -126,7 +126,7 @@ function PrintReport({ M, S }: { M: PersonResult[]; S: Settings }) {
           ))}
         </div>
         <p><Rich text={mean} /></p>
-        {m.topTight > 0 && <p><Rich text={t('mktSum', m.topTight, m.topCount)} /></p>}
+        {m.topTight > 0 && <p><Rich text={t(m.topTight === 1 ? 'mktSum1' : 'mktSum', m.topTight, m.topCount)} /></p>}
       </section>
 
       <section className="pr-sec">
@@ -166,7 +166,7 @@ function PrintReport({ M, S }: { M: PersonResult[]; S: Settings }) {
           </tbody>
         </table>
         )}
-        {allRoles.length > roles.length && <p className="pr-small">{t('repRoleMore', allRoles.length - roles.length)}</p>}
+        {allRoles.length > roles.length && <p className="pr-small">{t(allRoles.length - roles.length === 1 ? 'repRoleMore1' : 'repRoleMore', allRoles.length - roles.length)}</p>}
         <h3>{t('repSecDept')}</h3>
         <table>
           <thead><tr><th>{t('thDept')}</th><th>{t('hCount')}</th><th>{t('mH10')}</th><th>{t('hScore')}</th></tr></thead>
@@ -248,7 +248,7 @@ function PrintReport({ M, S }: { M: PersonResult[]; S: Settings }) {
               <span><i className="pr-lg-bar late" /> {t('legLate')}</span>
               <span><i className="pr-lg-end" /> {t('legRet')}</span>
             </p>
-            {plan.more > 0 && <p className="pr-small">{t('repPlanMore', plan.more)}</p>}
+            {plan.more > 0 && <p className="pr-small">{t(plan.more === 1 ? 'repPlanMore1' : 'repPlanMore', plan.more)}</p>}
           </>
         )}
       </section>

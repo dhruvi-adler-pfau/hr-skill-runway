@@ -5,7 +5,7 @@
 import type { ImportWarning } from '../core/importer';
 import { newUid } from '../core/importer';
 import { cleanExp } from '../core/calc';
-import { clamp, defaultSettings, MAX_PEOPLE, SETTING_LIMITS } from '../core/settings';
+import { clamp, defaultSettings, MAX_PEOPLE, scenarioLimits, SETTING_LIMITS } from '../core/settings';
 import type { Importance, PersonInput, Settings } from '../core/types';
 
 const KEY_ON = 'sr_remember';
@@ -77,7 +77,7 @@ export function load(currentYear: number): { rows: PersonInput[]; settings: Sett
     };
     const w = Array.isArray(s.w) && s.w.length === 5 && s.w.every(x => num(x) !== null) ? (s.w.map(x => clamp(x, 0, 1)) as Settings['w']) : def.w;
     const sc = { ...def.sc };
-    if (s.sc && typeof s.sc === 'object') (Object.keys(sc) as (keyof typeof sc)[]).forEach(k => { const v = num(s.sc![k]); if (v !== null) sc[k] = clamp(v, SETTING_LIMITS.sc[0], SETTING_LIMITS.sc[1]); });
+    if (s.sc && typeof s.sc === 'object') (Object.keys(sc) as (keyof typeof sc)[]).forEach(k => { const v = num(s.sc![k]); if (v !== null) { const [lo, hi] = scenarioLimits(k); sc[k] = clamp(v, lo, hi); } });
     // The planning year always follows the calendar, so an old saved list is shown for today.
     const settings: Settings = { ...def, ret: pick('ret'), hi: pick('hi'), med: pick('med'), dom: pick('dom'), intl: pick('intl'), transfer: pick('transfer'), ramp: pick('ramp'), w, sc, year: currentYear };
     const label = Array.isArray(d.label) && typeof d.label[0] === 'string' && ['lblEx', 'lblLoaded'].includes(d.label[0]) ? [d.label[0], ...d.label.slice(1, 2).map(x => str(x, 200))] as ImportWarning : null;

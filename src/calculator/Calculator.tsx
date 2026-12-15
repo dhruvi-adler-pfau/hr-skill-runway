@@ -117,7 +117,7 @@ export function Calculator() {
       <ReportCard M={M} S={state.settings} ready={calculated} />
 
       <div className="toasts">
-        {u && <Toast id={u.id} message={t(u.message, u.count)} onUndo={() => dispatch({ type: 'undo' })} onClose={closeUndo} />}
+        {u && <Toast id={u.id} message={t(u.message === 'undoPasted' && u.count === 1 ? 'undoPasted1' : u.message, u.count)} onUndo={() => dispatch({ type: 'undo' })} onClose={closeUndo} />}
         {info && !u && <Toast id={info.id} message={info.text} onClose={closeInfo} />}
       </div>
 

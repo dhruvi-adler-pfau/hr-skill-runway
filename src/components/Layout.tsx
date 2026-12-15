@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Rich, useI18n, type Lang } from '../i18n';
 import markUrl from '../assets/adler-mark.webp';
-import { pathFor, type Page } from '../routes';
+import { LEGAL_PAGES, pathFor, type Page } from '../routes';
 import { IconMail } from './Icons';
 
 /** Adler & Pfau emblem. Decorative: the brand name is always written next to it. */
@@ -9,7 +9,7 @@ export function BrandMark({ size = 40, className = '' }: { size?: number; classN
   return <img className={'brand-mark ' + className} src={markUrl} alt="" width={size} height={size} decoding="async" />;
 }
 
-export const CONTACT = { email: 'support@wings49.com', web: 'https://www.wings49.com', webLabel: 'www.wings49.com' };
+export const CONTACT = { email: 'support@wings49.com', web: 'https://wings49.com', webLabel: 'wings49.com' };
 
 function LangSwitch() {
   const { lang, setLang, t } = useI18n();
@@ -57,6 +57,7 @@ export function SiteHeader({ page }: { page: Page }) {
 
 export function SiteFooter() {
   const { t, lang } = useI18n();
+  const copyright = <span suppressHydrationWarning>© {new Date().getFullYear()} Wings49 · Adler &amp; Pfau</span>;
   return (
     <footer className="foot">
       <div className="wrap foot-in">
@@ -78,11 +79,15 @@ export function SiteFooter() {
             </span>
           </p>
           <p>{t('foot1')}</p>
-          <nav className="foot-legal" aria-label={t('footLegal')}>
-            <a href={pathFor(lang, 'privacy')}>{t('legalPrivacy')}</a>
-            <a href={pathFor(lang, 'imprint')}>{t('legalImprint')}</a>
-            <span suppressHydrationWarning>© {new Date().getFullYear()} Wings49 · Adler &amp; Pfau</span>
-          </nav>
+          {LEGAL_PAGES ? (
+            <nav className="foot-legal" aria-label={t('footLegal')}>
+              <a href={pathFor(lang, 'privacy')}>{t('legalPrivacy')}</a>
+              <a href={pathFor(lang, 'imprint')}>{t('legalImprint')}</a>
+              {copyright}
+            </nav>
+          ) : (
+            <div className="foot-legal">{copyright}</div>
+          )}
         </div>
       </div>
     </footer>

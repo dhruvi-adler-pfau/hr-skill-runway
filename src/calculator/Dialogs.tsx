@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { isTight } from '../core/ba';
 import { departments, retirementByYear, scenario } from '../core/analysis';
 import { routes } from '../core/calc';
-import { clamp, SETTING_LIMITS } from '../core/settings';
+import { clamp, scenarioLimits, SETTING_LIMITS } from '../core/settings';
 import type { PersonResult, Settings } from '../core/types';
 import { fmt1, fmt2, Rich, useI18n, type TextKey } from '../i18n';
 import { levelLabel, retLabel, scoreText, timingClass, timingText } from './helpers';
@@ -145,7 +145,7 @@ export function ChartView({ M, S, horizon, setHorizon, onPick }: { M: PersonResu
         </svg>
         </div>
       )}
-      <p className="note">{t('chartNote', within, M.length ? Math.round((within / M.length) * 100) : 0, S.year + horizon)}</p>
+      <p className="note">{t(within === 1 ? 'chartNote1' : 'chartNote', within, M.length ? Math.round((within / M.length) * 100) : 0, S.year + horizon)}</p>
     </div>
   );
 }
@@ -192,7 +192,7 @@ function Departments({ M, S, horizon }: { M: PersonResult[]; S: Settings; horizo
       <div className="dept-list">
         {rows.map(d => (
           <div className="dept-row" key={d.dept}>
-            <div className="dept-name">{d.dept}<small>{t('deptSub', d.people, d.leaving, horizon)}</small></div>
+            <div className="dept-name">{d.dept}<small>{t('deptSub', d.people, d.leaving, horizon, d.people === 1 ? t('person') : t('people'))}</small></div>
             <div className="track" aria-hidden="true"><div className={'fill ' + d.band} style={{ width: Math.min(100, Math.round(d.avg)) + '%' }} /></div>
             <div className="num dept-v">{Math.round(d.avg)}</div>
           </div>
@@ -207,21 +207,24 @@ function Departments({ M, S, horizon }: { M: PersonResult[]; S: Settings; horizo
  * only while it is inside [min, max], and on leaving the field it is clamped and shown cleanly.
  */
 function NumberField({ id, label, value, min, max, step = 1, integer = false, onChange }: { id: string; label: string; value: number; min: number; max: number; step?: number; integer?: boolean; onChange: (v: number) => void }) {
-  const [text, setText] = useState(String(value));
+  const { lang } = useI18n();
+  // German shows a decimal comma (0,25), English a dot (0.25); both are accepted when typing.
+  const show = (v: number) => (lang === 'de' ? String(v).replace('.', ',') : String(v)).replace('-', '−');
+  const [text, setText] = useState(show(value));
   const [focused, setFocused] = useState(false);
-  const shown = focused ? text : String(value);
-  const parse = (raw: string) => { const v = parseFloat(raw.replace(',', '.')); return isNaN(v) ? NaN : integer ? Math.round(v) : v; };
+  const shown = focused ? text : show(value);
+  const parse = (raw: string) => { const v = parseFloat(raw.replace(',', '.').replace('−', '-')); return isNaN(v) ? NaN : integer ? Math.round(v) : v; };
   const out = focused && text.trim() !== '' && (isNaN(parse(text)) || parse(text) < min || parse(text) > max);
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
       <input id={id} type="text" inputMode={integer && min >= 0 ? 'numeric' : 'decimal'} value={shown} aria-invalid={out || undefined} data-step={step}
-        onFocus={() => { setText(String(value)); setFocused(true); }}
+        onFocus={() => { setText(show(value)); setFocused(true); }}
         onChange={e => { setText(e.target.value); const v = parse(e.target.value); if (!isNaN(v) && v >= min && v <= max) onChange(v); }}
         onBlur={() => { const v = parse(text); if (!isNaN(v)) onChange(clamp(v, min, max)); setFocused(false); }}
         onKeyDown={e => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); }}
       />
-      <span className="field-range">{min} – {max}</span>
+      <span className="field-range">{show(min)} – {show(max)}</span>
     </div>
   );
 }
@@ -229,7 +232,7 @@ function NumberField({ id, label, value, min, max, step = 1, integer = false, on
 function Scenario({ M, S, onSettings }: { M: PersonResult[]; S: Settings; onSettings: (s: Settings) => void }) {
   const { t, lang } = useI18n();
   const r = scenario(M, S);
-  const lim = (k: keyof Settings['sc']) => (k === 'prod' ? SETTING_LIMITS.prod : k === 'sage' ? SETTING_LIMITS.ret : SETTING_LIMITS.sc);
+  const lim = scenarioLimits;
   const set = (k: keyof Settings['sc']) => (v: number) => onSettings({ ...S, sc: { ...S.sc, [k]: v } });
   const fields: [keyof Settings['sc'], TextKey][] = [['growth', 'scG'], ['prod', 'scPr'], ['sage', 'scA'], ['loss', 'scL'], ['app', 'scAp'], ['intl', 'scI'], ['dom', 'scD']];
   const out: [string, number][] = [

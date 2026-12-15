@@ -205,7 +205,7 @@
  "h15y": "15 Jahre",
  "moreH": "Weitere Werkzeuge",
  "deptSum": "Abteilungen: Wo altert das Team?",
- "deptSub": "{0} Personen, {1} gehen innerhalb von {2} Jahren in Rente",
+ "deptSub": "{0} {3}, davon {1} innerhalb von {2} Jahren in Rente",
  "scSum": "Optional: Was, wenn wir wachsen oder Mitarbeitende später in Rente gehen?",
  "scG": "Geschäftswachstum (%)",
  "scP": "Eine grobe Schätzung, wie viele Personen Ihnen in 10 Jahren fehlen könnten. Passen Sie die Werte an – das Ergebnis ändert sich sofort.",
@@ -414,5 +414,10 @@
  "repScenOut": "Ergebnis",
  "repRoleMore": "{0} weitere Stellen ohne hohe Dringlichkeit und ohne Rentenabgang in 10 Jahren finden Sie im Anhang.",
  "repRoleNone": "Keine Stelle hat hohe Dringlichkeit oder einen Rentenabgang in den nächsten 10 Jahren.",
- "repLossEmptyMany": "<b>{0} Stellen</b> wären danach unbesetzt, weil alle Personen in diesen Berufen gehen (Spalte „Stelle danach leer“)."
+ "repLossEmptyMany": "<b>{0} Stellen</b> wären danach unbesetzt, weil alle Personen in diesen Berufen gehen (Spalte „Stelle danach leer“).",
+ "chartNote1": "1 Person ({1} % des heutigen Teams) erreicht bis {2} das Rentenalter. Dunkle Balken liegen im gewählten Zeitraum.",
+ "mktSum1": "<b>Arbeitsmarkt:</b> 1 der {1} dringendsten Personen arbeitet in einem Engpassberuf. Dort ist Ersatz schwer zu finden – beginnen Sie früh.",
+ "repRoleMore1": "1 weitere Stelle ohne hohe Dringlichkeit und ohne Rentenabgang in 10 Jahren finden Sie im Anhang.",
+ "repPlanMore1": "1 weitere Person finden Sie im Anhang.",
+ "undoPasted1": "1 Zeile eingefügt."
 }

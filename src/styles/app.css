@@ -142,10 +142,13 @@ main:focus { outline: none; }
 .entry-wrap:not(.full) .c-dept, .entry-wrap:not(.full) .c-exp, .entry-wrap:not(.full) .c-certs { display: none; }
 .entry .c-exp { width: 84px; }
 .entry-wrap.full th { white-space: normal; vertical-align: bottom; line-height: 1.25; }
-.entry-wrap.full .c-year { width: 86px; }
-.entry-wrap.full .c-month, .entry-wrap.full .c-imp { width: 112px; }
-.entry-wrap.full .c-role { min-width: 180px; }
-.entry-wrap.full .c-dept, .entry-wrap.full .c-certs { min-width: 150px; }
+.entry-wrap.full .c-year { width: 78px; min-width: 78px; }
+.entry-wrap.full .c-month, .entry-wrap.full .c-imp { width: 106px; min-width: 106px; }
+.entry-wrap.full .c-exp { width: 74px; min-width: 74px; }
+/* the free-text columns share the rest, so job titles and departments stay readable */
+.entry-wrap.full .c-role { width: 22%; min-width: 180px; }
+.entry-wrap.full .c-dept { width: 18%; min-width: 150px; }
+.entry-wrap.full .c-certs { width: 15%; min-width: 140px; }
 .entry input, .entry select, .field input { width: 100%; height: 40px; border: 1.5px solid var(--line2); border-radius: 9px; padding: 0 10px; background: #fff; transition: border-color .15s, box-shadow .15s; }
 .entry select { padding-right: 4px; }
 .entry input:hover, .entry select:hover, .field input:hover { border-color: #A9A397; }
@@ -730,3 +733,7 @@ tr.clickable:hover .pill { transform: scale(1.04); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1 !important; }
 }
+
+/* Short pages (404): keep the footer at the bottom of the window. Not in embed mode, where the iframe must shrink to its content. */
+html:not(.sr-embed) .sr-app { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+html:not(.sr-embed) .sr-app > main { flex: 1 0 auto; }

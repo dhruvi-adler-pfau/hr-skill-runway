@@ -205,7 +205,7 @@
  "h15y": "15 years",
  "moreH": "More tools",
  "deptSum": "Departments: where is the team ageing?",
- "deptSub": "{0} people, {1} retiring within {2} years",
+ "deptSub": "{0} {3}, {1} retiring within {2} years",
  "scSum": "Optional: what if we grow, or people retire later?",
  "scG": "Business growth (%)",
  "scP": "A rough estimate of how many people you could be short of in 10 years. Adjust the values and the result updates at once.",
@@ -414,5 +414,10 @@
  "repScenOut": "Result",
  "repRoleMore": "{0} more roles without high urgency and without retirements in 10 years are listed in the appendix.",
  "repRoleNone": "No role has high urgency or a retirement in the next 10 years.",
- "repLossEmptyMany": "<b>{0} roles</b> would then be empty, because everyone in them leaves (column “Role left empty”)."
+ "repLossEmptyMany": "<b>{0} roles</b> would then be empty, because everyone in them leaves (column “Role left empty”).",
+ "chartNote1": "1 person ({1}% of today's team) reaches retirement age by {2}. Dark bars are inside the chosen time frame.",
+ "mktSum1": "<b>Job market:</b> 1 of your {1} most urgent people works in a shortage occupation. Replacements are hard to find there, so start early.",
+ "repRoleMore1": "1 more role without high urgency and without retirements in 10 years is listed in the appendix.",
+ "repPlanMore1": "1 more person is listed in the appendix.",
+ "undoPasted1": "1 row pasted."
 }

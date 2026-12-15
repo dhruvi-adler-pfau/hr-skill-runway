@@ -35,13 +35,20 @@ npm run release    # build, then refuse if the site is not fit to go live (see b
 The e2e tests run against the built `dist/` served with the headers from `public/_headers` (`scripts/serve-dist.mjs`),
 so run `npm run build` first. One test fails on any CSP violation or console error.
 
-**Before deploying, `npm run release` must pass.** It fails while the legal pages still contain `[placeholders]` or
-the draft note, when `VITE_SITE_URL` is not set, or when a page loads anything from another origin. Deploy only the
+**Before deploying, `npm run release` must pass.** It fails when a built page still contains a legal
+`[placeholder]` or draft note, or loads anything from another origin. Deploy only the
 `dist/` folder it produces. The same headers must be set on the real server (`deploy/nginx.conf` or `public/_headers`).
 
 Build variables:
 - `BASE_PATH=/skill-runway/` if the tool lives under a sub-path of an existing site (default `/`).
-- `VITE_SITE_URL=https://www.wings49.com` for canonical, `hreflang` and sitemap URLs.
+- `VITE_SITE_URL` (default `https://wings49.com`) for canonical, `hreflang` and sitemap URLs.
+
+## Demo files
+
+[`demo/`](demo/) holds a fictional 30-person company for live demos: `Demo-Team_Skill-Runway.xlsx` (sheet
+`Employee_Input`, German headers), `Demo-Team_Skill-Runway_DE.csv` (semicolon) and `…_EN.csv` (comma, English
+headers). Upload any of them with "Datei hochladen"; all three give 30 / 4 / 9 / 14 / 9 in planning year 2026.
+The `demo/` folder is not part of the build.
 
 ## Project layout
 
@@ -99,6 +106,6 @@ Pick one option:
 ## Still open (handover sections 11 and 13)
 
 - **Paid PDF report, payment, login:** the report section is a placeholder ("Preis folgt"). The calculation in `src/core` is ready for option A (PDF in the browser) or for porting to PHP for option B.
-- **Legal pages:** Datenschutz and Impressum are **drafts** with `[placeholders]`. They need the company details and a review by the data protection officer. Terms are needed once payment exists.
+- **Legal pages:** switched off for now (`LEGAL_PAGES = false` in `src/routes.ts`): not built, not linked. Datenschutz and Impressum are **drafts** with `[placeholders]`; to publish them, fill those in and set the flag to `true`. They need the company details and a review by the data protection officer. Terms are needed once payment exists.
 - **DPO checks:** `localStorage` for the language choice, hosting provider and log retention.
 - **Role matching:** the 47 rules should be reviewed and extended by someone who knows the trades.

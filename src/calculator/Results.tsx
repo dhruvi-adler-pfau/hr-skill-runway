@@ -55,7 +55,7 @@ function Summary({ M, S, runId }: { M: PersonResult[]; S: Settings; runId: numbe
       const list = m.within2.slice(0, 6).map(e => e.role + ' (' + (e.yearsLeft === 0 ? t('now') : e.yearsLeft === 1 ? t('inY1') : t('inYN', e.yearsLeft)) + ')').join(', ');
       w2 = t('w2', list + (m.within2.length > 6 ? t('andMore', m.within2.length - 6) : ''));
     }
-    if (m.topTight) mkt = t('mktSum', m.topTight, m.topCount);
+    if (m.topTight) mkt = t(m.topTight === 1 ? 'mktSum1' : 'mktSum', m.topTight, m.topCount);
   }
   return (
     <section className="res summary" aria-labelledby="sr-over-h">

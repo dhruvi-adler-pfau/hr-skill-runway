@@ -40,7 +40,7 @@ write('index.html', `<!doctype html>
 </html>
 `);
 
-const siteUrl = (process.env.VITE_SITE_URL || 'https://www.wings49.com').replace(/\/$/, '');
+const siteUrl = (process.env.VITE_SITE_URL || 'https://wings49.com').replace(/\/$/, '');
 const pages = allPages().map(([, , out]) => out.replace(/index\.html$/, ''));
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
