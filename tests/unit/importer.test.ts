@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { csvToRecords, mapRecords, templateCsv } from '../../src/core/importer';
+import { csvToRecords, excelToRecords, mapRecords, templateCsv, templateHeader, templateXlsx } from '../../src/core/importer';
 
 describe('CSV import', () => {
   it('German CSV with semicolons, BOM, quotes and German values', () => {
@@ -21,12 +21,31 @@ describe('CSV import', () => {
     expect(mapRecords(csvToRecords('Beruf;Alter\nA;\nB;40\n')).warns).toEqual([['fNoImp'], ['fSkip1', 1]]);
     expect(mapRecords(csvToRecords('Beruf;Alter;Wichtigkeit\nA;40;sehr\n')).warns).toEqual([['fCrit1', 1]]);
   });
-  it('the downloadable templates import cleanly', () => {
+  it('the downloadable templates have only the column headings, and a filled-in template imports cleanly', () => {
     for (const l of ['de', 'en'] as const) {
-      const { rows, warns } = mapRecords(csvToRecords(templateCsv(l)));
-      expect(rows.length).toBe(2);
+      const tpl = templateCsv(l);
+      expect(tpl.replace(/^\uFEFF/, '').trim().split('\r\n')).toHaveLength(1);
+      const sep = l === 'de' ? ';' : ',';
+      const row = l === 'de' ? ['Elektromeister/in', '1964', '5', 'Elektro', 'Hoch', '30', 'Meisterbrief'] : ['Electrical master', '1964', '5', 'Electrical', 'High', '30', 'Master certificate'];
+      const { rows, warns } = mapRecords(csvToRecords(tpl + row.join(sep) + '\r\n'));
+      expect(rows.map(r => [r.birthYear, r.birthMonth, r.importance, r.exp])).toEqual([[1964, 5, 'High', 30]]);
       expect(warns).toEqual([]);
-      expect(rows[0].importance).toBe('High');
+    }
+  });
+  it('CSV template: comma for English, semicolon for German', () => {
+    expect(templateCsv('en').replace(/^\uFEFF/, '')).toBe('Job Role,Birth Year,Birth Month,Department,Importance,Years of Experience,Certificates\r\n');
+    expect(templateCsv('de').replace(/^\uFEFF/, '')).toBe('Beruf;Geburtsjahr;Geburtsmonat;Abteilung;Wichtigkeit;Berufserfahrung (Jahre);Zertifikate\r\n');
+  });
+  it('Excel template: the team sheet has only the column headings', async () => {
+    const XLSX = await import('xlsx');
+    for (const l of ['de', 'en'] as const) {
+      const buf = await templateXlsx(l, { sheet: 'Help', title: 'How to', lines: ['Line 1', 'Line 2'] });
+      const wb = XLSX.read(buf, { type: 'array' });
+      expect(wb.SheetNames).toEqual(['Team', 'Help']);
+      const team = XLSX.utils.sheet_to_json<unknown[]>(wb.Sheets.Team, { header: 1, blankrows: false });
+      expect(team).toEqual([templateHeader(l)]);
+      // an empty template reads as "no rows", not as broken columns
+      expect(mapRecords(await excelToRecords(buf)).warns).toEqual([['fNoRows']]);
     }
   });
 });

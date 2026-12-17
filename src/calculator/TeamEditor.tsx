@@ -1,13 +1,13 @@
 import { memo, useEffect, useMemo, useRef, useState, type ClipboardEvent, type Dispatch, type DragEvent, type KeyboardEvent } from 'react';
 import { ageOf, rowIssues } from '../core/calc';
 import { parsePasted, teamCsv } from '../core/exporter';
-import { csvToRecords, excelToRecords, mapRecords, templateCsv, type ImportWarning } from '../core/importer';
+import { csvToRecords, excelToRecords, mapRecords, templateCsv, templateXlsx, type ImportWarning } from '../core/importer';
 import { MAX_FILE_MB, MAX_PEOPLE } from '../core/settings';
 import type { Importance, PersonInput, Settings } from '../core/types';
 import { BA_DATA, matcher, sample50, sampleSmall } from '../data';
 import { monthNames, Rich, useI18n, type TextKey } from '../i18n';
-import { IconAlert, IconCalc, IconDownload, IconPlus, IconShield, IconUpload, IconX } from '../components/Icons';
-import { downloadText } from './download';
+import { IconAlert, IconCalc, IconDownload, IconFile, IconPlus, IconShield, IconUpload, IconX } from '../components/Icons';
+import { downloadBlob, downloadText } from './download';
 import type { Action, CalcState } from './state';
 
 /** Long lists show the first rows only until the user expands them (keeps the page short on phones). */
@@ -48,6 +48,7 @@ export function TeamEditor({ state, dispatch, onCalculate, remember, onRemember 
   const [dragging, setDragging] = useState(false);
   const [busy, setBusy] = useState(false);
   const [allRows, setAllRows] = useState(false);
+  const [tplBusy, setTplBusy] = useState(false);
   const warnText = useWarningText();
   const { rows, settings: S } = state;
 
@@ -97,6 +98,23 @@ export function TeamEditor({ state, dispatch, onCalculate, remember, onRemember 
     }
   }
 
+  /** Excel template with an instructions sheet. Falls back to the CSV template if the Excel writer cannot be loaded. */
+  async function downloadXlsx() {
+    setTplBusy(true);
+    try {
+      const buf = await templateXlsx(lang, {
+        sheet: t('tplSheet'),
+        title: t('tplTitle'),
+        lines: (['tplL1', 'tplL2', 'tplL7', 'tplL3', 'tplL4', 'tplL5', 'tplL6'] as const).map(k => t(k)),
+      });
+      downloadBlob(buf, t('tplXlsxFile'), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    } catch {
+      downloadText(templateCsv(lang), t('tplFile'), 'text/csv');
+    } finally {
+      setTplBusy(false);
+    }
+  }
+
   const onDrag = (e: DragEvent, on: boolean) => {
     if (!Array.from(e.dataTransfer?.types ?? []).includes('Files')) return;
     e.preventDefault();
@@ -143,18 +161,48 @@ export function TeamEditor({ state, dispatch, onCalculate, remember, onRemember 
           <h3 id="sr-team-h">{t('teamH')}</h3>
           <p className="note">{t('teamP')}</p>
         </div>
-        <div className="upload">
-          <button type="button" className="btn-upload" onClick={() => fileRef.current?.click()} disabled={busy} aria-describedby="sr-upload-hint">
-            <IconUpload /> {busy ? t('reading') : t('impBtn')}
-          </button>
-          <input ref={fileRef} type="file" tabIndex={-1} aria-hidden="true" accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" hidden onChange={e => { void handleFile(e.target.files?.[0]); e.target.value = ''; }} />
-          <span className="note" id="sr-upload-hint">{t('impDrop')}</span>
-          <button type="button" className="link small" onClick={() => downloadText(templateCsv(lang), t('tplFile'), 'text/csv')}><IconDownload width={16} height={16} /> {t('tpl')}</button>
-        </div>
       </div>
 
-      <p className="privacy-note"><IconShield width={18} height={18} /> <span>{t('privacyNote')} {t('dataLocal')}</span></p>
-      <p className="note cols-hint">{t('impCols')} {t('pasteHint')}</p>
+      <div className="guide" role="group" aria-labelledby="sr-guide-h">
+        <h4 id="sr-guide-h" className="guide-h">{t('gStepsH')}</h4>
+        <ol className="guide-steps">
+          <li>
+            <span className="guide-n" aria-hidden="true">1</span>
+            <div>
+              <strong>{t('g1h')}</strong>
+              <p className="note">{t('g1p')}</p>
+              <div className="guide-act">
+                <button type="button" className="btn small" onClick={() => void downloadXlsx()} disabled={tplBusy}><IconFile width={16} height={16} /> {t('tplXlsx')}</button>
+                <button type="button" className="link small" onClick={() => downloadText(templateCsv(lang), t('tplFile'), 'text/csv')}><IconDownload width={16} height={16} /> {t('tpl')}</button>
+              </div>
+            </div>
+          </li>
+          <li>
+            <span className="guide-n" aria-hidden="true">2</span>
+            <div>
+              <strong>{t('g2h')}</strong>
+              <p className="note">{t('g2p')}</p>
+            </div>
+          </li>
+          <li>
+            <span className="guide-n" aria-hidden="true">3</span>
+            <div>
+              <strong>{t('g3h')}</strong>
+              <p className="note">{t('g3p')}</p>
+              <div className="guide-act">
+                <button type="button" className="btn-upload" onClick={() => fileRef.current?.click()} disabled={busy} aria-describedby="sr-upload-hint">
+                  <IconUpload /> {busy ? t('reading') : t('impBtn')}
+                </button>
+                <input ref={fileRef} type="file" tabIndex={-1} aria-hidden="true" accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" hidden onChange={e => { void handleFile(e.target.files?.[0]); e.target.value = ''; }} />
+              </div>
+              <span className="note" id="sr-upload-hint">{t('impDrop')}</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <p className="privacy-note"><IconShield width={18} height={18} /> <span>{t('privacyNote')} {t('dataLocal')} <a href="#privacy">{t('privMore')}</a></span></p>
+      <p className="note cols-hint">{t('gOr')} {t('impCols')}</p>
 
       {hasRows ? (
         <div className={'entry-wrap' + (state.full ? ' full' : '')}>
@@ -223,6 +271,7 @@ export function TeamEditor({ state, dispatch, onCalculate, remember, onRemember 
           {hasRows && <button type="button" className="chip-btn" onClick={() => dispatch({ type: 'load', rows: [], label: null })}>{t('clear')}</button>}
           {validCount > 0 && <button type="button" className="chip-btn" onClick={() => downloadText(teamCsv(rows, lang, S.year), t('teamFile'), 'text/csv')}><IconDownload width={14} height={14} /> {t('exportTeam')}</button>}
         </div>
+        <div className="remember-box">
         <label className="remember">
           <input type="checkbox" checked={remember} onChange={e => onRemember(e.target.checked)} aria-describedby="sr-remember-hint" />
           <span>
@@ -230,6 +279,11 @@ export function TeamEditor({ state, dispatch, onCalculate, remember, onRemember 
             <span className="note" id="sr-remember-hint">{t('rememberHint')}</span>
           </span>
         </label>
+        <details className="remember-more">
+          <summary>{t('rememberWhat')}</summary>
+          <p className="note">{t('rememberMore')}</p>
+        </details>
+        </div>
       </div>
     </section>
   );

@@ -1,7 +1,7 @@
 import { Calculator } from '../calculator/Calculator';
 import { ErrorBoundary } from '../components/ErrorBoundary';
-import { IconCheck, IconShield } from '../components/Icons';
-import { Scene } from '../components/Scene';
+import { IconCheck, IconEyeOff, IconLock, IconShield, IconUserX } from '../components/Icons';
+import { HeroVisual } from '../components/RunwayGame';
 import { useI18n } from '../i18n';
 
 export function CalculatorPage() {
@@ -21,10 +21,10 @@ export function CalculatorPage() {
             <ul className="chips">
               <li><IconCheck width={16} height={16} /> {t('chip1')}</li>
               <li><IconCheck width={16} height={16} /> {t('chip2')}</li>
-              <li><IconShield width={16} height={16} /> {t('chip3')}</li>
+              <li><a href="#privacy"><IconShield width={16} height={16} /> {t('chip3')}</a></li>
             </ul>
           </div>
-          <Scene />
+          <HeroVisual />
         </div>
       </section>
 
@@ -39,6 +39,21 @@ export function CalculatorPage() {
             <li className="reveal"><span className="n">2</span><h3>{t('s2h')}</h3><p>{t('s2p')}</p></li>
             <li className="reveal"><span className="n">3</span><h3>{t('s3h')}</h3><p>{t('s3p')}</p></li>
           </ol>
+        </div>
+      </section>
+
+      <section className="sect privacy" id="privacy" aria-labelledby="sr-priv-h">
+        <div className="wrap">
+          <div className="sect-head reveal">
+            <h2 id="sr-priv-h"><IconShield width={30} height={30} /> {t('privH')}</h2>
+            <p>{t('privSub')}</p>
+          </div>
+          <ul className="priv-grid">
+            <li className="reveal"><IconLock width={26} height={26} /><h3>{t('priv1h')}</h3><p>{t('priv1p')}</p></li>
+            <li className="reveal"><IconEyeOff width={26} height={26} /><h3>{t('priv2h')}</h3><p>{t('priv2p')}</p></li>
+            <li className="reveal"><IconUserX width={26} height={26} /><h3>{t('priv3h')}</h3><p>{t('priv3p')}</p></li>
+            <li className="reveal"><IconCheck width={26} height={26} /><h3>{t('priv4h')}</h3><p>{t('priv4p')}</p></li>
+          </ul>
         </div>
       </section>
 

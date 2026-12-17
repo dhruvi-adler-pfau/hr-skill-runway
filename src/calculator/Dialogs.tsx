@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { isTight } from '../core/ba';
-import { departments, retirementByYear, scenario } from '../core/analysis';
+import { departments, retirementByYear, scenario, turnover } from '../core/analysis';
 import { routes } from '../core/calc';
 import { clamp, scenarioLimits, SETTING_LIMITS } from '../core/settings';
 import type { PersonResult, Settings } from '../core/types';
@@ -152,12 +152,18 @@ export function ChartView({ M, S, horizon, setHorizon, onPick }: { M: PersonResu
 
 /* ---------------- More tools ---------------- */
 
-type Tab = 'dept' | 'scen' | 'set';
+export type Tab = 'dept' | 'turn' | 'scen' | 'set';
 
-export function MoreTools({ M, S, horizon, onSettings, onReset }: { M: PersonResult[]; S: Settings; horizon: number; onSettings: (s: Settings) => void; onReset: () => void }) {
+/** Turnover inputs: leavers in the last 12 months per role (groupKey), and the rate assumed for roles without a number. */
+export interface TurnoverInput {
+  leavers: Record<string, number>;
+  fallback: number;
+}
+
+export function MoreTools({ M, S, horizon, onSettings, onReset, turn, onTurn, initialTab = 'dept' }: { M: PersonResult[]; S: Settings; horizon: number; onSettings: (s: Settings) => void; onReset: () => void; turn: TurnoverInput; onTurn: (t: TurnoverInput) => void; initialTab?: Tab }) {
   const { t } = useI18n();
-  const [tab, setTab] = useState<Tab>('dept');
-  const tabs: [Tab, TextKey][] = [['dept', 'tabDept'], ['scen', 'tabScen'], ['set', 'tabSet']];
+  const [tab, setTab] = useState<Tab>(initialTab);
+  const tabs: [Tab, TextKey][] = [['dept', 'tabDept'], ['turn', 'tabTurn'], ['scen', 'tabScen'], ['set', 'tabSet']];
   return (
     <div className="more-tools">
       <div className="tabs" role="tablist" aria-label={t('moreH')}>
@@ -175,6 +181,7 @@ export function MoreTools({ M, S, horizon, onSettings, onReset }: { M: PersonRes
       </div>
       <div role="tabpanel" id={'sr-panel-' + tab} aria-labelledby={'sr-tab-' + tab} className="tab-panel">
         {tab === 'dept' && <Departments M={M} S={S} horizon={horizon} />}
+        {tab === 'turn' && <TurnoverView M={M} turn={turn} onTurn={onTurn} />}
         {tab === 'scen' && <Scenario M={M} S={S} onSettings={onSettings} />}
         {tab === 'set' && <SettingsForm S={S} onSettings={onSettings} onReset={onReset} />}
       </div>
@@ -198,6 +205,75 @@ function Departments({ M, S, horizon }: { M: PersonResult[]; S: Settings; horizo
           </div>
         ))}
       </div>
+    </>
+  );
+}
+
+const TURN_YEARS = [1, 3, 5, 10] as const;
+
+function TurnoverView({ M, turn, onTurn }: { M: PersonResult[]; turn: TurnoverInput; onTurn: (t: TurnoverInput) => void }) {
+  const { t, lang } = useI18n();
+  const [years, setYears] = useState(5);
+  const r = turnover(M, turn.leavers, years, turn.fallback);
+  const yl = years === 1 ? t('y1') : t('yN', years);
+  const pc = (v: number) => fmt1(v, lang) + (lang === 'de' ? ' %' : '%');
+  const setLeavers = (key: string, raw: string) => {
+    const v = raw.replace(/\D/g, '').slice(0, 3);
+    const leavers = { ...turn.leavers };
+    if (v === '') delete leavers[key];
+    else leavers[key] = +v;
+    onTurn({ ...turn, leavers });
+  };
+  return (
+    <>
+      <h3 className="tab-h">{t('turnH')}</h3>
+      <p className="note">{t('turnP')}</p>
+      <div className="turn-top">
+        <div className="seg" role="group" aria-label={t('turnHor')}>
+          {TURN_YEARS.map(y => <button key={y} type="button" aria-pressed={years === y} onClick={() => setYears(y)}>{y === 1 ? t('y1') : t('yN', y)}</button>)}
+        </div>
+        <NumberField id="sr-turn-fb" label={t('turnFall')} value={turn.fallback} min={0} max={60} integer onChange={v => onTurn({ ...turn, fallback: v })} />
+      </div>
+      <p className="turn-sum" aria-live="polite"><Rich text={t('tSum', yl, fmt1(r.replace, lang), fmt1(r.retiring, lang), fmt1(r.leaving, lang))} /></p>
+      {r.rate !== null && <p className="note">{t('tRate', fmt1(r.rate, lang))}</p>}
+      <div className="tbl-wrap">
+        <table className="data turn">
+          <thead>
+            <tr>
+              <th scope="col">{t('hRole')}</th><th scope="col">{t('hCount')}</th><th scope="col">{t('tHLeft')}</th><th scope="col">{t('tHRate')}</th>
+              <th scope="col">{t('tHRet')}</th><th scope="col">{t('tHLeave')}</th><th scope="col">{t('tHRepl')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {r.rows.map(row => (
+              <tr key={row.key}>
+                <td className="c-role-r"><strong>{row.role}</strong></td>
+                <td className="num" data-label={t('hCount')}>{row.people}</td>
+                <td data-label={t('tHLeft')}>
+                  <input className="turn-in" type="text" inputMode="numeric" pattern="[0-9]*" maxLength={3} placeholder="0" autoComplete="off"
+                    value={row.leavers ?? ''} aria-label={t('tLeftAria', row.role)} onChange={e => setLeavers(row.key, e.target.value)} />
+                </td>
+                <td className="num" data-label={t('tHRate')}>{pc(row.rate)}{row.assumed && row.rate > 0 && <div className="sub">{t('tAssumed')}</div>}</td>
+                <td className="num" data-label={t('tHRet')}>{row.retiring}</td>
+                <td className="num" data-label={t('tHLeave')}>{fmt1(row.leaving, lang)}</td>
+                <td className="num" data-label={t('tHRepl')}><strong>{fmt1(row.replace, lang)}</strong></td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">{t('tTotal')}</th>
+              <td className="num" data-label={t('hCount')}>{r.people}</td>
+              <td className="num" data-label={t('tHLeft')}>{r.leavers || ''}</td>
+              <td className="num" data-label={t('tHRate')}>{r.rate !== null ? pc(r.rate) : ''}</td>
+              <td className="num" data-label={t('tHRet')}>{fmt1(r.retiring, lang)}</td>
+              <td className="num" data-label={t('tHLeave')}>{fmt1(r.leaving, lang)}</td>
+              <td className="num" data-label={t('tHRepl')}><strong>{fmt1(r.replace, lang)}</strong></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p className="note">{t('tNote')}</p>
     </>
   );
 }

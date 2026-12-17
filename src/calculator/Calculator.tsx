@@ -4,7 +4,7 @@ import { matcher } from '../data';
 import { Rich, useI18n } from '../i18n';
 import { Dialog } from '../components/Dialog';
 import { Toast } from '../components/Toast';
-import { ChartView, HowCalculated, MoreTools, RoleDetail } from './Dialogs';
+import { ChartView, HowCalculated, MoreTools, RoleDetail, type TurnoverInput } from './Dialogs';
 import { ReportCard } from './Report';
 import { Results, type ToolDialog } from './Results';
 import { initialState, reducer } from './state';
@@ -23,6 +23,8 @@ export function Calculator() {
   const [horizon, setHorizon] = useState(10);
   const [remember, setRememberState] = useState(false);
   const [info, setInfo] = useState<{ id: number; text: string } | null>(null);
+  // Turnover numbers are kept in memory only (not saved with the list).
+  const [turn, setTurn] = useState<TurnoverInput>({ leavers: {}, fallback: 0 });
   const lastRun = useRef(0);
   const restored = useRef(false);
 
@@ -127,10 +129,11 @@ export function Calculator() {
       <Dialog open={dialog === 'chart'} onClose={close} title={t('chartH')} size="lg">
         <ChartView M={M} S={state.settings} horizon={horizon} setHorizon={setHorizon} onPick={n => { setSelected(n); setDialog('role'); }} />
       </Dialog>
-      <Dialog open={dialog === 'more'} onClose={close} title={t('moreH')} size="lg">
-        <MoreTools M={M} S={state.settings} horizon={horizon}
+      <Dialog open={dialog === 'more' || dialog === 'turn'} onClose={close} title={t('moreH')} size="lg">
+        <MoreTools key={dialog === 'turn' ? 'turn' : 'more'} initialTab={dialog === 'turn' ? 'turn' : 'dept'} M={M} S={state.settings} horizon={horizon}
           onSettings={s => dispatch({ type: 'settings', settings: s })}
-          onReset={() => dispatch({ type: 'resetSettings' })} />
+          onReset={() => dispatch({ type: 'resetSettings' })}
+          turn={turn} onTurn={setTurn} />
       </Dialog>
       <Dialog open={dialog === 'how'} onClose={close} title={t('howH')} size="lg">
         <HowCalculated />

@@ -218,7 +218,7 @@ test('accessibility: role dialog and more tools', async ({ page }) => {
   expect(res.violations.filter(v => v.impact === 'serious' || v.impact === 'critical').map(v => v.id)).toEqual([]);
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Weitere Werkzeuge' }).click();
-  for (const tab of ['Abteilungen', 'Szenario', 'Einstellungen']) {
+  for (const tab of ['Abteilungen', 'Fluktuation', 'Szenario', 'Einstellungen']) {
     await page.getByRole('tab', { name: tab }).click();
     res = await new AxeBuilder({ page }).include('dialog[open]').analyze();
     expect(res.violations.filter(v => v.impact === 'serious' || v.impact === 'critical').map(v => v.id), tab).toEqual([]);

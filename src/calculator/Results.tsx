@@ -3,10 +3,10 @@ import { marketGroups, metrics, priorityList } from '../core/analysis';
 import { routes } from '../core/calc';
 import type { Band, PersonResult, Settings } from '../core/types';
 import { Rich, useI18n } from '../i18n';
-import { IconChart, IconChevron, IconInfo, IconSliders } from '../components/Icons';
+import { IconChart, IconChevron, IconInfo, IconRepeat, IconSliders } from '../components/Icons';
 import { levelLabel, retLabel, scoreText, timingClass, timingText } from './helpers';
 
-export type ToolDialog = 'how' | 'chart' | 'more';
+export type ToolDialog = 'how' | 'chart' | 'more' | 'turn';
 
 interface Props {
   M: PersonResult[];
@@ -24,6 +24,7 @@ export function Results({ M, S, stale, runId, onSelect, onOpen }: Props) {
       <Summary M={M} S={S} runId={runId} />
       <div className="tool-links" role="group" aria-label={t('moreH')}>
         <button type="button" className="tool-link" onClick={() => onOpen('chart')}><IconChart /> {t('lnkChart')}</button>
+        <button type="button" className="tool-link" onClick={() => onOpen('turn')}><IconRepeat /> {t('lnkTurn')}</button>
         <button type="button" className="tool-link" onClick={() => onOpen('more')}><IconSliders /> {t('lnkMore')}</button>
         <button type="button" className="tool-link" onClick={() => onOpen('how')}><IconInfo /> {t('lnkHow')}</button>
       </div>
@@ -162,6 +163,17 @@ function PriorityList({ M, S, onSelect }: { M: PersonResult[]; S: Settings; onSe
         </div>
       )}
       <p className="note">{t('riskNote')}</p>
+      <details className="cols-help">
+        <summary>{t('colsH')}</summary>
+        <ul>
+          <li><Rich text={t('colAge')} /></li>
+          <li><Rich text={t('colRet', S.ret)} /></li>
+          <li><Rich text={t('colImp')} /></li>
+          <li><Rich text={t('colUrg')} /></li>
+          <li><Rich text={t('colMkt')} /></li>
+          <li><Rich text={t('colStart')} /></li>
+        </ul>
+      </details>
       {list.length > 5 && (
         <button type="button" className="link" onClick={() => setAll(!all)} aria-expanded={all}>
           {all ? t('showTop') : t('showAll', list.length)}

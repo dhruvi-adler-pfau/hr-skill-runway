@@ -107,7 +107,9 @@ describe('experience and certificates: input, import and export', () => {
     for (const lang of ['de', 'en'] as const) {
       const back = mapRecords(csvToRecords(teamCsv(rows, lang, 2026))).rows[0];
       expect(back).toMatchObject({ role: 'Maurer', birthYear: 1970, exp: 7, certs: 'Meisterbrief, Stapler' });
-      expect(mapRecords(csvToRecords(templateCsv(lang))).rows[0].exp).toBe(30);
+      // the template's headings read the same columns the team export writes
+      expect(csvToRecords(templateCsv(lang) + teamCsv(rows, lang, 2026).replace(/^\uFEFF[^\n]*\n/, '')).length).toBe(1);
+      expect(mapRecords(csvToRecords(templateCsv(lang) + teamCsv(rows, lang, 2026).replace(/^\uFEFF[^\n]*\n/, ''))).rows[0]).toMatchObject({ role: 'Maurer', exp: 7 });
     }
   });
   it('carries the fields into the results', () => {

@@ -289,3 +289,73 @@ export function replacementTimeline(M: PersonResult[], s: Settings, horizonYears
   });
   return { rows, more: all.length - rows.length };
 }
+
+/* ---------------- turnover (churn) by role ---------------- */
+
+export interface TurnoverRow {
+  /** groupKey of the role. */
+  key: string;
+  role: string;
+  people: number;
+  /** People who left this role in the last 12 months for reasons other than retirement; null = not entered. */
+  leavers: number | null;
+  /** Yearly turnover rate in percent (leavers ÷ people), or the fallback rate when no number was entered. */
+  rate: number;
+  /** true when the rate is the fallback, not the role's own number. */
+  assumed: boolean;
+  /** People reaching retirement age within the horizon. */
+  retiring: number;
+  /** Expected leavers within the horizon at this rate (excluding retirements). */
+  leaving: number;
+  /** Retiring + leaving: people to replace within the horizon. */
+  replace: number;
+}
+
+export interface Turnover {
+  rows: TurnoverRow[];
+  people: number;
+  leavers: number;
+  /** Team-wide yearly turnover rate in percent, from the roles that have a number; null when none has. */
+  rate: number | null;
+  retiring: number;
+  leaving: number;
+  replace: number;
+}
+
+/**
+ * Turnover rate per role and the replacement need it adds to retirements.
+ * Rate = leavers in the last 12 months ÷ people in the role today. Expected leavers over the horizon
+ * assume each vacancy is filled again, so the team size and the rate stay the same:
+ * people × rate × years. People already counted as retiring are not counted twice.
+ */
+export function turnover(M: PersonResult[], leavers: Record<string, number>, horizonYears: number, fallbackRate = 0): Turnover {
+  const groups = new Map<string, { role: string; people: number; retiring: number }>();
+  for (const e of M) {
+    const k = groupKey(e.role);
+    const g = groups.get(k) ?? { role: e.role, people: 0, retiring: 0 };
+    g.people++;
+    if (e.yearsLeft <= horizonYears) g.retiring++;
+    groups.set(k, g);
+  }
+  const rows: TurnoverRow[] = [...groups].map(([key, g]) => {
+    const own = Number.isFinite(leavers[key]) && leavers[key] >= 0 ? leavers[key] : null;
+    const rate = own !== null ? (own / g.people) * 100 : Math.max(0, fallbackRate);
+    // Only people who are still there can leave: those retiring within the horizon are left out.
+    const leaving = r1(Math.max(0, g.people - g.retiring) * (rate / 100) * horizonYears);
+    return { key, role: g.role, people: g.people, leavers: own, rate: r1(rate), assumed: own === null, retiring: g.retiring, leaving, replace: r1(g.retiring + leaving) };
+  });
+  rows.sort((a, b) => b.replace - a.replace || b.people - a.people || a.role.localeCompare(b.role));
+  const sum = (f: (r: TurnoverRow) => number) => r1(rows.reduce((a, r) => a + f(r), 0));
+  const withOwn = rows.filter(r => !r.assumed);
+  const ownPeople = withOwn.reduce((a, r) => a + r.people, 0);
+  const ownLeavers = withOwn.reduce((a, r) => a + (r.leavers ?? 0), 0);
+  return {
+    rows,
+    people: sum(r => r.people),
+    leavers: ownLeavers,
+    rate: ownPeople ? r1((ownLeavers / ownPeople) * 100) : null,
+    retiring: sum(r => r.retiring),
+    leaving: sum(r => r.leaving),
+    replace: sum(r => r.replace),
+  };
+}

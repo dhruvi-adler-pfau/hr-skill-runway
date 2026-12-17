@@ -209,10 +209,37 @@ export async function excelToRecords(buf: ArrayBuffer): Promise<Record<string, u
   return pick ? rowsToRecords(pick.rows) : [];
 }
 
-/** CSV template in the selected language (semicolon, Excel-friendly in Germany). */
+/** Column headings of the upload template. The template has no example rows, so nothing is counted by mistake. */
+export function templateHeader(lang: 'de' | 'en'): string[] {
+  return lang === 'de'
+    ? ['Beruf', 'Geburtsjahr', 'Geburtsmonat', 'Abteilung', 'Wichtigkeit', 'Berufserfahrung (Jahre)', 'Zertifikate']
+    : ['Job Role', 'Birth Year', 'Birth Month', 'Department', 'Importance', 'Years of Experience', 'Certificates'];
+}
+
+/**
+ * CSV template (headings only) in the selected language. Excel splits a CSV on the list separator of the
+ * computer's region: semicolon in Germany, comma in English-speaking regions. Cells that contain
+ * the separator are quoted, so text with a comma stays in one column.
+ */
 export function templateCsv(lang: 'de' | 'en'): string {
-  const rows = lang === 'de'
-    ? [['Beruf', 'Geburtsjahr', 'Geburtsmonat', 'Abteilung', 'Wichtigkeit', 'Berufserfahrung (Jahre)', 'Zertifikate'], ['Elektromeister/in', '1964', '5', 'Elektro', 'Hoch', '30', 'Meisterbrief'], ['Anlagenmechaniker/in SHK', '1987', '', 'Sanitär, Heizung, Klima', 'Mittel', '', '']]
-    : [['Job Role', 'Birth Year', 'Birth Month', 'Department', 'Importance', 'Years of Experience', 'Certificates'], ['Electrical master', '1964', '5', 'Electrical', 'High', '30', 'Master craftsman certificate'], ['Plant mechanic plumbing, heating, cooling', '1987', '', 'Plumbing, heating and cooling', 'Medium', '', '']];
-  return '﻿' + rows.map(r => r.join(';')).join('\r\n') + '\r\n';
+  const sep = lang === 'de' ? ';' : ',';
+  const cell = (s: string) => (s.includes(sep) || /["\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s);
+  return '\uFEFF' + templateHeader(lang).map(cell).join(sep) + '\r\n';
+}
+
+/**
+ * Excel template (.xlsx): opens the same way on every computer, whatever the region settings.
+ * Sheet 1 is the empty team list with only the column headings, sheet 2 explains how to fill it in.
+ * Built in the browser; SheetJS is loaded only when the template is requested.
+ */
+export async function templateXlsx(lang: 'de' | 'en', guide: { sheet: string; title: string; lines: string[] }): Promise<ArrayBuffer> {
+  const XLSX = await import('xlsx');
+  const team = XLSX.utils.aoa_to_sheet([templateHeader(lang)]);
+  team['!cols'] = [{ wch: 40 }, { wch: 12 }, { wch: 13 }, { wch: 30 }, { wch: 13 }, { wch: 22 }, { wch: 32 }];
+  const help = XLSX.utils.aoa_to_sheet([[guide.title], [], ...guide.lines.map(l => [l])]);
+  help['!cols'] = [{ wch: 110 }];
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, team, 'Team');
+  XLSX.utils.book_append_sheet(wb, help, guide.sheet.slice(0, 31));
+  return XLSX.write(wb, { type: 'array', bookType: 'xlsx' }) as ArrayBuffer;
 }

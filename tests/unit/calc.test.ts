@@ -3,7 +3,7 @@ import data from '../../src/data/ba.generated.json';
 import sample from '../../data/sample_employees.json';
 import { BaMatcher, marketStatus, type BaData } from '../../src/core/ba';
 import { compute, monthsLeft, routes, rowIssues } from '../../src/core/calc';
-import { metrics, marketGroups, priorityList, retirementByYear, scenario } from '../../src/core/analysis';
+import { metrics, marketGroups, priorityList, retirementByYear, scenario, turnover } from '../../src/core/analysis';
 import { defaultSettings } from '../../src/core/settings';
 import type { Importance, PersonInput } from '../../src/core/types';
 
@@ -153,5 +153,31 @@ describe('review fixes', () => {
     const [r] = run([person({ birthYear: 1956 })]);
     expect(r.yearsLeft).toBe(0);
     expect(r.retYear).toBe(2023);
+  });
+});
+
+describe('turnover by role', () => {
+  const team = () => run([
+    person({ role: 'Maler', birthYear: 1990 }), person({ role: 'maler ', birthYear: 1985 }), person({ role: 'Maler', birthYear: 1961 }), person({ role: 'Maler', birthYear: 1995 }),
+    person({ role: 'Elektroniker', birthYear: 1980 }),
+  ]);
+  it('rate = leavers ÷ people; retirees are not counted twice', () => {
+    const t = turnover(team(), { maler: 1 }, 5);
+    const maler = t.rows.find(r => r.key === 'maler')!;
+    expect([maler.people, maler.rate, maler.retiring]).toEqual([4, 25, 1]);
+    // 3 people stay past the horizon × 25 % × 5 years
+    expect(maler.leaving).toBe(3.8);
+    expect(maler.replace).toBe(4.8);
+    expect(t.rate).toBe(25);
+  });
+  it('roles without a number use the fallback rate and are marked as assumed', () => {
+    const t = turnover(team(), {}, 1, 10);
+    const el = t.rows.find(r => r.key === 'elektroniker')!;
+    expect([el.rate, el.assumed, el.leaving]).toEqual([10, true, 0.1]);
+    expect(t.rate).toBeNull();
+  });
+  it('no leavers and no fallback: only retirements', () => {
+    const t = turnover(team(), {}, 5);
+    expect([t.leaving, t.replace]).toEqual([0, 1]);
   });
 });
