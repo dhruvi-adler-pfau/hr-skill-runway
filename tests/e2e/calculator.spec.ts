@@ -102,9 +102,10 @@ test('legal pages are switched off: not linked, not built, not in the sitemap', 
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://wings49.com/de/');
 });
 
-test('no request leaves the site (fonts and scripts are self-hosted)', async ({ page }) => {
+test('no request leaves the site (fonts and scripts are self-hosted)', async ({ page, baseURL }) => {
+  const origin = new URL(baseURL!).origin;
   const external: string[] = [];
-  page.on('request', r => { if (!r.url().startsWith('http://localhost:4173')) external.push(r.url()); });
+  page.on('request', r => { if (!r.url().startsWith('data:') && new URL(r.url()).origin !== origin) external.push(r.url()); });
   await page.goto('/de/');
   await page.getByRole('button', { name: 'Beispiel mit 50 Personen' }).click();
   await page.waitForTimeout(500);
