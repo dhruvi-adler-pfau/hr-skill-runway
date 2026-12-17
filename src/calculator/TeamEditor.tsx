@@ -6,7 +6,7 @@ import { MAX_FILE_MB, MAX_PEOPLE } from '../core/settings';
 import type { Importance, PersonInput, Settings } from '../core/types';
 import { BA_DATA, matcher, sample50, sampleSmall } from '../data';
 import { monthNames, Rich, useI18n, type TextKey } from '../i18n';
-import { IconAlert, IconCalc, IconDownload, IconFile, IconPlus, IconShield, IconUpload, IconX } from '../components/Icons';
+import { IconAlert, IconCalc, IconDownload, IconPlus, IconShield, IconUpload, IconX } from '../components/Icons';
 import { downloadBlob, downloadText } from './download';
 import type { Action, CalcState } from './state';
 
@@ -163,46 +163,51 @@ export function TeamEditor({ state, dispatch, onCalculate, remember, onRemember 
         </div>
       </div>
 
-      <div className="guide" role="group" aria-labelledby="sr-guide-h">
-        <h4 id="sr-guide-h" className="guide-h">{t('gStepsH')}</h4>
-        <ol className="guide-steps">
-          <li>
-            <span className="guide-n" aria-hidden="true">1</span>
-            <div>
-              <strong>{t('g1h')}</strong>
-              <p className="note">{t('g1p')}</p>
-              <div className="guide-act">
-                <button type="button" className="btn small" onClick={() => void downloadXlsx()} disabled={tplBusy}><IconFile width={16} height={16} /> {t('tplXlsx')}</button>
-                <button type="button" className="link small" onClick={() => downloadText(templateCsv(lang), t('tplFile'), 'text/csv')}><IconDownload width={16} height={16} /> {t('tpl')}</button>
+      <ol className="stepper" aria-label={t('gStepsH')}>
+        <li className="step">
+          <span className="step-n" aria-hidden="true">1</span>
+          <h4>{t('g1h')}</h4>
+          <p>{t('g1p')}</p>
+          <div className="step-act">
+            <button type="button" className="btn primary" onClick={() => void downloadXlsx()} disabled={tplBusy}><IconDownload width={18} height={18} /> {t('tplXlsx')}</button>
+            <button type="button" className="link small" onClick={() => downloadText(templateCsv(lang), t('tplFile'), 'text/csv')}>{t('tplOrCsv')}</button>
+          </div>
+        </li>
+        <li className="step">
+          <span className="step-n" aria-hidden="true">2</span>
+          <h4>{t('g2h')}</h4>
+          <p>{t('g2p')}</p>
+          <div className="step-act">
+            <div className="sheet-prev" aria-hidden="true">
+              <div className="sheet-row head">
+                <span className="req">{t('thRole')}</span><span className="req">{t('thYear')}</span><span>{t('thImp')}</span>
               </div>
+              <div className="sheet-row"><span /><span /><span /></div>
+              <div className="sheet-row"><span /><span /><span /></div>
             </div>
-          </li>
-          <li>
-            <span className="guide-n" aria-hidden="true">2</span>
-            <div>
-              <strong>{t('g2h')}</strong>
-              <p className="note">{t('g2p')}</p>
+            <span className="sheet-key"><i aria-hidden="true" /> {t('gNeeded')}</span>
+          </div>
+        </li>
+        <li className="step">
+          <span className="step-n" aria-hidden="true">3</span>
+          <h4>{t('g3h')}</h4>
+          <p>{t('g3p')}</p>
+          <div className="step-act">
+            <div className="dropzone">
+              <button type="button" className="btn primary" onClick={() => fileRef.current?.click()} disabled={busy} aria-describedby="sr-upload-hint">
+                <IconUpload width={18} height={18} /> {busy ? t('reading') : t('impBtn')}
+              </button>
+              <input ref={fileRef} type="file" tabIndex={-1} aria-hidden="true" accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" hidden onChange={e => { void handleFile(e.target.files?.[0]); e.target.value = ''; }} />
+              <span id="sr-upload-hint">{t('impDrop')}</span>
             </div>
-          </li>
-          <li>
-            <span className="guide-n" aria-hidden="true">3</span>
-            <div>
-              <strong>{t('g3h')}</strong>
-              <p className="note">{t('g3p')}</p>
-              <div className="guide-act">
-                <button type="button" className="btn-upload" onClick={() => fileRef.current?.click()} disabled={busy} aria-describedby="sr-upload-hint">
-                  <IconUpload /> {busy ? t('reading') : t('impBtn')}
-                </button>
-                <input ref={fileRef} type="file" tabIndex={-1} aria-hidden="true" accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" hidden onChange={e => { void handleFile(e.target.files?.[0]); e.target.value = ''; }} />
-              </div>
-              <span className="note" id="sr-upload-hint">{t('impDrop')}</span>
-            </div>
-          </li>
-        </ol>
-      </div>
+          </div>
+        </li>
+      </ol>
 
-      <p className="privacy-note"><IconShield width={18} height={18} /> <span>{t('privacyNote')} {t('dataLocal')} <a href="#privacy">{t('privMore')}</a></span></p>
-      <p className="note cols-hint">{t('gOr')} {t('impCols')}</p>
+      <p className="privacy-line"><IconShield width={16} height={16} /> <span>{t('privacyNote')} {t('dataLocal')} <a href="#privacy">{t('privMore')}</a></span></p>
+
+      <div className="or-divider"><span>{t('gDivider')}</span></div>
+      <p className="note cols-hint">{t('pasteHint')}</p>
 
       {hasRows ? (
         <div className={'entry-wrap' + (state.full ? ' full' : '')}>
